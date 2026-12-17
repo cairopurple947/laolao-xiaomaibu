@@ -59,6 +59,12 @@ echo "🔍 正在使用 Godot 进行无头体检..."
 echo "   引擎路径：$GODOT_EXE"
 echo "   项目目录：$PROJECT_ROOT"
 
+# 首次克隆（尚无 .godot/imported 缓存）时先导入字体与图片资源，避免自定义字体预加载误报
+if [ ! -d "$PROJECT_ROOT/.godot/imported" ]; then
+  echo "   检测到首次运行（尚无 .godot/imported 缓存），正在初始化导入资源..."
+  "$GODOT_EXE" --headless --import --path "$PROJECT_ROOT" >/dev/null 2>&1 || true
+fi
+
 set +e
 "$GODOT_EXE" --headless --editor --quit-after 1 --path "$PROJECT_ROOT" --log-file "$LOG_FILE" >"$STDOUT_FILE" 2>&1
 EXIT_CODE=$?
