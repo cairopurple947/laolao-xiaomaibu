@@ -58,6 +58,15 @@ Write-Host "   引擎路径：$GodotExe" -ForegroundColor DarkGray
 Write-Host "   项目目录：$ProjectRoot" -ForegroundColor DarkGray
 
 try {
+    # 首次克隆（尚无 .godot/imported 缓存）时先导入字体与图片资源，避免自定义字体预加载误报
+    $ImportedDir = Join-Path $ProjectRoot ".godot\imported"
+    if (-not (Test-Path $ImportedDir)) {
+        Write-Host "   检测到首次运行（尚无 .godot/imported 缓存），正在初始化导入资源..." -ForegroundColor DarkGray
+        Start-Process -FilePath $GodotExe `
+            -ArgumentList @("--headless", "--import", "--path", $ProjectRoot) `
+            -Wait -NoNewWindow | Out-Null
+    }
+
     $proc = Start-Process -FilePath $GodotExe `
         -ArgumentList @("--headless", "--editor", "--quit-after", "1", "--path", $ProjectRoot, "--log-file", $LogFile) `
         -Wait -PassThru -NoNewWindow
