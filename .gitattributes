@@ -1,0 +1,38 @@
+# ============================================================
+# 双人协作 Git 属性与 Git LFS 规则
+# 原则：只把图片、音频、字体、美术源文件放进 LFS；
+# 绝不把 .tscn / .tres / .gd / .uid / .import / project.godot 放进 LFS！
+# ============================================================
+
+# 自动处理文本文件换行
+* text=auto
+
+# 跨平台脚本与 Git Hook 强制使用 LF 换行，防止 Windows CRLF 导致执行失败
+*.sh text eol=lf
+.githooks/* text eol=lf
+*.ps1 text eol=crlf
+
+# Godot 文本资产与代码保持纯文本（便于 Git diff 与合并）
+*.gd text eol=lf
+*.tscn text eol=lf
+*.tres text eol=lf
+*.godot text eol=lf
+*.cfg text eol=lf
+*.import text eol=lf
+*.uid text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# Git LFS：仅托管图片、音频、字体与美术源文件
+*.png filter=lfs diff=lfs merge=lfs -text
+*.webp filter=lfs diff=lfs merge=lfs -text
+*.wav filter=lfs diff=lfs merge=lfs -text
+*.ogg filter=lfs diff=lfs merge=lfs -text
+*.mp3 filter=lfs diff=lfs merge=lfs -text
+*.ttf filter=lfs diff=lfs merge=lfs -text
+*.otf filter=lfs diff=lfs merge=lfs -text
+*.woff2 filter=lfs diff=lfs merge=lfs -text
+*.psd filter=lfs diff=lfs merge=lfs -text
+*.aseprite filter=lfs diff=lfs merge=lfs -text

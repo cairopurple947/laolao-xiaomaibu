@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://两个母版/电脑母版.tscn" id="1_base"]
+
+[node name="第2天_晚上电脑" instance=ExtResource("1_base")]
+night_number = 2
+date_label = "8月3日 晚上"
+qq_friend_name = "阿勇（聋哑小孩）"
+qq_messages = "我是今天比划着要烤肠的那个。用键盘打字，我不比别人慢吧？
+你一下就看懂我比划的了，谢啦。
+明天我还来，到时候给你比划个新的。"
+reply_option_1 = "明天等着你比划"
+reply_option_2 = "烤肠给你多留一根"
+night_note = "星星商店能买保温箱了（冰棍备货多 2 格）。《泡泡果园》也到货了，点右边安装，玩一局拿星星。"
+next_scene_path = "res://游戏流程/第3天/第3天_白天.tscn"
+standalone_cash_jiao = 160
+standalone_stars = 2

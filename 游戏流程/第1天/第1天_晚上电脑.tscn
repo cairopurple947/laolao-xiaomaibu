@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://两个母版/电脑母版.tscn" id="1_base"]
+
+[node name="第1天_晚上电脑" instance=ExtResource("1_base")]
+night_number = 1
+date_label = "8月2日 晚上"
+qq_friend_name = "火星文小孩"
+qq_messages = "你头像亮了！还以为是你舅舅。\n明天我带俩鸡蛋来，能给我泡碗面不？"
+reply_option_1 = "听得懂，明天还给你留糖"
+reply_option_2 = "你这字我用拼音猜的"
+night_note = "电脑里自带了《星石矿场》。姥姥说进货渠道也在电脑上：奥运小旗、抽奖板，钱只够进一样。"
+next_scene_path = "res://游戏流程/第2天/第2天_白天.tscn"
+standalone_cash_jiao = 80
+standalone_stars = 0

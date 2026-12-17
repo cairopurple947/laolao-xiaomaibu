@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://两个母版/小卖部母版.tscn" id="1_base"]
+
+[node name="第3天_白天" instance=ExtResource("1_base")]
+day_number = 3
+date_label = "8月4日"
+day_title = "进货归来"
+grandma_opening_tip = "玻璃瓶汽水来啦！敲 qishui 拿瓶 → 敲 qizi 开瓶 → 敲 huishou 收空瓶。"
+enable_grill = true
+enable_noodle = true
+enable_soda = true
+next_scene_path = "res://游戏流程/第3天/第3天_晚上电脑.tscn"
+standalone_cash_jiao = 200
+standalone_stars = 3

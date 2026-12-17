@@ -1,0 +1,21 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://两个母版/小卖部母版.tscn" id="1_base"]
+
+[node name="第5天_白天" instance=ExtResource("1_base")]
+day_number = 5
+date_label = "8月6日"
+day_title = "入戏"
+grandma_opening_tip = "遇到英文订单直接敲英文！奥数小孩先按数字键算总价！中段会触发【仙侠客栈】彩蛋！"
+enable_grill = true
+enable_noodle = true
+enable_soda = true
+enable_cat = true
+enable_martian = true
+enable_english = true
+enable_math = true
+enable_inn_event = true
+enable_self_business = true
+next_scene_path = "res://游戏流程/第5天/第5天_晚上电脑.tscn"
+standalone_cash_jiao = 480
+standalone_stars = 7

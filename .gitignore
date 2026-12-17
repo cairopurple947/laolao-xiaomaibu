@@ -1,0 +1,49 @@
+# ============================================================
+# Godot 4.7 官方忽略规则 + 双人协作配置
+# 注意：*.import 和 *.uid 必须保留给 Git 跟踪，绝对不要加入忽略！
+# 这样双方的像素滤镜、导入参数和资源 UID 才能完全一致。
+# ============================================================
+
+# Godot 4 自动生成的本地缓存目录（可随时重建）
+.godot/
+
+# 本机 Godot 可执行文件路径（每人电脑路径不同，不上传）
+.godot_path.local
+
+# 导出与构建产物目录
+build/
+export/
+builds/
+
+# Godot 导出凭证（若存在，切勿上传）
+export_credentials.cfg
+
+# 自动生成的翻译二进制文件
+*.translation
+
+# 旧版 Godot 3 导入缓存（预防）
+.import/
+
+# Godot Mono / C# 编译缓存（预防）
+.mono/
+data_*/
+mono_crash.*.json
+
+# 本地体检临时日志与杂项
+godot_validate*.log
+*.tmp
+*.bak
+*~
+*.swp
+
+# 操作系统垃圾文件
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# 编辑器本地配置
+.vscode/settings.local.json
+.idea/

@@ -1,0 +1,22 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://两个母版/小卖部母版.tscn" id="1_base"]
+
+[node name="第7天_白天" instance=ExtResource("1_base")]
+day_number = 7
+date_label = "8月8日"
+day_title = "开幕式之日"
+grandma_opening_tip = "今晚八点看开幕式！全类型顾客混排，雷雨停电时快敲 lazhu 点蜡烛！"
+enable_grill = true
+enable_noodle = true
+enable_soda = true
+enable_cat = true
+enable_martian = true
+enable_english = true
+enable_math = true
+enable_gesture = true
+enable_blackout = true
+enable_self_business = true
+next_scene_path = "res://游戏流程/99_结尾剧情_留空可编辑.tscn"
+standalone_cash_jiao = 1180
+standalone_stars = 10

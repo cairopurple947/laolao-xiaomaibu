@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://两个母版/小卖部母版.tscn" id="1_base"]
+
+[node name="第1天_白天" instance=ExtResource("1_base")]
+day_number = 1
+date_label = "8月2日"
+day_title = "开张"
+grandma_opening_tip = "照货架上的拼音敲，敲完店员自己去拿！烤肠敲 kaochang。"
+enable_grill = true
+next_scene_path = "res://游戏流程/第1天/第1天_晚上电脑.tscn"
+standalone_cash_jiao = 20
+standalone_stars = 0

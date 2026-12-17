@@ -1,0 +1,161 @@
+name: Godot 4.7 云端安检门与网页试玩构建
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-${{ github.ref }}"
+  cancel-in-progress: false
+
+env:
+  GODOT_VERSION: "4.7.2"
+  GODOT_RELEASE_TAG: "4.7.2-stable"
+  GODOT_TEMPLATE_DIR: "4.7.2.stable"
+
+jobs:
+  validate:
+    name: 无头全项目体检（Godot 4.7.2）
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出项目代码与 LFS 资产
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: 缓存 Godot 4.7.2 Linux 引擎
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/godot-bin
+          key: godot-linux-${{ env.GODOT_RELEASE_TAG }}
+
+      - name: 下载 Godot 4.7.2 Linux 引擎
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.cache/godot-bin
+          curl -fsSL -o /tmp/godot.zip \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_RELEASE_TAG}/Godot_v${GODOT_RELEASE_TAG}_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d ~/.cache/godot-bin
+          chmod +x ~/.cache/godot-bin/Godot_v${GODOT_RELEASE_TAG}_linux.x86_64
+          rm -f /tmp/godot.zip
+
+      - name: 运行无头全项目编译校验
+        run: |
+          chmod +x scripts/validate.sh
+          GODOT_BIN="$HOME/.cache/godot-bin/Godot_v${GODOT_RELEASE_TAG}_linux.x86_64" bash scripts/validate.sh
+
+  export-web:
+    name: 导出 HTML5 网页试玩版
+    needs: validate
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    outputs:
+      can_deploy_pages: ${{ steps.check-web.outputs.can_deploy_pages }}
+    steps:
+      - name: 检出项目代码与 LFS 资产
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: 检查是否满足单线程 HTML5 网页导出条件
+        id: check-web
+        run: |
+          can_export="true"
+          if find . -maxdepth 3 -name "*.csproj" | grep -q .; then
+            echo "检测到 C# 项目，跳过 Web 导出。"
+            can_export="false"
+          fi
+          if ! grep -q 'rendering_method="gl_compatibility"' project.godot; then
+            echo "渲染器不是 gl_compatibility，跳过 Web 导出。"
+            can_export="false"
+          fi
+          if [ ! -f export_presets.cfg ] || ! grep -q 'platform="Web"' export_presets.cfg || ! grep -q 'variant/thread_support=false' export_presets.cfg; then
+            echo "未检测到单线程 Web 导出预设（variant/thread_support=false），跳过 Web 导出。"
+            can_export="false"
+          fi
+          echo "can_export=${can_export}" >> "$GITHUB_OUTPUT"
+
+          if [ "$can_export" = "true" ] && { [ "${{ github.event.repository.private }}" = "false" ] || [ "${{ vars.ENABLE_GITHUB_PAGES }}" = "true" ]; }; then
+            echo "can_deploy_pages=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "can_deploy_pages=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 缓存 Godot 4.7.2 Linux 引擎
+        if: steps.check-web.outputs.can_export == 'true'
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/godot-bin
+          key: godot-linux-${{ env.GODOT_RELEASE_TAG }}
+
+      - name: 下载 Godot 4.7.2 Linux 引擎
+        if: steps.check-web.outputs.can_export == 'true' && steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.cache/godot-bin
+          curl -fsSL -o /tmp/godot.zip \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_RELEASE_TAG}/Godot_v${GODOT_RELEASE_TAG}_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d ~/.cache/godot-bin
+          chmod +x ~/.cache/godot-bin/Godot_v${GODOT_RELEASE_TAG}_linux.x86_64
+          rm -f /tmp/godot.zip
+
+      - name: 缓存 Godot 4.7.2 导出模板
+        if: steps.check-web.outputs.can_export == 'true'
+        id: cache-templates
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/godot/export_templates/${{ env.GODOT_TEMPLATE_DIR }}
+          key: godot-templates-${{ env.GODOT_RELEASE_TAG }}
+
+      - name: 下载并安装 Godot 4.7.2 导出模板
+        if: steps.check-web.outputs.can_export == 'true' && steps.cache-templates.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates/${GODOT_TEMPLATE_DIR}
+          curl -fsSL -o /tmp/templates.tpz \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_RELEASE_TAG}/Godot_v${GODOT_RELEASE_TAG}_export_templates.tpz"
+          unzip -q /tmp/templates.tpz -d /tmp/godot-templates-extract
+          mv /tmp/godot-templates-extract/templates/* ~/.local/share/godot/export_templates/${GODOT_TEMPLATE_DIR}/
+          rm -rf /tmp/templates.tpz /tmp/godot-templates-extract
+
+      - name: 导入资源并导出 HTML5 网页试玩版
+        if: steps.check-web.outputs.can_export == 'true'
+        run: |
+          mkdir -p export/web
+          "$HOME/.cache/godot-bin/Godot_v${GODOT_RELEASE_TAG}_linux.x86_64" --headless --path . --import || true
+          "$HOME/.cache/godot-bin/Godot_v${GODOT_RELEASE_TAG}_linux.x86_64" --headless --path . --export-release "Web" export/web/index.html
+
+      - name: 上传网页版到 GitHub Actions Artifacts（私有仓库也可下载）
+        if: steps.check-web.outputs.can_export == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-playable-build
+          path: export/web/
+          retention-days: 30
+
+      - name: 打包 GitHub Pages 产物
+        if: steps.check-web.outputs.can_deploy_pages == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: export/web
+
+  deploy-pages:
+    name: 发布在线网页试玩链接（GitHub Pages）
+    needs: export-web
+    if: needs.export-web.outputs.can_deploy_pages == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 部署到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

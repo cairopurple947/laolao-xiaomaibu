@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://两个母版/电脑母版.tscn" id="1_base"]
+
+[node name="第5天_晚上电脑" instance=ExtResource("1_base")]
+night_number = 5
+date_label = "8月6日 晚上"
+qq_friend_name = "小胖"
+qq_messages = "开幕式那天，大家想搬板凳去你家门口看！\n听说你明天要去校门口奶茶摊代班？给我留一杯！"
+reply_option_1 = "原味一块五"
+reply_option_2 = "蓝莓一块五"
+night_note = "在货架背后找到第二段密码：20！明天全天去隔壁奶茶店代班（保底50元）。"
+enable_restock_shop = true
+unlock_clue_code = "20"
+next_scene_path = "res://游戏流程/第6天/第6天_奶茶店代班.tscn"
+standalone_cash_jiao = 560
+standalone_stars = 8

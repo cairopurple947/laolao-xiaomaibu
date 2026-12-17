@@ -1,0 +1,230 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://素材和底层/脚本/电脑母版.gd" id="1_script"]
+
+[node name="电脑母版" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="桌面壁纸" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.172549, 0.364706, 0.564706, 1)
+
+[node name="顶部条" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 32.0
+color = Color(0.0980392, 0.215686, 0.388235, 1)
+
+[node name="标题" type="Label" parent="顶部条"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 6.0
+offset_right = 300.0
+offset_bottom = 28.0
+text = "2008 旧电脑 · 8月2日 晚上"
+
+[node name="状态" type="Label" parent="顶部条"]
+layout_mode = 0
+offset_left = 360.0
+offset_top = 6.0
+offset_right = 628.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(1, 0.88, 0.4, 1)
+text = "现金 ¥12.0  |  可用星星 2 ★"
+horizontal_alignment = 2
+
+[node name="左侧_QQ聊天" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 44.0
+offset_right = 276.0
+offset_bottom = 346.0
+color = Color(0.95, 0.96, 0.98, 1)
+
+[node name="好友名" type="Label" parent="左侧_QQ聊天"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 8.0
+offset_right = 250.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(0.1, 0.28, 0.55, 1)
+text = "QQ 聊天：小胖"
+
+[node name="消息框" type="Label" parent="左侧_QQ聊天"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 38.0
+offset_right = 254.0
+offset_bottom = 210.0
+theme_override_colors/font_color = Color(0.15, 0.15, 0.18, 1)
+text = "你头像亮了！还以为是你舅舅。"
+autowrap_mode = 3
+
+[node name="回复1" type="Button" parent="左侧_QQ聊天"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 224.0
+offset_right = 254.0
+offset_bottom = 254.0
+text = "行，给你留一碗"
+
+[node name="回复2" type="Button" parent="左侧_QQ聊天"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 262.0
+offset_right = 254.0
+offset_bottom = 292.0
+text = "明天先卖饮料"
+
+[node name="右侧_桌面与商店" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 288.0
+offset_top = 44.0
+offset_right = 628.0
+offset_bottom = 346.0
+
+[node name="记事贴" type="Label" parent="右侧_桌面与商店"]
+layout_mode = 0
+offset_right = 340.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(1, 0.96, 0.78, 1)
+text = "电脑里自带了《星石矿场》，可以玩一局拿星星！"
+autowrap_mode = 3
+
+[node name="小游戏标题" type="Label" parent="右侧_桌面与商店"]
+layout_mode = 0
+offset_top = 38.0
+offset_right = 200.0
+offset_bottom = 58.0
+text = "【4款童年小游戏】"
+
+[node name="小游戏列表" type="GridContainer" parent="右侧_桌面与商店"]
+layout_mode = 0
+offset_top = 60.0
+offset_right = 340.0
+offset_bottom = 124.0
+columns = 2
+
+[node name="游戏1" type="Button" parent="右侧_桌面与商店/小游戏列表"]
+custom_minimum_size = Vector2(164, 28)
+layout_mode = 2
+text = "星石矿场 ☆☆☆"
+
+[node name="游戏2" type="Button" parent="右侧_桌面与商店/小游戏列表"]
+custom_minimum_size = Vector2(164, 28)
+layout_mode = 2
+text = "泡泡果园"
+
+[node name="游戏3" type="Button" parent="右侧_桌面与商店/小游戏列表"]
+custom_minimum_size = Vector2(164, 28)
+layout_mode = 2
+text = "云岭三关"
+
+[node name="游戏4" type="Button" parent="右侧_桌面与商店/小游戏列表"]
+custom_minimum_size = Vector2(164, 28)
+layout_mode = 2
+text = "果园小蛇"
+
+[node name="商店标题" type="Label" parent="右侧_桌面与商店"]
+layout_mode = 0
+offset_top = 132.0
+offset_right = 240.0
+offset_bottom = 152.0
+text = "【星星商店 · 永久升级】"
+
+[node name="星星商店" type="GridContainer" parent="右侧_桌面与商店"]
+layout_mode = 0
+offset_top = 154.0
+offset_right = 340.0
+offset_bottom = 224.0
+columns = 3
+
+[node name="升级1" type="Button" parent="右侧_桌面与商店/星星商店"]
+custom_minimum_size = Vector2(108, 28)
+layout_mode = 2
+text = "回力鞋(2★)"
+
+[node name="升级2" type="Button" parent="右侧_桌面与商店/星星商店"]
+custom_minimum_size = Vector2(108, 28)
+layout_mode = 2
+text = "小本本(2★)"
+
+[node name="升级3" type="Button" parent="右侧_桌面与商店/星星商店"]
+custom_minimum_size = Vector2(108, 28)
+layout_mode = 2
+text = "电子表(2★)"
+
+[node name="升级4" type="Button" parent="右侧_桌面与商店/星星商店"]
+custom_minimum_size = Vector2(108, 28)
+layout_mode = 2
+text = "大备货筐(2★)"
+
+[node name="升级5" type="Button" parent="右侧_桌面与商店/星星商店"]
+custom_minimum_size = Vector2(108, 28)
+layout_mode = 2
+text = "大暖壶(3★)"
+
+[node name="升级6" type="Button" parent="右侧_桌面与商店/星星商店"]
+custom_minimum_size = Vector2(108, 28)
+layout_mode = 2
+text = "自动开瓶(3★)"
+
+[node name="自营进货区" type="Control" parent="右侧_桌面与商店"]
+visible = false
+anchors_preset = 0
+offset_top = 228.0
+offset_right = 340.0
+offset_bottom = 264.0
+
+[node name="买小旗" type="Button" parent="右侧_桌面与商店/自营进货区"]
+layout_mode = 0
+offset_right = 112.0
+offset_bottom = 28.0
+text = "进5面小旗(¥5)"
+
+[node name="买抽奖板" type="Button" parent="右侧_桌面与商店/自营进货区"]
+layout_mode = 0
+offset_left = 118.0
+offset_right = 232.0
+offset_bottom = 28.0
+text = "进抽奖板(¥4)"
+
+[node name="库存显示" type="Label" parent="右侧_桌面与商店/自营进货区"]
+layout_mode = 0
+offset_left = 238.0
+offset_top = 4.0
+offset_right = 340.0
+offset_bottom = 28.0
+text = "小旗:0"
+
+[node name="按钮_睡觉去下一天" type="Button" parent="右侧_桌面与商店"]
+layout_mode = 0
+offset_left = 188.0
+offset_top = 268.0
+offset_right = 340.0
+offset_bottom = 300.0
+text = "关机睡觉 → 下一天 ▶"
+
+[connection signal="pressed" from="左侧_QQ聊天/回复1" to="." method="_on_reply_1"]
+[connection signal="pressed" from="左侧_QQ聊天/回复2" to="." method="_on_reply_2"]
+[connection signal="pressed" from="右侧_桌面与商店/小游戏列表/游戏1" to="." method="_on_game_1"]
+[connection signal="pressed" from="右侧_桌面与商店/小游戏列表/游戏2" to="." method="_on_game_2"]
+[connection signal="pressed" from="右侧_桌面与商店/小游戏列表/游戏3" to="." method="_on_game_3"]
+[connection signal="pressed" from="右侧_桌面与商店/小游戏列表/游戏4" to="." method="_on_game_4"]
+[connection signal="pressed" from="右侧_桌面与商店/星星商店/升级1" to="." method="_on_up_1"]
+[connection signal="pressed" from="右侧_桌面与商店/星星商店/升级2" to="." method="_on_up_2"]
+[connection signal="pressed" from="右侧_桌面与商店/星星商店/升级3" to="." method="_on_up_3"]
+[connection signal="pressed" from="右侧_桌面与商店/星星商店/升级4" to="." method="_on_up_4"]
+[connection signal="pressed" from="右侧_桌面与商店/星星商店/升级5" to="." method="_on_up_5"]
+[connection signal="pressed" from="右侧_桌面与商店/星星商店/升级6" to="." method="_on_up_6"]
+[connection signal="pressed" from="右侧_桌面与商店/自营进货区/买小旗" to="." method="_on_buy_flags_5"]
+[connection signal="pressed" from="右侧_桌面与商店/自营进货区/买抽奖板" to="." method="_on_buy_lottery"]
+[connection signal="pressed" from="右侧_桌面与商店/按钮_睡觉去下一天" to="." method="_on_sleep_pressed"]

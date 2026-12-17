@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://两个母版/小卖部母版.tscn" id="1_base"]
+
+[node name="第4天_白天" instance=ExtResource("1_base")]
+day_number = 4
+date_label = "8月5日"
+day_title = "热闹"
+grandma_opening_tip = "火星文顾客来了，看意思敲正常货名！花猫来时快敲 ganmao！"
+enable_grill = true
+enable_noodle = true
+enable_soda = true
+enable_cat = true
+enable_martian = true
+enable_anime_wave = true
+enable_self_business = true
+next_scene_path = "res://游戏流程/第4天/第4天_晚上电脑.tscn"
+standalone_cash_jiao = 300
+standalone_stars = 5

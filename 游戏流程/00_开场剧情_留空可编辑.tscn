@@ -1,0 +1,75 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://素材和底层/脚本/剧情空幕.gd" id="1_script"]
+
+[node name="00_开场剧情_留空可编辑" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+chapter_title = "00 · 开场剧情（留空位给你自由编辑）"
+is_opening_reset = true
+lines = PackedStringArray("【开场剧情留空位】台词只在 Inspector 的 lines 里，随便增删。", "2008 年 8 月 2 日，妈妈把你送到姥姥家：「白天帮姥姥看店，晚上电脑随便玩。」", "按空格 / 回车 / 点右下角，直接开始第 1 天。")
+next_scene_path = "res://游戏流程/第1天/第1天_切片.tscn"
+
+[node name="背景占位" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.11, 0.14, 0.2, 1)
+
+[node name="标题" type="Label" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 616.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+text = "00 · 开场剧情（留空可编辑）"
+
+[node name="立绘或插图放置区" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 58.0
+offset_right = 500.0
+offset_bottom = 214.0
+color = Color(0.18, 0.23, 0.31, 1)
+
+[node name="提示" type="Label" parent="立绘或插图放置区"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 64.0
+offset_right = 340.0
+offset_bottom = 94.0
+text = "（这里可以放开场插图 / 手机界面）"
+horizontal_alignment = 1
+
+[node name="对话框" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 228.0
+offset_right = 616.0
+offset_bottom = 344.0
+color = Color(0.08, 0.1, 0.14, 0.94)
+
+[node name="台词" type="Label" parent="对话框"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 14.0
+offset_right = 574.0
+offset_bottom = 78.0
+text = "开场台词"
+autowrap_mode = 3
+
+[node name="按钮_继续" type="Button" parent="对话框"]
+layout_mode = 0
+offset_left = 456.0
+offset_top = 78.0
+offset_right = 578.0
+offset_bottom = 108.0
+text = "下一句 ▶"
+
+[connection signal="pressed" from="对话框/按钮_继续" to="." method="_on_next_pressed"]

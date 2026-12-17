@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://两个母版/电脑母版.tscn" id="1_base"]
+
+[node name="第6天_晚上电脑" instance=ExtResource("1_base")]
+night_number = 6
+date_label = "8月7日 晚上"
+qq_friend_name = "小雪"
+qq_messages = "明早我去你店里，大家抢着买小旗，记得补货！\n后天的火车，明天能帮我留一根冰棍吗？"
+reply_option_1 = "给你留着！"
+reply_option_2 = "换瓶饮料吧"
+night_note = "三段密码（08-20-08）集齐！点右边解锁《果园小蛇》，补齐最后升级迎接开幕式！"
+enable_restock_shop = true
+unlock_clue_code = "08"
+next_scene_path = "res://游戏流程/第7天/第7天_白天.tscn"
+standalone_cash_jiao = 1120
+standalone_stars = 9
