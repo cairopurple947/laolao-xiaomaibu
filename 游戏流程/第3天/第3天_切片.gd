@@ -1,6 +1,7 @@
 extends Node2D
-## 第三天（8月4日 · 泡面和花猫）：昨天那套照旧；柜台上多了暖壶和泡面。
-## 有人要泡面就敲「泡面」，去暖壶那儿泡一碗端过去；花猫会溜进来偷吃，看见它敲「赶猫」。
+## 第三天（8月4日 · 泡面和花猫）：昨天那套照旧（备货小筐、烤肠机）；柜台上多了暖壶和泡面。
+## 泡面 2 个碗：敲「泡面」放一碗冲水 → 泡 7 秒后敲「端面」端过去；泡好 8 秒不端就坨（折半）；
+##   暖壶能冲 3 碗，没水了要敲「烧水」。花猫会溜进来偷吃，看见它敲「赶猫」。
 ## 新朋友：奥数小孩——头上挂一道题，按数字键答对才买；答错他再出一道。答对了请你明天去奶茶店看店。
 ## 调试：-- --bot 自动敲完一天打印账；-- --shot 边自动敲边截图；--speed=N 加速。
 
@@ -47,7 +48,23 @@ const NOODLE_AT := Vector2(272.0, 244.0)     # 暖壶泡面搁台面上的脚
 const NOODLE_STAND := Vector2(276.0, 181.1)  # 我在柜台后泡面的位置
 # 花猫：蹲在哪儿偷吃
 const CAT_AT := Vector2(210.0, 314.0)
-const STOCK_CAP := 2                       # 每样货默认备 2 件（保温箱能让冰棍多备）
+# 泡面的规矩（照网页版 shift.js 的 RULE）
+const BOWL_N := 2                            # 能同时泡 2 碗
+const R_WATER := 3                           # 一壶水冲 3 碗
+const R_STEEP := 7.0                         # 泡 7 秒好
+const R_SOGGY := 8.0                         # 泡好后 8 秒不端就坨
+const R_BOIL := 6.0                          # 烧一壶 6 秒
+# 烤肠机 / 备货的规矩（照网页版 shift.js 的 RULE）
+const GRILL_N := 3                         # 烤肠机上能放 3 根
+const STASH_N := 4                         # 柜台上备货的小筐
+const WARM_CAP := 3                        # 保温箱里能温 3 根
+const R_RAW := 5.0                         # 放上去 5 秒冒烟，要翻面
+const R_COOK := 5.0                        # 翻完 5 秒烤好
+const BURNT_COST := 3                      # 焦一根赔 3 角
+# 保温箱、备货筐搁在柜台左段（老构图坐标），在烤肠机左边
+const WARM_AT := Vector2(196.0, 268.9)
+const STASH_X_OLD: Array[float] = [76.0, 106.0, 136.0, 166.0]
+const ROW_Y := 177.0                       # 烤肠机那一排字牌（屏幕坐标）的尖儿
 const GEST_KEYS: Array[int] = [KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT]
 const CATS: Array[String] = ["candy", "latiao", "peng", "gan", "tang", "bing"]
 const SHELF_X := {"candy": 70.0, "latiao": 135.0, "peng": 200.0, "gan": 265.0, "tang": 330.0, "bing": 372.0}
@@ -55,7 +72,7 @@ const SHELF_X := {"candy": 70.0, "latiao": 135.0, "peng": 200.0, "gan": 265.0, "
 const TAG_AT := {
 	"candy": Vector2(80, 148), "latiao": Vector2(150, 108), "peng": Vector2(222, 140),
 	"gan": Vector2(292, 100), "tang": Vector2(358, 132), "bing": Vector2(428, 96),
-	"kaochang": Vector2(319, 178), "paomian": Vector2(362, 166),
+	"sausage": Vector2(319, 178), "noodle": Vector2(362, 166),
 	"ganmao": Vector2(300, 236),
 }
 const PACK_COL := {
@@ -144,14 +161,25 @@ var carry_n := 0
 var soda_taught := false
 var bottle_taught := false
 
-# 第2天：备货（每样货在货架上备着几件）＋烤肠机
-var stock := {}              # 品类 → 备着几件
-var stocked := 0             # 今天一共备了多少件
-var grill_on := 0.0          # 烤肠机刚夹过一根，冒一会儿烟
+# 第2天：烤肠机（3 个位，每根有自己的火候）＋备货小筐＋保温箱
+var grill: Array = [null, null, null]   # 每个位：{state, t, owner, item, word, wordKind, claimed, what}
+var stash: Array = [null, null, null, null]  # 备货小筐：{shelf, state} state = coming 正拿过去 / in 放着
+var warm := {"n": 0, "coming": 0}       # 保温箱：n 温着几根，coming 正拿过去
+var parked := {}             # 没人要了先收起来的货架字：cat → word
+var tag_at := {}             # 烤肠机那一排字牌的动态位置（屏幕坐标）
+var flip_window := 7.0       # 冒烟后多久不翻就焦（电子表 +3 秒）
+var ready_window := 9.0      # 烤好后多久不拿就焦（电子表 +3 秒）
+var warm_cap := WARM_CAP     # 保温箱能温几根（保温箱升级 +2）
+var stocked := 0             # 今天一共备了多少件（小孩自己拿走的）
+var burnt_n := 0             # 烤焦了几根
 var deaf_seen := 0           # 聋哑小孩来了几次（第一次姥姥翻译）
 var cat_active := false      # 花猫在店里偷吃
 var cat_next := 34.0         # 下一只花猫几秒后溜进来
 var cat_t := 0.0             # 花猫还要待几秒
+# 第3天：泡面（2 个碗）＋暖壶
+var bowls: Array = [null, null]       # 每个碗：{state, t, owner, item, word, claimed, what}
+var kettle := {"water": R_WATER, "boiling": 0.0, "word": {}, "claimed": false}  # 暖壶：还能冲几碗
+var soggy_n := 0                      # 泡坨了几碗
 
 var served := 0
 var missed := 0
@@ -193,8 +221,11 @@ var shots_done := {}
 func _ready() -> void:
 	GameLedger.ensure_standalone_mock(3, 160, 2)
 	pos = Vector2(HOME_X, foot_y(HOME_X))
-	for cat in CATS:
-		stock[cat] = 0
+	if GameLedger.has_upgrade("watch"):
+		flip_window += 3.0
+		ready_window += 3.0
+	if GameLedger.has_upgrade("basket"):
+		warm_cap += 2
 	var args := OS.get_cmdline_user_args()
 	shot = "--shot" in args
 	bot = shot or "--bot" in args
@@ -355,16 +386,77 @@ func cat_name(cat: String) -> String:
 	return WordData.CATEGORY_META[cat]["name"]
 
 
-# 备货上限：保温箱让冰棍多备两件
-func stock_cap(cat: String) -> int:
-	var cap := STOCK_CAP
-	if cat == "bing" and GameLedger.has_upgrade("basket"):
-		cap += 2
-	return cap
+# 烤肠机 / 备货筐 / 保温箱的位子（老构图坐标）
+func _stash_pos(i: int) -> Vector2:
+	var x: float = STASH_X_OLD[i]
+	return Vector2(x, 348.3 - 0.405 * x)
 
 
-func stock_of(cat: String) -> int:
-	return int(stock.get(cat, 0))
+func _stash_stand(i: int) -> Vector2:
+	return Vector2(STASH_X_OLD[i], foot_y(STASH_X_OLD[i]))
+
+
+func _warm_stand() -> Vector2:
+	return Vector2(200.0, foot_y(200.0))
+
+
+func _free_grill() -> int:
+	for i in grill.size():
+		if grill[i] == null:
+			return i
+	return -1
+
+
+func _free_stash() -> int:
+	for i in stash.size():
+		if stash[i] == null:
+			return i
+	return -1
+
+
+func _warm_room() -> bool:
+	return int(warm.n) + int(warm.coming) < warm_cap
+
+
+# 能备货吗：零食有空筐就行；烤肠要烤肠机有空位，而且没主的肠 + 保温箱里的 < 保温箱装得下
+# （网页版还要等「闲的时候」，这里听用户的：不挑时候随时能备）
+func can_prep(cat: String) -> bool:
+	if cat == "noodle" or cat == "soda":
+		return false
+	if cat != "sausage":
+		return _free_stash() >= 0
+	var spare := 0
+	for s in grill:
+		if s != null and s.owner == null and s.state != "burnt":
+			spare += 1
+	return _free_grill() >= 0 and spare + int(warm.n) + int(warm.coming) < warm_cap
+
+
+# 手上这样东西没人要了：烤肠收保温箱，零食放空筐；返回放哪（"warm" / 筐号 / null 放不下）
+func _reserve_store(kind: String, shelf: String) -> Variant:
+	if kind == "sausage" and _warm_room():
+		warm.coming = int(warm.coming) + 1
+		return "warm"
+	if kind == "snack":
+		var i := _free_stash()
+		if i >= 0:
+			stash[i] = {"shelf": shelf, "state": "coming"}
+			return i
+	return null
+
+
+func _put_store(h: Dictionary) -> void:
+	var st: Variant = h.get("store", null)
+	if typeof(st) == TYPE_STRING:
+		warm.coming = maxi(0, int(warm.coming) - 1)
+		warm.n = int(warm.n) + 1
+		_float("收进保温箱", WARM_AT + Vector2(0, -30), "small")
+	else:
+		var i := int(st)
+		if i >= 0 and i < stash.size() and stash[i] != null:
+			stash[i].state = "in"
+			_float("放筐里了", _stash_pos(i) + Vector2(0, -26), "small")
+	snd.play("toss")
 
 
 # ============================================================
@@ -396,6 +488,7 @@ func _step(dt: float) -> void:
 	_timeline(dt)
 	_kids_tick(dt)
 	_tasks_tick(dt)
+	_cook_tick(dt)
 	_sync()
 	if t >= DAY_LEN - 5.0 and int(t) != last_clock:
 		last_clock = int(t)
@@ -578,15 +671,9 @@ func _kids_tick(dt: float) -> void:
 					k.shout_t -= dt
 					if k.shout_t <= 0.0:
 						_float(k.shout, Vector2(k.pos.x, kid_top(k) - 30), "small")
-				# 备货自取：货架上备着，小孩就不用我递，自己拿
+				# 备着的：保温箱里的烤肠、筐里的零食，小孩自己拿来就走，不用我递
 				if k.understood:
-					for it in k.items:
-						if it.state == "want":
-							if it.cat != "sausage" and stock_of(it.cat) > 0:
-								stock[it.cat] = stock_of(it.cat) - 1
-								it.state = "done"
-								_self_serve(k, it.cat)
-					_paid_check(k)
+					_self_serve(k)
 					if k.phase != "wait":
 						continue
 				var frac: float = k.pat / k.pat_max
@@ -648,11 +735,11 @@ func _arrived(k: Dictionary) -> void:
 	_sync()
 	match k.story:
 		"grill":
-			_say("grill", "姥姥", "这是烤肠机。有人要烤肠，就敲柜台上贴的「烤肠」，去夹一根递过去。", tex_grandma, "好嘞", "hao lei")
+			_say("grill", "姥姥", "这是烤肠机。有人要烤肠就敲「烤肠」放一根上去；冒烟了敲「翻面」，烤好了敲了递过去。放着不管就焦了。", tex_grandma, "好嘞", "hao lei")
 		"foreign":
 			_float("Hello!", Vector2(k.pos.x, kid_top(k) - 28), "small")
 		"noodle":
-			_say("noodle0", "姥姥", "有人要泡面：敲柜台上贴的「泡面」，我去暖壶那儿泡一碗端给他。", tex_grandma, "好嘞", "hao lei")
+			_say("noodle0", "姥姥", "有人要泡面：敲「泡面」放一碗冲水，泡开了敲字端过去；暖壶没水了要烧水。", tex_grandma, "好嘞", "hao lei")
 		"math":
 			_float("小朋友：考你一道题！", Vector2(k.pos.x, kid_top(k) - 28), "small")
 		"deaf":
@@ -665,12 +752,35 @@ func _arrived(k: Dictionary) -> void:
 				_float("看不懂他比划啥……", Vector2(k.pos.x, kid_top(k) - 28), "small")
 
 
-# 备着的货被小孩自己拿走：从货架飞一份过去
-func _self_serve(k: Dictionary, cat: String) -> void:
-	var from := Vector2(SHELF_X.get(cat, k.pos.x), 150.0)
-	flies.append({"cat": cat, "from": from, "to": Vector2(k.pos.x, kid_top(k) + 40), "age": 0.0})
-	_float("自己拿啦", Vector2(k.pos.x, kid_top(k) - 12), "small")
-	snd.play("toss")
+# 备着的货被小孩自己拿走：保温箱里温着的烤肠、筐里放着的零食，拿了就走
+func _self_serve(k: Dictionary) -> void:
+	var got := false
+	for it in k.items:
+		if it.state != "want" or not k.understood:
+			continue
+		var cat: String = it.cat
+		if cat == "sausage" and int(warm.n) > 0:
+			warm.n = int(warm.n) - 1
+			it.state = "done"
+			stocked += 1
+			got = true
+			flies.append({"cat": "sausage", "from": WARM_AT + Vector2(0, -16), "to": Vector2(k.pos.x, kid_top(k) + 40), "age": 0.0})
+			_float("从保温箱拿啦", Vector2(k.pos.x, kid_top(k) - 12), "small")
+			snd.play("toss")
+		elif cat != "sausage" and cat != "noodle" and cat != "soda":
+			for i in stash.size():
+				if stash[i] != null and stash[i].state == "in" and stash[i].shelf == cat:
+					var from := _stash_pos(i)
+					stash[i] = null
+					it.state = "done"
+					stocked += 1
+					got = true
+					flies.append({"cat": cat, "from": from + Vector2(0, -8), "to": Vector2(k.pos.x, kid_top(k) + 40), "age": 0.0})
+					_float("自己拿啦", Vector2(k.pos.x, kid_top(k) - 12), "small")
+					snd.play("toss")
+					break
+	if got:
+		_paid_check(k)
 
 
 func _kid_moving(k: Dictionary) -> bool:
@@ -700,6 +810,13 @@ func _leave(k: Dictionary, happy: bool) -> void:
 	k.happy = happy
 	k.phase = "out"
 	k.goal = DOOR
+	# 人走了：烤着的、泡着的没主了（继续烤/泡，下一个人要就归他）
+	for s in grill:
+		if s != null and s.owner != null and int(s.owner.id) == int(k.id):
+			s.owner = null
+	for s in bowls:
+		if s != null and s.owner != null and int(s.owner.id) == int(k.id):
+			s.owner = null
 
 
 func _paid_check(k: Dictionary) -> void:
@@ -709,7 +826,10 @@ func _paid_check(k: Dictionary) -> void:
 	var price := 0
 	var has_soda := false
 	for it in k.items:
-		price += int(WordData.CATEGORY_META[it.cat]["price"])
+		var p := int(WordData.CATEGORY_META[it.cat]["price"])
+		if bool(it.get("soggy", false)):
+			p = int(round(p / 2.0))     # 泡坨了的泡面折半
+		price += p
 		has_soda = has_soda or it.cat == "soda"
 	sales += price
 	served += 1
@@ -750,6 +870,14 @@ func _neediest(cat: String, state: String = "want") -> Dictionary:
 	return best
 
 
+# 等得最急的、要这样东西的小孩和它那一项（没有就返回 []）
+func _neediest_item(cat: String) -> Array:
+	var k := _neediest(cat)
+	if k.is_empty():
+		return []
+	return [k, _item(k, cat, "want")]
+
+
 # ---------- 手上的事 ----------
 func _tasks_tick(dt: float) -> void:
 	var goal := Vector2(-1, -1)
@@ -757,16 +885,18 @@ func _tasks_tick(dt: float) -> void:
 	if not tasks.is_empty():
 		var task: Dictionary = tasks[0]
 		var st: Dictionary = task.steps[0]
+		if st.has("resolve"):
+			st.resolve.call()
 		if st.get("wait", false):
 			goal = pos
 		else:
 			var tp: Vector2 = st.to.call()
-			# 哨兵是 (-1,-1)：筐边这些地儿在老构图里 x 是负数，不能拿 x 判
+			# 哨兵是 (-1,-1)：筐边这些地儿在老构图里 x 是负数，不能拿 x 判；没地方去就原地办
 			if tp.y >= 0.0:
 				goal = tp
-				acting = true
 			else:
 				goal = pos
+			acting = true
 	if not acting:
 		path.clear()
 	elif path.is_empty() or path_goal.distance_to(goal) > 2.0:
@@ -812,67 +942,161 @@ func _complete(id: String) -> void:
 	buffer = ""
 	snd.word_done(combo)
 	if id.begins_with("shelf:"):
-		var cat := id.substr(6)
-		if stock_of(cat) < stock_cap(cat):
-			stock[cat] = stock_of(cat) + 1
-			stocked += 1
-			_float("+1 备货", TAG_AT[cat], "small", false)
-		station.erase(cat)
-	elif id == "kaochang":
-		_grill_task()
-	elif id == "paomian":
-		_noodle_task()
+		_fetch(id.substr(6))
+	elif id.begins_with("grill:"):
+		_grill_step(int(id.substr(6)))
+	elif id.begins_with("bowl:"):
+		_serve_bowl(int(id.substr(6)))
+	elif id == "kettle":
+		_boil()
 	elif id == "ganmao":
 		_shoo_cat()
 	_sync()
 
 
-func _fetch_task(cat: String, label: String) -> void:
-	var kid := _neediest(cat)
-	if kid.is_empty():
+# ---------- 货架 / 烤肠机上的字敲完了：先把东西和位置占上，我再走过去办 ----------
+# 有人要就现跑货架、现烤；没人要就是备货（零食放空筐，烤肠放上烤肠机）；筐里、保温箱里有的，小孩自己早拿走了
+func _fetch(shelf: String) -> void:
+	station.erase(shelf)
+	var got := _neediest_item(shelf)
+	if got.is_empty():
+		if not can_prep(shelf):
+			return
+		if shelf == "sausage":
+			_place_sausage(null, {}, "备烤肠")
+			return
+		var hprep: Dictionary = {"shelf": shelf, "kind": "snack", "store": _reserve_store("snack", shelf)}
+		if hprep.store == null:
+			return
+		var task := {"label": "备" + cat_name(shelf), "h": hprep, "steps": []}
+		var src: Vector2 = Vector2(SHELF_X[shelf], foot_y(SHELF_X[shelf]))
+		task.steps.append({"to": func() -> Vector2: return src, "act": func() -> void:
+			carry = shelf
+			snd.play("toss")})
+		task.steps.append(_hand_step(hprep))
+		tasks.append(task)
 		return
-	_item(kid, cat, "want").state = "fetch"
-	var task := {"label": label, "kid": kid, "steps": []}
-	var src: Vector2 = SODA_STAND if cat == "soda" else Vector2(SHELF_X[cat], foot_y(SHELF_X[cat]))
-	var pick := func() -> void:
-		carry = cat
-		snd.play("toss")
-	task.steps.append({"to": func() -> Vector2: return src, "act": pick})
-	if cat == "soda":
-		task.steps.append({"wait": true})
-	task.steps.append({"to": func() -> Vector2: return _hand_at(task, cat), "act": func() -> void: _hand(task, cat)})
-	tasks.append(task)
+	var kid: Dictionary = got[0]
+	var it: Dictionary = got[1]
+	if it.cat == "sausage":
+		it.state = "cook"
+		_place_sausage(kid, it, "放烤肠")
+		return
+	if it.cat == "noodle":
+		var bi := _free_bowl()
+		if bi < 0 or int(kettle.water) <= 0:
+			return
+		it.state = "cook"
+		var b := {"state": "pouring", "t": 0.0, "owner": kid, "item": it, "word": {}, "wordKind": "", "claimed": false, "what": ""}
+		bowls[bi] = b
+		kettle.water = int(kettle.water) - 1
+		if int(kettle.water) == 0:
+			kettle.word = _pick_from("boil", WordData.BOIL)
+		var act := func() -> void:
+			b.state = "steep"
+			b.t = 0.0
+			snd.play("pop")
+			_puff(NOODLE_AT + Vector2(0, -20), Color(1, 0.95, 0.85, 0.75))
+		tasks.append({"label": "冲泡面", "steps": [{"to": func() -> Vector2: return NOODLE_STAND, "act": act}]})
+		return
+	it.state = "fetch"
+	var h: Dictionary = {"kid": kid, "item": it, "shelf": shelf, "kind": "snack"}
+	var task2 := {"label": "拿" + cat_name(shelf), "kid": kid, "h": h, "steps": []}
+	var src2: Vector2 = Vector2(SHELF_X[shelf], foot_y(SHELF_X[shelf]))
+	task2.steps.append({"to": func() -> Vector2: return src2, "act": func() -> void:
+		carry = shelf
+		snd.play("toss")})
+	task2.steps.append(_hand_step(h))
+	tasks.append(task2)
 
 
-func _grill_task() -> void:
-	var kid := _neediest("sausage")
-	if kid.is_empty():
+func _place_sausage(owner: Variant, it: Variant, label: String) -> void:
+	var i := _free_grill()
+	if i < 0:
 		return
-	_item(kid, "sausage", "want").state = "fetch"
-	var task := {"label": "烤肠", "kid": kid, "steps": []}
-	var take := func() -> void:
-		carry = "sausage"
-		grill_on = 1.2
+	var s := {"state": "placing", "t": 0.0, "owner": owner, "item": it, "word": {}, "wordKind": "", "claimed": false, "what": ""}
+	grill[i] = s
+	var act := func() -> void:
+		s.state = "raw"
+		s.t = 0.0
+		s.claimed = false
 		snd.play("pop")
 		_puff(GRILL_AT + Vector2(0, -18), Color(1, 0.85, 0.6, 0.75))
-	task.steps.append({"to": func() -> Vector2: return GRILL_STAND, "act": take})
-	task.steps.append({"to": func() -> Vector2: return _hand_at(task, "sausage"), "act": func() -> void: _hand(task, "sausage")})
-	tasks.append(task)
+	tasks.append({"label": label, "steps": [{"to": func() -> Vector2: return GRILL_STAND, "act": act}]})
 
 
-func _noodle_task() -> void:
-	var kid := _neediest("noodle")
-	if kid.is_empty():
+# 烤肠机上某根的字敲完了：冒烟了 → 翻面；焦了 → 扔掉；烤好了 → 拿起来递过去（没人要就收保温箱）
+func _grill_step(i: int) -> void:
+	if grill[i] == null:
 		return
-	_item(kid, "noodle", "want").state = "fetch"
-	var task := {"label": "泡面", "kid": kid, "steps": []}
-	var take := func() -> void:
+	var s: Dictionary = grill[i]
+	s.word = {}
+	s.claimed = true
+	if s.state == "flip":
+		var act := func() -> void:
+			s.state = "cook"
+			s.t = 0.0
+			s.claimed = false
+			snd.play("pop")
+			_puff(GRILL_AT + Vector2(0, -18), Color(1, 0.9, 0.7, 0.7))
+		tasks.append({"label": "翻面", "steps": [{"to": func() -> Vector2: return GRILL_STAND, "act": act}]})
+		return
+	if s.state == "burnt":
+		var act2 := func() -> void:
+			grill[i] = null
+			snd.play("leave")
+			_float("扔了", GRILL_AT + Vector2(0, -30), "small")
+		tasks.append({"label": "扔焦的", "steps": [{"to": func() -> Vector2: return GRILL_STAND, "act": act2}]})
+		return
+	# ready：拿起来递给等着的人；原来那位走了就找下一个，都没人要就收保温箱
+	var h: Dictionary = {"shelf": "sausage", "kind": "sausage"}
+	var act3 := func() -> void:
+		grill[i] = null
+		h.kid = s.owner
+		h.item = s.item
+		carry = "sausage"
+		snd.play("pop")
+	tasks.append({"label": "递烤肠" if s.owner != null else "收烤肠", "steps": [
+		{"to": func() -> Vector2: return GRILL_STAND, "act": act3},
+		_hand_step(h)]})
+
+
+func _free_bowl() -> int:
+	for i in bowls.size():
+		if bowls[i] == null:
+			return i
+	return -1
+
+
+# 泡好的一碗的字敲完了：去暖壶那儿端起来递过去（原来那位走了就找下一个，都没人要就放那儿坨掉）
+func _serve_bowl(i: int) -> void:
+	if bowls[i] == null:
+		return
+	var s: Dictionary = bowls[i]
+	s.word = {}
+	s.claimed = true
+	s.wordKind = ""
+	var h: Dictionary = {"shelf": "noodle", "kind": "noodle", "soggy": s.state == "soggy"}
+	var act := func() -> void:
+		bowls[i] = null
+		h.kid = s.owner
+		h.item = s.item
 		carry = "noodle"
 		snd.play("pop")
-		_puff(NOODLE_AT + Vector2(0, -20), Color(1, 0.95, 0.85, 0.75))
-	task.steps.append({"to": func() -> Vector2: return NOODLE_STAND, "act": take})
-	task.steps.append({"to": func() -> Vector2: return _hand_at(task, "noodle"), "act": func() -> void: _hand(task, "noodle")})
-	tasks.append(task)
+	tasks.append({"label": "端泡面", "steps": [
+		{"to": func() -> Vector2: return NOODLE_STAND, "act": act},
+		_hand_step(h)]})
+
+
+# 暖壶没水了，敲了去烧一壶（6 秒）
+func _boil() -> void:
+	kettle.word = {}
+	kettle.claimed = true
+	var act := func() -> void:
+		kettle.claimed = false
+		kettle.boiling = R_BOIL
+		snd.play("pop")
+	tasks.append({"label": "烧水", "steps": [{"to": func() -> Vector2: return NOODLE_STAND, "act": act}]})
 
 
 func _shoo_cat() -> void:
@@ -882,84 +1106,255 @@ func _shoo_cat() -> void:
 		_float("把花猫哄出去了！", CAT_AT + Vector2(0, -28), "gold")
 
 
-func _hand_at(task: Dictionary, cat: String) -> Vector2:
-	var kid: Dictionary = task.kid
-	if cat == "soda" and kid.phase == "wait" and kid.goal in SODA_SPOTS:
-		return SODA_STAND
-	if kid.phase == "wait" and not _item(kid, cat, "fetch").is_empty():
-		return Vector2(kid.pos.x, foot_y(kid.pos.x))
-	var other := _neediest(cat, "want")
-	if other.is_empty():
+# 拿到手的东西递出去这一步：原来那人走了就给下一个要同样东西的；都没人要就收起来（保温箱、空筐），放不下就算了
+func _hand_step(h: Dictionary) -> Dictionary:
+	var resolve := func() -> void:
+		if h.get("store", null) != null:
+			return
+		var kk: Variant = h.get("kid", null)
+		if kk != null and kk.phase == "wait":
+			return
+		var got := _neediest_item(String(h.shelf))
+		if not got.is_empty():
+			h.kid = got[0]
+			h.item = got[1]
+			got[1].state = "fetch"
+		else:
+			h.kid = null
+			h.item = null
+			h.store = _reserve_store(String(h.kind), String(h.shelf))
+	var to_f := func() -> Vector2:
+		var kk: Variant = h.get("kid", null)
+		if kk != null and kk.phase == "wait":
+			return Vector2(kk.pos.x, foot_y(kk.pos.x))
+		var st: Variant = h.get("store", null)
+		if typeof(st) == TYPE_STRING:
+			return _warm_stand()
+		if st != null:
+			return _stash_stand(int(st))
 		return Vector2(-1, -1)
-	_item(other, cat, "want").state = "fetch"
-	task.kid = other
-	if cat == "soda" and other.goal in SODA_SPOTS:
-		return SODA_STAND
-	return Vector2(other.pos.x, foot_y(other.pos.x))
-
-
-func _hand(task: Dictionary, cat: String) -> void:
-	var kid: Dictionary = task.kid
-	var it := _item(kid, cat, "fetch")
-	var from := feet() + Vector2(-facing * 10, -66)
-	carry = ""
-	if kid.phase != "wait" or it.is_empty():
-		_float("没人要了，放回去", from + Vector2(0, -20), "small")
-		return
-	it.state = "done"
-	flies.append({"cat": cat, "from": from, "to": Vector2(kid.pos.x, kid_top(kid) + 40), "age": 0.0})
-	_paid_check(kid)
-
-
-func _bottle_task() -> void:
-	var list: Array[Dictionary] = []
-	for b in bottles:
-		if not b.claimed:
-			b.claimed = true
-			list.append(b)
-	if list.is_empty():
-		return
-	var task := {"label": "回收", "steps": []}
-	var grab := func() -> void:
-		for b in list:
-			bottles.erase(b)
-		carry = "bottles"
-		carry_n += list.size()
-		snd.play("clink")
-		_float("+%d毛" % list.size(), CRATE_BOTTLE + Vector2(0, -40), "small")
-	var drop := func() -> void:
-		bottles_collected += carry_n
-		carry_n = 0
+	var act_f := func() -> void:
 		carry = ""
-		snd.play("clink")
-		_puff(SODA_STAND + Vector2(-10, -22), Color(0.9, 0.95, 1, 0.7))
-	# 空瓶都搁在筐上：走到筐边一次收完，不用掉头跑
-	task.steps.append({"to": func() -> Vector2: return SODA_STAND, "act": grab})
-	task.steps.append({"to": func() -> Vector2: return SODA_STAND, "act": drop})
-	tasks.append(task)
+		var kk: Variant = h.get("kid", null)
+		if kk == null or kk.phase != "wait":
+			h.kid = null
+			if h.get("store", null) != null:
+				_put_store(h)
+			else:
+				_float("放回去了", feet() + Vector2(0, -60), "small")
+			return
+		var kid: Dictionary = kk
+		var it: Dictionary = h.item
+		it.state = "done"
+		if bool(h.get("soggy", false)):
+			it["soggy"] = true
+		var from := feet() + Vector2(-facing * 10, -66)
+		flies.append({"cat": it.cat, "from": from, "to": Vector2(kid.pos.x, kid_top(kid) + 40), "age": 0.0})
+		_paid_check(kid)
+	return {"resolve": resolve, "to": to_f, "act": act_f}
+
+
+# 烤肠机上的火候：放上去 5 秒冒烟（挂「翻面」的字）→ 翻完 5 秒烤好 → 放着不拿会焦
+func _cook_tick(dt: float) -> void:
+	for i in grill.size():
+		var s: Variant = grill[i]
+		if s == null or bool(s.claimed) or s.state == "placing":
+			continue
+		s.t = float(s.t) + dt
+		if s.state == "raw" and float(s.t) >= R_RAW:
+			s.state = "flip"
+			s.t = 0.0
+			s.word = _pick_from("flip", WordData.FLIP)
+			s.wordKind = "flip"
+			s.what = "烤肠·冒烟了，翻面"
+			snd.play("pop")
+			_puff(GRILL_AT + Vector2(0, -22), Color(0.85, 0.85, 0.85, 0.7))
+		elif s.state == "flip" and float(s.t) >= flip_window:
+			_burn(i)
+		elif s.state == "cook" and float(s.t) >= R_COOK:
+			s.state = "ready"
+			s.t = 0.0
+			s.word = {}
+			s.wordKind = ""
+			snd.play("pop")
+			_puff(GRILL_AT + Vector2(0, -20), Color(1, 0.9, 0.7, 0.6))
+		elif s.state == "ready" and float(s.t) >= ready_window:
+			_burn(i)
+	# 泡面的碗：泡 7 秒好（挂「端面」的字）→ 泡好 8 秒不端就坨（还能端，折半）
+	for bi in bowls.size():
+		var b: Variant = bowls[bi]
+		if b == null or bool(b.claimed) or b.state == "pouring":
+			continue
+		b.t = float(b.t) + dt
+		if b.state == "steep" and float(b.t) >= R_STEEP:
+			b.state = "ready"
+			b.t = 0.0
+			b.word = _pick_from("serve_noodle", WordData.SERVE_NOODLE)
+			b.wordKind = "serve"
+			b.what = "泡面·泡好了"
+			snd.play("pop")
+		elif b.state == "ready" and float(b.t) >= R_SOGGY:
+			b.state = "soggy"
+			b.t = 0.0
+			b.what = "泡面·坨了，折半"
+			_float("泡坨了…", NOODLE_AT + Vector2(0, -26), "bad")
+	# 暖壶：烧一壶 6 秒，烧好又能冲 3 碗
+	if float(kettle.boiling) > 0.0:
+		kettle.boiling = maxf(0.0, float(kettle.boiling) - dt)
+		if float(kettle.boiling) <= 0.0:
+			kettle.boiling = 0.0
+			kettle.water = R_WATER
+			snd.play("pop")
+			_float("水开了", NOODLE_AT + Vector2(0, -30), "small")
+	_adopt()
+
+
+# 烤焦了：赔 3 角，挂「扔焦的」的字，等我去扔掉；本来要它的那位重新要一根
+func _burn(i: int) -> void:
+	var s: Dictionary = grill[i]
+	s.state = "burnt"
+	s.t = 0.0
+	s.word = _pick_from("burnt", WordData.BURNT)
+	s.wordKind = "burnt"
+	s.what = "烤肠·焦了扔掉"
+	sales = maxi(0, sales - BURNT_COST)
+	burnt_n += 1
+	_unown(s)
+	_float("烤焦了 -%d毛" % BURNT_COST, GRILL_AT + Vector2(0, -28), "bad")
+	snd.play("leave")
+	_puff(GRILL_AT + Vector2(0, -22), Color(0.25, 0.25, 0.25, 0.8))
+
+
+func _unown(s: Dictionary) -> void:
+	if s.owner == null:
+		return
+	var it: Variant = s.get("item", null)
+	if it != null and not (it as Dictionary).is_empty():
+		it.state = "want"
+	s.owner = null
+
+
+# 人走了留下的烤肠，给下一个要烤肠的（保温箱里有现成的，就先拿温着的，烤肠机上的留着）
+func _adopt() -> void:
+	for i in grill.size():
+		var s: Variant = grill[i]
+		if s == null or s.owner != null or s.state == "burnt":
+			continue
+		if int(warm.n) > 0:
+			continue
+		for k in kids:
+			if k.phase != "wait":
+				continue
+			var it := _item(k, "sausage", "want")
+			if it.is_empty():
+				continue
+			s.owner = k
+			s.item = it
+			it.state = "cook"
+			break
+	for bi in bowls.size():
+		var b: Variant = bowls[bi]
+		if b == null or b.owner != null:
+			continue
+		for k in kids:
+			if k.phase != "wait":
+				continue
+			var it2 := _item(k, "noodle", "want")
+			if it2.is_empty():
+				continue
+			b.owner = k
+			b.item = it2
+			it2.state = "cook"
+			break
 
 
 # ---------- 挂在东西上的字 ----------
 func _sync() -> void:
 	var full := tasks.size() >= HANDS
 	var live := {}
-	# 备货：只要没备满，货架上就挂着这样货的字
-	for cat in CATS:
-		if stock_of(cat) >= stock_cap(cat):
-			continue
+	# 货架、烤肠机上的字：有人要，或者还能备货，才挂着；没人要了摘下来收着（下回还是这句）
+	var shelves: Array[String] = CATS.duplicate()
+	shelves.append("sausage")
+	shelves.append("noodle")
+	for cat in shelves:
+		var want := not _neediest(cat).is_empty()
+		var show := want or can_prep(cat)
+		if show and not station.has(cat):
+			station[cat] = _pick_pool(cat)
+			parked.erase(cat)
+		elif not show and station.has(cat):
+			parked[cat] = station[cat]
+			station.erase(cat)
 		if not station.has(cat):
-			station[cat] = _pick_word(cat)
+			continue
 		var w: Dictionary = station[cat]
-		live["shelf:" + cat] = _target(w.t, w.p,
-			"%s %d/%d" % [cat_name(cat), stock_of(cat), stock_cap(cat)], full)
-	# 有人要烤肠，柜台上就挂「烤肠」
-	if not _neediest("sausage").is_empty():
-		live["kaochang"] = _target("烤肠", "kao chang", "烤肠机", full)
-	if not _neediest("noodle").is_empty():
-		live["paomian"] = _target("泡面", "pao mian", "暖壶泡面", full)
+		var disabled := full
+		var why := "手上满了"
+		var what := cat_name(cat)
+		if cat == "sausage":
+			what = "烤肠机" if want else "备货 烤肠"
+			if _free_grill() < 0:
+				disabled = true
+				why = "烤肠机满了"
+		elif cat == "noodle":
+			what = "暖壶泡面"
+			if _free_bowl() < 0 or int(kettle.water) <= 0:
+				disabled = true
+				why = "没空碗了" if int(kettle.water) > 0 else "暖壶没水了"
+		elif not want:
+			what = "备货 " + what
+		live["shelf:" + cat] = _target(w.t, w.p, what, disabled, why)
+	# 烤肠机上每根的字：冒烟了要翻面、烤好了递过去 / 收保温箱、焦了扔掉
+	for i in grill.size():
+		var s: Variant = grill[i]
+		if s == null:
+			continue
+		var wd: Dictionary = s.get("word", {})
+		if wd.is_empty():
+			continue
+		live["grill:%d" % i] = _target(wd.t, wd.p, String(s.get("what", "烤肠")), full, "手上满了")
+	# 烤好的肠：有主的递过去，没主的收保温箱；保温箱满了、也没人要，就只能看着它焦
+	for i in grill.size():
+		var s: Variant = grill[i]
+		if s == null or s.state != "ready" or bool(s.claimed):
+			continue
+		var kind := ""
+		if s.owner != null:
+			kind = "serve"
+		elif _warm_room() or not _neediest("sausage").is_empty():
+			kind = "store"
+		if kind != String(s.wordKind):
+			s.wordKind = kind
+			if not s.has("words"):
+				s.words = {}
+			if kind == "":
+				s.word = {}
+				s.what = "烤肠·熟了"
+			else:
+				if not s.words.has(kind):
+					s.words[kind] = _pick_from("serve_sausage" if kind == "serve" else "store",
+						WordData.SERVE_SAUSAGE if kind == "serve" else WordData.STORE)
+				elif not _code_free(WordData.strip_spaces(String(s.words[kind].p))):
+					s.words[kind] = _pick_from("serve_sausage" if kind == "serve" else "store",
+						WordData.SERVE_SAUSAGE if kind == "serve" else WordData.STORE)
+				s.word = s.words[kind]
+				s.what = "烤肠·熟了" if kind == "serve" else "烤肠·收进保温箱"
+	# 泡好的面、暖壶没水了、花猫溜进来了
+	for bi in bowls.size():
+		var b: Variant = bowls[bi]
+		if b == null:
+			continue
+		var wb: Dictionary = b.get("word", {})
+		if wb.is_empty():
+			continue
+		live["bowl:%d" % bi] = _target(wb.t, wb.p, String(b.get("what", "泡面")), full, "手上满了")
+	var wk: Dictionary = kettle.get("word", {})
+	if not wk.is_empty():
+		live["kettle"] = _target(wk.t, wk.p, "暖壶没水了", full, "手上满了")
 	if cat_active:
-		live["ganmao"] = _target("赶猫", "gan mao", "花猫进店", full)
+		live["ganmao"] = _target("赶猫", "gan mao", "花猫进店", full, "手上满了")
 	targets = live
+	_row_layout()
 	if buffer != "":
 		var ok := false
 		for id in targets:
@@ -969,43 +1364,112 @@ func _sync() -> void:
 			buffer = ""
 
 
-func _target(text: String, pinyin: String, what: String, disabled: bool) -> Dictionary:
+func _target(text: String, pinyin: String, what: String, disabled: bool, why: String = "手上满了") -> Dictionary:
 	return {"t": text, "p": pinyin, "code": WordData.strip_spaces(pinyin), "what": what,
-		"disabled": disabled, "why": "手上满了"}
+		"disabled": disabled, "why": why}
 
 
-func _pick_word(cat: String) -> Dictionary:
-	var avoid: Array[String] = ["qishui", "qizi", "huishou", "paomian", "ganmao"]
+# 现在挂着的所有字（挑新词时避开跟它们撞开头）
+func _live_codes() -> Array[String]:
+	var out: Array[String] = ["qishui", "qizi", "huishou", "ganmao"]
 	for c in station:
-		avoid.append(WordData.strip_spaces(station[c].p))
-	var pool: Array = WordData.SHELF_WORDS[cat].duplicate()
-	pool.shuffle()
-	var used: Array = used_words.get(cat, [])
+		out.append(WordData.strip_spaces(station[c].p))
+	for s in grill:
+		if s != null and s.word != null and not (s.word as Dictionary).is_empty():
+			out.append(WordData.strip_spaces(s.word.p))
+	for b in bowls:
+		if b != null and b.word != null and not (b.word as Dictionary).is_empty():
+			out.append(WordData.strip_spaces(b.word.p))
+	var wk: Dictionary = kettle.get("word", {})
+	if not wk.is_empty():
+		out.append(WordData.strip_spaces(wk.p))
+	return out
+
+
+func _code_free(code: String) -> bool:
+	for a in _live_codes():
+		if WordData.conflicts(code, a):
+			return false
+	return true
+
+
+# 从池子里挑一句：避开现在挂着的、不跟它们撞开头；一天里一句只用一次
+func _pick_from(key: String, pool: Array) -> Dictionary:
+	var avoid := _live_codes()
+	var shuffled := pool.duplicate()
+	shuffled.shuffle()
+	var used: Array = used_words.get(key, [])
 	var fallback := {}
-	for w in pool:
+	for w in shuffled:
 		var code := WordData.strip_spaces(w.p)
 		var clash := false
 		for a in avoid:
 			if WordData.conflicts(code, a):
 				clash = true
+				break
 		if clash:
 			continue
 		if not used.has(w.t):
 			used.append(w.t)
-			used_words[cat] = used
+			used_words[key] = used
 			return w
 		if fallback.is_empty():
 			fallback = w
 	if fallback.is_empty():
-		fallback = pool[0]
+		fallback = shuffled[0]
 	return fallback
+
+
+func _pick_word(cat: String) -> Dictionary:
+	return _pick_from(cat, WordData.SHELF_WORDS[cat])
+
+
+# 货架上的字：零食用货名词，烤肠用点烤肠的话
+func _pick_pool(cat: String) -> Dictionary:
+	if cat == "sausage":
+		return _pick_from("sausage", WordData.SAUSAGE)
+	if cat == "noodle":
+		return _pick_from("noodle", WordData.NOODLE)
+	return _pick_word(cat)
+
+
+# 烤肠机那一排字牌：烤肠本身的字 + 烤肠机上各根的字，在烤肠机上方横着排开、不叠
+func _tag_width(tg: Dictionary) -> float:
+	var lay := _station_layout(tg.t, tg.p, 12, 8, f_hei, f_mono)
+	var what: String = String(tg.what) + ("·" + String(tg.why) if tg.disabled else "")
+	var ww := f_hei_b.get_string_size(what, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x
+	return maxf(float(lay[1]), ww) + 8.0
+
+
+func _row_layout() -> void:
+	tag_at = {}
+	var ids: Array[String] = []
+	for key in ["shelf:sausage", "grill:0", "grill:1", "grill:2", "shelf:noodle", "bowl:0", "bowl:1", "kettle"]:
+		if targets.has(key):
+			ids.append(key)
+	if ids.size() < 2:
+		return
+	var total := 0.0
+	for id in ids:
+		total += _tag_width(targets[id]) + 4.0
+	var x := 319.0 - (total - 4.0) / 2.0
+	for id in ids:
+		var w := _tag_width(targets[id])
+		tag_at[id] = Vector2(x + w / 2.0, ROW_Y)
+		x += w + 4.0
 
 
 func _tag_anchor(id: String) -> Vector2:
 	if id == "qizi":
 		return scr(feet() + Vector2(0, -big(tex_me).y - 6))
+	if tag_at.has(id):
+		return tag_at[id]
 	if id.begins_with("shelf:"):
 		return TAG_AT[id.substr(6)]
+	if id.begins_with("grill:"):
+		return TAG_AT["sausage"]
+	if id.begins_with("bowl:") or id == "kettle":
+		return TAG_AT["noodle"]
 	return TAG_AT[id]
 
 
@@ -1077,7 +1541,7 @@ func _space() -> void:
 		phase = "play"
 		snd.play("door")
 		snd.set_music(true)
-		_say("start", "姥姥", "今天柜台上添了暖壶和泡面：有人要泡面，敲「泡面」去泡一碗。花猫会来偷吃，看见它敲「赶猫」！", tex_grandma, "好嘞", "hao lei")
+		_say("start", "姥姥", "今天柜台上添了暖壶和泡面：有人要泡面就敲「泡面」泡上，泡好了敲字端过去；暖壶没水了记得烧水。花猫会来偷吃，看见它敲「赶猫」！", tex_grandma, "好嘞", "hao lei")
 	elif phase == "result" and result_t > 2.4:
 		if bot and not shot:
 			return
@@ -1237,7 +1701,6 @@ func _fx_tick(dt: float) -> void:
 		if banner.age > 2.2:
 			banner = {}
 	combo_pop = maxf(0.0, combo_pop - dt)
-	grill_on = maxf(0.0, grill_on - dt)
 	if phase == "play":
 		if cat_active:
 			cat_t -= dt
@@ -1319,8 +1782,10 @@ func _draw_world() -> void:
 		_screen_space(c)
 		c.draw_texture(floor_layers[i].tex, Vector2.ZERO)
 		c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-		# 烤肠机搁在柜台上，跟柜台一起画（压住柜台后面的人）
+		# 烤肠机、保温箱、备货筐搁在柜台上，跟柜台一起画（压住柜台后面的人）
 		if String(floor_layers[i].get("name", "")) == "counter":
+			_draw_stash(c)
+			_draw_warm(c)
 			_draw_grill(c)
 			_draw_noodle_station(c)
 	if cat_active:
@@ -1457,7 +1922,7 @@ func _draw_item(c: Node2D, cat: String, p: Vector2) -> void:
 	c.draw_rect(r, col.darkened(0.55), false, 1.0)
 
 
-# 柜台上的烤肠机（老构图坐标，跟柜台一起画）
+# 柜台上的烤肠机（老构图坐标，跟柜台一起画）：3 个位，每根按火候画（生 / 冒烟 / 烤着 / 好了 / 焦了）
 func _draw_grill(c: Node2D) -> void:
 	var base := GRILL_AT
 	var w := 56.0
@@ -1466,37 +1931,170 @@ func _draw_grill(c: Node2D) -> void:
 	c.draw_rect(Rect2(r.position + Vector2(2.0, 2.0), r.size), Color(0, 0, 0, 0.35))
 	c.draw_rect(r, Color("#4a3a2a"))
 	c.draw_rect(Rect2(r.position + Vector2(2.0, 2.0), r.size - Vector2(4, 4)), Color("#b8b0a2"))
-	# 加热滚筒和一排烤肠
-	c.draw_rect(Rect2(r.position + Vector2(3.0, 2.0), Vector2(w - 6.0, 10.0)), Color("#3a2218"))
-	for i in 6:
-		var sx: float = r.position.x + 5.0 + i * 8.0
-		c.draw_rect(Rect2(sx, r.position.y + 7.0, 7.0, 3.0), Color("#5a3020"))
-		c.draw_rect(Rect2(sx, r.position.y + 6.0, 7.0, 2.5), Color("#c8452e"))
-		c.draw_rect(Rect2(sx, r.position.y + 6.0, 7.0, 1.0), Color("#e88a6a"))
+	# 加热滚筒
+	c.draw_rect(Rect2(r.position + Vector2(3.0, 2.0), Vector2(w - 6.0, 12.0)), Color("#3a2218"))
 	c.draw_rect(Rect2(r.position.x + 5.0, r.position.y + 16.0, w - 10.0, 6.0), Color("#6a6258"))
 	c.draw_rect(Rect2(r.position.x + 7.0, r.position.y + 18.0, 10.0, 2.0), Color("#2a2a2a"))
 	var on := 0.5 + 0.5 * sin(real_t * 3.0)
 	c.draw_circle(Vector2(r.position.x + w - 9.0, r.position.y + 6.0), 2.0,
 		Color(1.0, 0.35, 0.15, 0.55 + 0.45 * on))
-	if grill_on > 0.0:
-		var a := clampf(grill_on / 1.2, 0.0, 1.0)
-		for i in 3:
-			var px: float = r.position.x + 12.0 + i * 14.0
-			var py: float = r.position.y - 4.0 - fmod(real_t * 18.0 + i * 7.0, 14.0)
-			c.draw_circle(Vector2(px, py), 2.0, Color(1, 1, 1, 0.35 * a))
+	# 3 个位子上的烤肠
+	for i in grill.size():
+		var s: Variant = grill[i]
+		if s == null:
+			continue
+		var cx: float = r.position.x + 11.0 + i * 17.0
+		var cy: float = r.position.y + 9.0
+		match String(s.state):
+			"placing", "raw":
+				# 生的：粉红
+				c.draw_rect(Rect2(cx - 5.0, cy - 3.0, 10.0, 5.0), Color("#e8a090"))
+				c.draw_rect(Rect2(cx - 5.0, cy - 3.0, 10.0, 5.0), Color("#8a4a3a"), false, 1.0)
+			"flip":
+				# 冒烟了：深红 + 烟
+				c.draw_rect(Rect2(cx - 5.0, cy - 3.0, 10.0, 5.0), Color("#b83a22"))
+				c.draw_rect(Rect2(cx - 5.0, cy - 3.0, 10.0, 5.0), Color("#5a1a10"), false, 1.0)
+				var blink := 0.5 + 0.5 * sin(real_t * 14.0)
+				for j in 2:
+					var py := cy - 6.0 - fmod(real_t * 16.0 + j * 6.0 + i * 3.0, 10.0)
+					c.draw_circle(Vector2(cx - 2.0 + j * 4.0, py), 1.6, Color(0.95, 0.95, 0.95, 0.35 + 0.4 * blink))
+			"cook":
+				c.draw_rect(Rect2(cx - 5.0, cy - 3.0, 10.0, 5.0), Color("#c8452e"))
+				c.draw_rect(Rect2(cx - 5.0, cy - 3.0, 10.0, 1.5), Color("#e88a6a"))
+				c.draw_rect(Rect2(cx - 5.0, cy - 3.0, 10.0, 5.0), Color("#7a1e14"), false, 1.0)
+			"ready":
+				c.draw_rect(Rect2(cx - 5.0, cy - 3.0, 10.0, 5.0), Color("#d84a2a"))
+				c.draw_rect(Rect2(cx - 5.0, cy - 3.0, 10.0, 1.5), Color("#ffb07a"))
+				c.draw_rect(Rect2(cx - 5.0, cy - 3.0, 10.0, 5.0), Color("#7a1e14"), false, 1.0)
+				if bool(s.owner != null):
+					# 有主的：上面一个小感叹，等人敲字来拿
+					c.draw_circle(Vector2(cx, cy - 7.0), 1.8, Color(1.0, 0.85, 0.3, 0.6 + 0.4 * on))
+			"burnt":
+				c.draw_rect(Rect2(cx - 5.0, cy - 3.0, 10.0, 5.0), Color("#2a2420"))
+				c.draw_rect(Rect2(cx - 5.0, cy - 3.0, 10.0, 5.0), Color("#000000"), false, 1.0)
+
+
+# 柜台左段的保温箱：温着几根烤肠（小人正拿过去的画个虚的）
+func _draw_warm(c: Node2D) -> void:
+	var p := WARM_AT
+	var r := Rect2(p.x - 11.0, p.y - 17.0, 22.0, 15.0)
+	c.draw_rect(Rect2(r.position + Vector2(1.5, 1.5), r.size), Color(0, 0, 0, 0.3))
+	c.draw_rect(r, Color("#e8dcc0"))
+	c.draw_rect(Rect2(r.position.x - 1.0, r.position.y - 3.0, r.size.x + 2.0, 4.0), Color("#b8282c"))
+	c.draw_rect(r, Color("#5a3a20"), false, 1.0)
+	var n: int = int(warm.n) + int(warm.coming)
+	for i in mini(n, 5):
+		var sx: float = r.position.x + 4.0 + i * 4.0
+		c.draw_rect(Rect2(sx, r.position.y + 5.0, 3.0, 7.0), Color("#c8452e") if i < int(warm.n) else Color(0.78, 0.27, 0.18, 0.45))
+
+
+# 柜台左段的 4 个备货小筐：放着的画一包货，正搬来的画虚的
+func _draw_stash(c: Node2D) -> void:
+	for i in stash.size():
+		var p := _stash_pos(i)
+		var r := Rect2(p.x - 8.0, p.y - 9.0, 16.0, 9.0)
+		c.draw_rect(Rect2(r.position + Vector2(1.0, 1.0), r.size), Color(0, 0, 0, 0.25))
+		c.draw_rect(r, Color("#a8783a"))
+		c.draw_rect(Rect2(r.position.x, r.position.y + 3.0, r.size.x, 1.0), Color("#6a4a20"))
+		c.draw_rect(Rect2(r.position.x, r.position.y + 6.0, r.size.x, 1.0), Color("#6a4a20"))
+		c.draw_rect(r, Color("#4a2e14"), false, 1.0)
+		var s: Variant = stash[i]
+		if s == null:
+			continue
+		var col: Color = PACK_COL.get(String(s.shelf), Color.WHITE)
+		if String(s.state) == "in":
+			c.draw_rect(Rect2(p.x - 4.0, p.y - 15.0, 8.0, 7.0), col)
+			c.draw_rect(Rect2(p.x - 3.0, p.y - 13.0, 6.0, 1.5), Color(1, 1, 1, 0.7))
+		else:
+			c.draw_rect(Rect2(p.x - 4.0, p.y - 15.0, 8.0, 7.0), Color(col, 0.35))
+
+
+# 烤肠机 / 泡面位上每根的火候小条（屏幕坐标）：冒烟、快焦的时候变红
+func _draw_cook_bars(c: Node2D) -> void:
+	for i in grill.size():
+		var s: Variant = grill[i]
+		if s == null or bool(s.claimed) or s.state == "placing":
+			continue
+		var frac := 1.0
+		var urgent := false
+		if s.state == "raw":
+			frac = float(s.t) / R_RAW
+		elif s.state == "flip":
+			frac = 1.0 - float(s.t) / flip_window
+			urgent = true
+		elif s.state == "cook":
+			frac = float(s.t) / R_COOK
+		elif s.state == "ready":
+			frac = 1.0 - float(s.t) / ready_window
+			urgent = true
+		else:
+			continue
+		var bx := 319.0 + (i - 1) * 11.0 - 5.0
+		var by := 181.0
+		c.draw_rect(Rect2(bx, by, 10.0, 3.0), Color(0, 0, 0, 0.55))
+		var col := Color("#e8b040")
+		if urgent:
+			col = Color("#e04a30") if frac < 0.35 else Color("#e8a030")
+		c.draw_rect(Rect2(bx, by, 10.0 * clampf(frac, 0.0, 1.0), 3.0), col)
+	# 泡面的碗：泡着 / 快坨了
+	for bi in bowls.size():
+		var b: Variant = bowls[bi]
+		if b == null or bool(b.claimed) or b.state in ["pouring", "soggy"]:
+			continue
+		var bfrac := 1.0
+		var burgent := false
+		if b.state == "steep":
+			bfrac = float(b.t) / R_STEEP
+		elif b.state == "ready":
+			bfrac = 1.0 - float(b.t) / R_SOGGY
+			burgent = true
+		var bbx := 341.0 + bi * 14.0 - 5.0
+		var bby := 181.0
+		c.draw_rect(Rect2(bbx, bby, 10.0, 3.0), Color(0, 0, 0, 0.55))
+		var bcol := Color("#e8b040")
+		if burgent:
+			bcol = Color("#e04a30") if bfrac < 0.35 else Color("#e8a030")
+		c.draw_rect(Rect2(bbx, bby, 10.0 * clampf(bfrac, 0.0, 1.0), 3.0), bcol)
 
 
 # 柜台上的暖壶和泡面碗
 func _draw_noodle_station(c: Node2D) -> void:
 	var b := NOODLE_AT
+	# 暖壶
 	c.draw_rect(Rect2(b.x - 16, b.y - 28, 14, 28), Color("#c8402a"))
 	c.draw_rect(Rect2(b.x - 14, b.y - 33, 10, 6), Color("#e0b880"))
 	c.draw_rect(Rect2(b.x - 16, b.y - 28, 14, 28), Color("#5a1a10"), false, 1.0)
-	c.draw_rect(Rect2(b.x - 13, b.y - 22, 8, 2), Color("#f0d8a0"))
-	for i in 3:
-		c.draw_rect(Rect2(b.x + 2, b.y - 8 - i * 6, 18, 6), Color("#f2ead8"))
-		c.draw_rect(Rect2(b.x + 2, b.y - 8 - i * 6, 18, 6), Color("#7a5a3a"), false, 1.0)
-	c.draw_rect(Rect2(b.x + 2, b.y - 22, 18, 3), Color("#e8a040"))
+	# 水位：3 格小窗（烧水中三格都亮，冒白汽）
+	for i in R_WATER:
+		var on := i < int(kettle.water) or float(kettle.boiling) > 0.0 or int(kettle.water) <= 0
+		c.draw_rect(Rect2(b.x - 14 + i * 4, b.y - 20, 3, 5), Color("#f0d8a0") if on else Color(0.3, 0.12, 0.08, 0.8))
+	if float(kettle.boiling) > 0.0:
+		for i in 3:
+			var bb := fmod(real_t * 9.0 + i * 1.7, 2.0)
+			c.draw_circle(Vector2(b.x - 13 + i * 3, b.y - 35 - bb * 4.0), 1.2, Color(1, 1, 1, 0.7))
+	# 两个碗：空的叠着放，泡着的冒热气，泡好的发黄，坨了发暗
+	for i in bowls.size():
+		var s: Variant = bowls[i]
+		var bx: float = b.x + 4 + i * 11.0
+		var by: float = b.y - 1
+		if s == null:
+			c.draw_rect(Rect2(bx, by - 4, 9, 4), Color("#f2ead8"))
+			c.draw_rect(Rect2(bx, by - 4, 9, 4), Color("#7a5a3a"), false, 1.0)
+			continue
+		var col := Color("#f6e8c8")
+		if s.state == "ready":
+			col = Color("#ffe9a0")
+		elif s.state == "soggy":
+			col = Color("#d8c8a0")
+		c.draw_rect(Rect2(bx, by - 9, 9, 9), col)
+		c.draw_rect(Rect2(bx, by - 10, 9, 2), Color("#e8a040"))
+		c.draw_rect(Rect2(bx, by - 9, 9, 9), Color("#7a3a1a"), false, 1.0)
+		if s.state == "steep":
+			for j in 2:
+				var py := by - 12.0 - fmod(real_t * 12.0 + j * 4.0 + i * 2.0, 8.0)
+				c.draw_circle(Vector2(bx + 2.0 + j * 4.0, py), 1.4, Color(1, 1, 1, 0.45))
+		if bool(s.claimed):
+			c.draw_rect(Rect2(bx, by - 9, 9, 9), Color(0, 0, 0, 0.25))
 
 
 # 花猫：蹲在地上偷吃
@@ -1544,6 +2142,7 @@ func _draw_tags() -> void:
 	ids.sort_custom(func(a: String, b: String) -> bool: return _tag_anchor(a).y < _tag_anchor(b).y)
 	for id in ids:
 		_draw_station_tag(c, id, targets[id])
+	_draw_cook_bars(c)
 	for k in kids:
 		if k.phase == "wait":
 			if k.story == "deaf" and not k.understood:
@@ -1699,7 +2298,7 @@ func _draw_kid_tag(c: Node2D, k: Dictionary) -> void:
 			label = String(k.en)
 		elif k.story == "martian":
 			label = WordData.MARTIAN_MAP[it.cat]
-		if it.state == "fetch":
+		if it.state == "fetch" or it.state == "cook":
 			label += "…"
 		parts.append({"text": label, "state": it.state})
 	var w := 0.0
@@ -1862,11 +2461,11 @@ func _draw_day_card(c: Node2D) -> void:
 	c.draw_line(Vector2(x, r.position.y + 72), Vector2(x + w, r.position.y + 72), Color("#c8a878"), 1.0)
 	c.draw_multiline_string(f_kai, Vector2(x, r.position.y + 94), "姥姥说：今天添了暖壶和泡面，还有花猫总来偷吃。", HORIZONTAL_ALIGNMENT_LEFT, w, 14, -1, Color("#7a5a8a"))
 	var lines := [
-		"货架上的字照样敲，备好的货小孩来了自己拿",
-		"有人要泡面就敲「泡面」，去暖壶那儿泡一碗端过去",
-		"花猫溜进来偷吃时敲「赶猫」，晚了它会叼走东西",
-		"奥数小孩头上挂一道题，按数字键答对了他才买；答错再出一道",
-		"答对了他请你明天去旁边奶茶店看店，还给报酬",
+		"货架上的字照样敲：搬进筐里备着，有人要的货筐里有就自己拿",
+		"有人要泡面就敲「泡面」泡一碗 → 泡好了敲字端过去；泡久了会坨（折半）",
+		"暖壶能冲 3 碗，没水了要敲「烧水」；花猫溜进来偷吃就敲「赶猫」",
+		"烤肠机：敲「烤肠」放一根 → 冒烟了敲「翻面」→ 烤好了敲了递过去或收保温箱",
+		"奥数小孩头上挂一道题，按数字键答对了他才买；答对了请你明天去奶茶店看店",
 	]
 	var yy := r.position.y + 126
 	for l in lines:
@@ -1983,23 +2582,42 @@ func _bot_tick(dt: float) -> void:
 	var goal := ""
 	if targets.has("ganmao") and not targets.ganmao.disabled:
 		goal = "ganmao"
-	if goal == "" and targets.has("kaochang") and not targets.kaochang.disabled and not _neediest("sausage").is_empty():
-		goal = "kaochang"
-	if goal == "" and targets.has("paomian") and not targets.paomian.disabled and not _neediest("noodle").is_empty():
-		goal = "paomian"
+	# 烤肠机上冒烟 / 快焦 / 焦了的先办：挑最急的那根
+	if goal == "":
+		var best_t := 1e9
+		for id in targets:
+			if not String(id).begins_with("grill:") or targets[id].disabled:
+				continue
+			var gs: Variant = grill[int(String(id).substr(6))]
+			if gs == null:
+				continue
+			var left := 0.5
+			if gs.state == "flip":
+				left = flip_window - float(gs.t)
+			elif gs.state == "ready":
+				left = ready_window - float(gs.t)
+			elif gs.state == "burnt":
+				left = 0.0
+			if left < best_t:
+				best_t = left
+				goal = id
+	if goal == "" and targets.has("kettle") and not targets.kettle.disabled:
+		goal = "kettle"
+	if goal == "":
+		for id in targets:
+			if String(id).begins_with("bowl:") and not targets[id].disabled:
+				goal = id
+				break
 	if goal == "":
 		var best := -1.0
 		for id in targets:
-			if not id.begins_with("shelf:") or targets[id].disabled:
+			if not String(id).begins_with("shelf:") or targets[id].disabled:
 				continue
-			var cat: String = id.substr(6)
-			var score := float(stock_cap(cat) - stock_of(cat))
-			for k in kids:
-				if k.phase != "wait" or not k.understood:
-					continue
-				for it in k.items:
-					if it.cat == cat and it.state == "want":
-						score += 20.0 + (1.0 - k.pat / k.pat_max) * 10.0
+			var cat: String = String(id).substr(6)
+			var nk := _neediest(cat)
+			var score := 2.0
+			if not nk.is_empty():
+				score = 20.0 + (1.0 - nk.pat / nk.pat_max) * 10.0
 			if score > best:
 				best = score
 				goal = id
@@ -2023,8 +2641,12 @@ func _shot_check() -> void:
 	elif phase == "play" and talk.is_empty():
 		if t > 6.5 and not targets.is_empty():
 			want = "03_备货"
-		if targets.has("kaochang"):
+		if targets.has("shelf:sausage"):
 			want = "05_烤肠机"
+		for id in targets:
+			if String(id).begins_with("grill:"):
+				want = "05_烤肠机"
+				break
 		for k in kids:
 			if k.phase == "wait" and k.story == "foreign":
 				want = "07_老外"
