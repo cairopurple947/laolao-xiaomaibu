@@ -5,13 +5,13 @@
 [node name="第3天_晚上电脑" instance=ExtResource("1_base")]
 night_number = 3
 date_label = "8月4日 晚上"
-qq_friend_name = "表哥"
-qq_messages = "那包加密小游戏有密码，三个地方各藏两位。\n今晚你可以用自己现金进奥运小旗和抽奖板了！"
-reply_option_1 = "来根烤肠"
-reply_option_2 = "来瓶饮料"
-night_note = "已开放夜间【自营进货】！进的小旗和抽奖板明天开卖，赚的钱全归你。"
+qq_friend_name = "奥数小孩"
+qq_messages = "今天那道题你答得真快！
+明天欢迎来隔壁奶茶店看店，说好的报酬一分不少。"
+reply_option_1 = "明天准时到"
+reply_option_2 = "给我留杯奶茶"
+night_note = "明天全天在隔壁奶茶店代班（保底 50 元）。"
 enable_restock_shop = true
-unlock_clue_code = "08"
 next_scene_path = "res://游戏流程/第4天/第4天_白天.tscn"
 standalone_cash_jiao = 280
 standalone_stars = 4

@@ -28,6 +28,8 @@ var started_from_flow: bool = false
 ## 个人存钱罐现金（角），开局默认 20 角 = 2.0 元
 var cash_jiao: int = 20
 var current_day: int = 1
+var goal_cash_jiao: int = 1350      # 开场挑的那样东西的价钱（攒够就自己挣的、妈妈补上）
+var goal_name: String = "悠悠球"
 var player_nickname: String = "追风少年"
 
 ## 自营库存：奥运小旗、抽奖板（12格3奖）
@@ -39,6 +41,7 @@ var lottery_prizes: Array[int] = [] # 3 个中奖格号 (1~12)
 ## 电脑系统：4 款小游戏解锁、历史最高星级、已购永久升级
 var game_installed: Array[bool] = [true, false, false, false]
 var game_best_stars: Array[int] = [0, 0, 0, 0]
+var game_played: Array[bool] = [false, false, false, false]
 var owned_upgrades: Array[String] = []
 
 ## 剧情与收集标记
@@ -59,6 +62,7 @@ func reset_new_summer() -> void:
 	lottery_prizes.clear()
 	game_installed = [true, false, false, false]
 	game_best_stars = [0, 0, 0, 0]
+	game_played = [false, false, false, false]
 	owned_upgrades.clear()
 	anime_cards.clear()
 	zip_clues.clear()
@@ -125,6 +129,7 @@ func get_available_stars() -> int:
 func record_minigame_stars(game_index: int, new_stars: int) -> int:
 	## 只补发超过历史最佳的星数，不能重复刷星
 	var clamped := clampi(new_stars, 0, 3)
+	game_played[game_index] = true
 	var old := game_best_stars[game_index]
 	if clamped > old:
 		game_best_stars[game_index] = clamped

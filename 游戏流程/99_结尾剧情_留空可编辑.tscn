@@ -10,9 +10,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
-chapter_title = "99 · 结尾剧情（开幕式之夜 → 回到2026，留空位可编辑）"
+chapter_title = "暑假的最后一天 · 妈妈"
 is_ending_vault = true
-lines = PackedStringArray("【结尾剧情留空位】你可以在这里自由扩写开幕式倒数、小雪道别、以及 2026 年同学留言！", "2008年8月8日晚，牡丹彩电搬到小卖部门口，大家一起倒数五、四、三、二、一！", "回到 2026 年，你把那个暑假存钱罐最后的真实余额 {现金} 填进密保框……", "旧 QQ 空间打开了。那张 2008 年暑假大合照，一行一行刷了出来。")
+mom_ending = true
+lines = PackedStringArray("2008年8月8日晚，开幕式散了。")
 next_scene_path = "res://游戏流程/00_开场剧情_留空可编辑.tscn"
 
 [node name="背景占位" type="ColorRect" parent="."]

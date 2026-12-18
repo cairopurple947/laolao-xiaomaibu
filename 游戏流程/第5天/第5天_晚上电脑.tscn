@@ -5,13 +5,13 @@
 [node name="第5天_晚上电脑" instance=ExtResource("1_base")]
 night_number = 5
 date_label = "8月6日 晚上"
-qq_friend_name = "小胖"
-qq_messages = "开幕式那天，大家想搬板凳去你家门口看！\n听说你明天要去校门口奶茶摊代班？给我留一杯！"
-reply_option_1 = "原味一块五"
-reply_option_2 = "蓝莓一块五"
-night_note = "在货架背后找到第二段密码：20！明天全天去隔壁奶茶店代班（保底50元）。"
+qq_friend_name = "火星文小孩"
+qq_messages = "聽說伱家店今天變成客棧了？
+明姮我也想去看！"
+reply_option_1 = "明天给你留根冰棍"
+reply_option_2 = "给你留包膨化"
+night_note = "明天白天中段会停电——记得敲「蜡烛」点灯！"
 enable_restock_shop = true
-unlock_clue_code = "20"
-next_scene_path = "res://游戏流程/第6天/第6天_奶茶店代班.tscn"
+next_scene_path = "res://游戏流程/第6天/第6天_白天.tscn"
 standalone_cash_jiao = 560
 standalone_stars = 8

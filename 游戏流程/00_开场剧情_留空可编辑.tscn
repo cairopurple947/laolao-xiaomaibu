@@ -10,9 +10,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
-chapter_title = "00 · 开场剧情（留空位给你自由编辑）"
+chapter_title = "8月2日 早上 · 妈妈"
 is_opening_reset = true
-lines = PackedStringArray("【开场剧情留空位】台词只在 Inspector 的 lines 里，随便增删。", "2008 年 8 月 2 日，妈妈把你送到姥姥家：「白天帮姥姥看店，晚上电脑随便玩。」", "按空格 / 回车 / 点右下角，直接开始第 1 天。")
+wish_choice = true
+lines = PackedStringArray("2008 年 8 月 2 日。妈妈把你送到镇上姥姥的小卖部。", "妈妈说：「想要什么都行——但得自己挣。白天帮姥姥看店，晚上电脑随便玩。」", "你心里早想好了一样东西……")
 next_scene_path = "res://游戏流程/第1天/第1天_切片.tscn"
 
 [node name="背景占位" type="ColorRect" parent="."]

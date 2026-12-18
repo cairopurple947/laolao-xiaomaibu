@@ -13,6 +13,7 @@ extends Control
 @export var night_note: String = "电脑里自带了《星石矿场》，可以玩一局拿星星！"
 @export var enable_restock_shop: bool = false ## 第3天起开放自营进货（奥运小旗/抽奖板）
 @export var unlock_clue_code: String = ""     ## 如 "08" / "20"
+@export var must_play_game: int = -1          ## 今晚必须玩一局的小游戏编号（-1 不要求）；第4晚=2《云岭三关》
 
 @export_group("衔接下一幕（点睡觉后去哪）")
 @export_file("*.tscn") var next_scene_path: String = "res://游戏流程/第2天/第2天_白天.tscn"
@@ -100,6 +101,13 @@ func _refresh_dynamic_ui() -> void:
 			btn.disabled = GameLedger.get_available_stars() < int(u["cost"])
 			btn.text = "%s (%d★)" % [u["name"], int(u["cost"])]
 
+	# 今晚必须玩的小游戏：没玩过就把提示写到记事贴上
+	if must_play_game >= 0 and not GameLedger.game_played[must_play_game]:
+		var note2 := get_node_or_null("右侧_桌面与商店/记事贴") as Label
+		if note2:
+			note2.text = "%s
+【今晚先玩一局《%s》，输赢都行，玩完才能睡】" % [night_note, GameLedger.MINIGAME_META[must_play_game]["name"]]
+
 	# 刷新自营进货状态
 	var stock_lbl := get_node_or_null("右侧_桌面与商店/自营进货区/库存显示") as Label
 	if stock_lbl:
@@ -164,4 +172,9 @@ func _on_buy_lottery() -> void:
 
 
 func _on_sleep_pressed() -> void:
+	if must_play_game >= 0 and not GameLedger.game_played[must_play_game]:
+		var note_lbl := get_node_or_null("右侧_桌面与商店/记事贴") as Label
+		if note_lbl:
+			note_lbl.text = "今晚先玩一局《%s》，输赢都行，玩完才能睡！" % GameLedger.MINIGAME_META[must_play_game]["name"]
+		return
 	GameLedger.go_to_scene(next_scene_path)

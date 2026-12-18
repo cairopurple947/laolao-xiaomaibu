@@ -5,12 +5,14 @@
 [node name="第4天_晚上电脑" instance=ExtResource("1_base")]
 night_number = 4
 date_label = "8月5日 晚上"
-qq_friend_name = "小雪"
-qq_messages = "我爸说，过几天就搬去深圳了。\n你表哥寄的游戏光盘到了吧？明天我来找你玩。"
-reply_option_1 = "等你，留根冰棍"
-reply_option_2 = "给你留包膨化"
-night_note = "表哥的光盘到了！点右边安装《云岭三关》（仙剑打字版）。"
+qq_friend_name = "老外小孩"
+qq_messages = "Thank you for the milk tea today!
+明天我还去你店里买东西。"
+reply_option_1 = "See you tomorrow"
+reply_option_2 = "Come earlier tomorrow"
+night_note = "表哥寄来一张古风游戏光盘：《云岭三关》。点右边安装——今晚先玩一局才能睡（输赢都行）！"
 enable_restock_shop = true
+must_play_game = 2
 next_scene_path = "res://游戏流程/第5天/第5天_白天.tscn"
 standalone_cash_jiao = 420
 standalone_stars = 6

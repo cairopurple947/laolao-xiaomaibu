@@ -1,0 +1,74 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://素材和底层/脚本/剧情空幕.gd" id="1_script"]
+
+[node name="第7天_开幕式" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+chapter_title = "8月8日 晚上 · 店门口的开幕式"
+lines = PackedStringArray("天黑了，姥姥把电视机搬到小卖部门口。", "火星文小孩、阿勇、老外小孩、奥数小孩都来了，还有那个天天来拆干脆面卡的。", "大家搬着小板凳，一人手里一瓶汽水。", "八点整——鸟巢的焰火亮起来，胡同里一片「哇——」！", "这个暑假，谢谢你的小卖部。")
+next_scene_path = "res://游戏流程/99_结尾剧情_留空可编辑.tscn"
+
+[node name="背景占位" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.08, 0.1, 0.2, 1)
+
+[node name="标题" type="Label" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 616.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+text = "8月8日 晚上 · 店门口的开幕式"
+
+[node name="立绘或插图放置区" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 58.0
+offset_right = 500.0
+offset_bottom = 214.0
+color = Color(0.16, 0.2, 0.3, 1)
+
+[node name="提示" type="Label" parent="立绘或插图放置区"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 64.0
+offset_right = 340.0
+offset_bottom = 94.0
+text = "（这里可以放店门口看电视的插图）"
+horizontal_alignment = 1
+
+[node name="对话框" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 228.0
+offset_right = 616.0
+offset_bottom = 344.0
+color = Color(0.08, 0.1, 0.14, 0.94)
+
+[node name="台词" type="Label" parent="对话框"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 14.0
+offset_right = 574.0
+offset_bottom = 78.0
+text = "开幕式台词"
+autowrap_mode = 3
+
+[node name="按钮_继续" type="Button" parent="对话框"]
+layout_mode = 0
+offset_left = 456.0
+offset_top = 78.0
+offset_right = 578.0
+offset_bottom = 108.0
+text = "下一句 ▶"
+
+[connection signal="pressed" from="对话框/按钮_继续" to="." method="_on_next_pressed"]

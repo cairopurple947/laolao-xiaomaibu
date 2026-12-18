@@ -1,0 +1,48 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://素材和底层/脚本/奶茶店.gd" id="1_script"]
+
+[node name="第6天_奶茶店代班" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="背景" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.27, 0.19, 0.24, 1)
+
+[node name="顶部" type="Label" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 616.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(1, 0.9, 0.55, 1)
+text = "8月5日 · 隔壁奶茶店代班"
+
+[node name="操作台" type="Label" parent="."]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 96.0
+offset_right = 592.0
+offset_bottom = 250.0
+text = "操作台"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="按钮_晚上电脑" type="Button" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 224.0
+offset_top = 270.0
+offset_right = 416.0
+offset_bottom = 308.0
+text = "回家玩电脑 ▶"
+
+[connection signal="pressed" from="按钮_晚上电脑" to="." method="_on_next_pressed"]

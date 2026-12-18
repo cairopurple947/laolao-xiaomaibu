@@ -1,10 +1,11 @@
 extends Control
-## 第6天独立场景：隔壁奶茶店全天代班（保底 50 元 + 20% 分成）
+## 第4天独立场景：隔壁奶茶店全天代班（保底 50 元 + 20% 分成）
 ## 还原 2008 年一两元植脂末冲粉奶茶（不选糖冰）：取杯 bei → 红茶 cha → 奶精 nai → 加粉/珍珠 → 封口 feng
 ## 同时穿插方向键手势顾客教学（第7天回店复用）
 
 @export var shift_duration_sec: float = 75.0
-@export_file("*.tscn") var next_scene_path: String = "res://游戏流程/第6天/第6天_晚上电脑.tscn"
+@export var date_label: String = "8月5日 · 隔壁奶茶店代班"
+@export_file("*.tscn") var next_scene_path: String = "res://游戏流程/第4天/第4天_晚上电脑.tscn"
 
 const RECIPES: Array[Dictionary] = [
 	{"name": "原味珍珠奶茶 (¥1.5)", "price": 15, "steps": ["bei", "cha", "nai", "zhenzhu", "feng"]},
@@ -26,7 +27,7 @@ var finished: bool = false
 
 
 func _ready() -> void:
-	GameLedger.ensure_standalone_mock(6, 520, 6)
+	GameLedger.ensure_standalone_mock(4, 420, 6)
 	time_left = shift_duration_sec
 	_next_order()
 
@@ -102,7 +103,7 @@ func _finish_shift() -> void:
 func _refresh() -> void:
 	var top := get_node_or_null("顶部") as Label
 	if top:
-		top.text = "8月7日 · 校门口奶茶摊代班 | 剩余 %d 秒 | 已出 %d 杯" % [int(ceil(time_left)), cups_done]
+		top.text = "%s | 剩余 %d 秒 | 已出 %d 杯" % [date_label, int(ceil(time_left)), cups_done]
 	var body := get_node_or_null("操作台") as Label
 	if body:
 		if finished:
