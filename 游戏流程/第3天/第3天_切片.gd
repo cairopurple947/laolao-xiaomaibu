@@ -1304,6 +1304,7 @@ func _sync() -> void:
 		elif not want:
 			what = "备货 " + what
 		live["shelf:" + cat] = _target(w.t, w.p, what, disabled, why)
+		live["shelf:" + cat]["prep"] = not want
 	# 烤肠机上每根的字：冒烟了要翻面、烤好了递过去 / 收保温箱、焦了扔掉
 	for i in grill.size():
 		var s: Variant = grill[i]
@@ -1438,7 +1439,7 @@ func _tag_width(tg: Dictionary) -> float:
 	var lay := _station_layout(tg.t, tg.p, 12, 8, f_hei, f_mono)
 	var what: String = String(tg.what) + ("·" + String(tg.why) if tg.disabled else "")
 	var ww := f_hei_b.get_string_size(what, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x
-	return maxf(float(lay[1]), ww) + 8.0
+	return (maxf(float(lay[1]), ww) + 8.0) * (0.78 if tg.get("prep", false) else 1.0)
 
 
 func _row_layout() -> void:
@@ -2168,6 +2169,11 @@ func _station_layout(text: String, pinyin: String, han: int, py: int, fh: Font, 
 
 func _draw_station_tag(c: Node2D, id: String, tg: Dictionary) -> void:
 	var anchor := _tag_anchor(id)
+	# 备货字牌（没人要、只是还能备）：缩小、淡色、虚线边，不跟「有人要」的牌抢眼
+	var prep: bool = tg.get("prep", false)
+	var sc := 0.78 if prep else 1.0
+	if prep:
+		c.draw_set_transform(anchor * (1.0 - sc), 0.0, Vector2(sc, sc))
 	var lay := _station_layout(tg.t, tg.p, 12, 8, f_hei, f_mono)
 	var cols: Array = lay[0]
 	var inner: float = lay[1]
@@ -2177,6 +2183,8 @@ func _draw_station_tag(c: Node2D, id: String, tg: Dictionary) -> void:
 	var h := 37.0
 	var r := Rect2(anchor.x - w / 2.0, anchor.y - 5.0 - h, w, h)
 	var a := 0.38 if tg.disabled else 1.0
+	if prep:
+		a *= 0.62
 	var bg := C_PAPER
 	var urgent := false
 	if id.begins_with("shelf:") or id == "soda":
@@ -2189,7 +2197,14 @@ func _draw_station_tag(c: Node2D, id: String, tg: Dictionary) -> void:
 		bg = Color("#fff6c8")
 	c.draw_rect(Rect2(r.position + Vector2(1.5, 1.5), r.size), Color(0, 0, 0, 0.5 * a))
 	c.draw_rect(r, Color(bg, a))
-	c.draw_rect(r, Color(C_INK, a), false, 1.5)
+	if prep:
+		var bc := Color(C_INK, a)
+		c.draw_dashed_line(r.position, Vector2(r.end.x, r.position.y), bc, 1.2, 3.0)
+		c.draw_dashed_line(Vector2(r.end.x, r.position.y), r.end, bc, 1.2, 3.0)
+		c.draw_dashed_line(r.end, Vector2(r.position.x, r.end.y), bc, 1.2, 3.0)
+		c.draw_dashed_line(Vector2(r.position.x, r.end.y), r.position, bc, 1.2, 3.0)
+	else:
+		c.draw_rect(r, Color(C_INK, a), false, 1.5)
 	var tip := PackedVector2Array([Vector2(anchor.x - 4, r.end.y), Vector2(anchor.x + 4, r.end.y), Vector2(anchor.x, anchor.y)])
 	c.draw_colored_polygon(tip, Color(C_INK, a))
 	c.draw_string(f_hei_b, Vector2(r.position.x + 4, r.position.y + 10), what, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color(C_RED, a))
@@ -2213,6 +2228,8 @@ func _draw_station_tag(c: Node2D, id: String, tg: Dictionary) -> void:
 			lx += pw / sy.length()
 		done_letters += sy.length()
 		x += cw + 2.0
+	if prep:
+		c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
 # 聋哑小孩还没看懂时，头上挂着他比的三下方向
