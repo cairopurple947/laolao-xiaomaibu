@@ -132,7 +132,8 @@ func sale(price:int) -> void:
 	var now=Time.get_ticks_msec()
 	var elapsed=now-recent.get("sale",-1000)
 	recent["sale"]=now
-	cue("pay%d"%mini(20,price),true,-8. if elapsed<170 else 0.)
+	var bucket:=20 if price>=20 else (15 if price>=15 else 10)
+	cue("pay%d"%bucket,true,-8. if elapsed<170 else 0.)
 func deposit(price:int) -> void:
 	var now=Time.get_ticks_msec()
 	if now-recent.get("deposit",-1000)<135:return

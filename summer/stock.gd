@@ -13,12 +13,17 @@ var bags:Dictionary={}
 var rng=RandomNumberGenerator.new()
 var prepared:=0
 var collected:=0
-func setup(words:Dictionary,seed_value:int) -> void:
+func setup(words:Dictionary,seed_value:int,keep_first_latiao:=false) -> void:
 	rng.seed=seed_value+1818
 	for cat in FIRST:
 		var pool:Array=words[cat].duplicate()
-		var first=pool.filter(func(p):return p[1]==FIRST[cat])[0]
-		shelf[cat]=first;pool.erase(first);bags[cat]=pool
+		var first:Array
+		if keep_first_latiao and cat=="latiao":
+			first=pool.filter(func(p):return p[1]==FIRST[cat])[0]
+			pool.erase(first)
+		else:
+			first=pool.pop_at(rng.randi_range(0,pool.size()-1))
+		shelf[cat]=first;bags[cat]=pool
 func rotate(cat:String,words:Dictionary) -> void:
 	var pool:Array=bags[cat]
 	var new_cycle=pool.is_empty()

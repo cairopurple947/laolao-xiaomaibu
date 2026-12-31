@@ -70,9 +70,10 @@ func ruby(d,cx:float,y:float,s:String,n:int) -> void:
 const SITES44={"noodle":Vector2(163,255),"sausage":Vector2(215,187),"draw":Vector2(555,226),"english":Vector2(401,115),"candy":Vector2(50,201),"latiao":Vector2(110,166),"peng":Vector2(167,131),"gan":Vector2(276,101),"tang":Vector2(353,66),"bing":Vector2(482,107),"soda":Vector2(42,270),"qizi":Vector2(73,236),"empty":Vector2(54,326)}
 var fixed44:=true
 func round49(d,x,y,w,h,r,c) -> void:
-	d.rect(x,y+r,w,h-2*r,c)
-	for i in r:
-		var pad=[0,1,1,2,3,5,6][r-i]
+	var rr:int=clampi(r,0,6)
+	d.rect(x,y+rr,w,h-2*rr,c)
+	for i in rr:
+		var pad=[0,1,1,2,3,5,6][rr-i]
 		d.rect(x+pad,y+i,w-2*pad,1,c)
 		d.rect(x+pad,y+h-1-i,w-2*pad,1,c)
 func bubble45(d,k,used:Array) -> void:
@@ -147,16 +148,18 @@ func tag(d,k,used:Array,completed:bool) -> void:
 	var prefix:String=k.key if completed else d.sim.typed
 	var preview=(d.lesson36.teaching(d.sim,k.cat) or (d.sim.opening and k.cat==("noodle" if d.sim.third else "sausage") and prefix=="")) and not completed
 	var active=preview or (prefix!="" and k.key.begins_with(prefix))
+	var typing_now=prefix!="" and k.key.begins_with(prefix) and not completed
 	var packet:Texture2D=null if d.sim.second else d.packs.hand.get(k.key)
 	var parts:Array=PARTS.data[k.key];var w:int=14+12*k.name.length()
 	if active:
-		w=12
-		for part in parts:w+=maxi(15,part.length()*6+2)
+		w=16 if typing_now else 12
+		for part in parts:w+=maxi(18 if typing_now else 15,part.length()*(7 if typing_now else 6)+2)
 	if packet:w+=12
-	var pos:Vector2=POS[k.cat];var sz=Vector2(w,32 if active else 19)
-	var rr=Rect2((SITES44[k.cat]-Vector2(w*.5,sz.y)).round(),sz) if fixed44 else fit(pos+Vector2(0,10),sz,used,true)
+	var pos:Vector2=POS[k.cat];var sz=Vector2(w,(38 if typing_now else 32) if active else 19)
+	var base_pt:Vector2=SITES44[k.cat]-Vector2(0,4 if typing_now else 0)
+	var rr=Rect2((base_pt-Vector2(w*.5,sz.y)).round(),sz) if fixed44 else fit(pos+Vector2(0,10),sz,used,true)
 	if not rr.has_area():return
-	if packet:rr.position.x=clampf(rr.position.x,3,637-w)
+	if packet or typing_now:rr.position.x=clampf(rr.position.x,3,637-w)
 	used.append(rr)
 	if not completed:
 		word_rects[k.id]=rr
@@ -167,18 +170,23 @@ func tag(d,k,used:Array,completed:bool) -> void:
 	var rim=Color("fb8067") if active and d.error_age>0 else (gold if selected else Color("bd965f"))
 	if quiet and not selected:rim=Color("806046")
 	if packet and not active:rim=Color("ffc661")
+	if k.cat=="empty" and not active:
+		var pulse:=0.5+0.5*sin(d.age*10.0)
+		rim=Color("ff6c4a").lerp(Color("ffd966"),pulse)
+	if typing_now:
+		d.box(x-2,y-2,w+4,h+4,Color("5c321e"),Color("ffe27a"),false)
 	d.box(x,y,w,h,Color("493329") if quiet else ink,rim,false)
 	if packet:
 		d.stamp(packet,x+3,y+int((h-14)/2))
 		x+=12;w-=12
 	else:d.rect(x+2,y+3,4,h-6,Color(TINT[k.cat]).darkened(.35 if quiet else 0.))
 	if not active:d.center(x+w*.5+2,y+14,k.name,12,Color("d5ad80") if quiet and not selected else cream);return
-	var u=x+8;var count=prefix.length()
+	var u=x+(10 if typing_now else 8);var count=prefix.length()
 	for j in parts.size():
-		var s:String=parts[j];var span=maxi(15,s.length()*6+2);var cx=roundf(u+span*.5)
-		ruby(d,cx,y+3,s,count)
-		if count>=s.length():d.rect(cx-7,y+15,14,14,gold)
-		d.center(cx,y+(27 if fixed44 else 26),k.name[j],12,ink if count>=s.length() else cream)
+		var s:String=parts[j];var span=maxi(18 if typing_now else 15,s.length()*(7 if typing_now else 6)+2);var cx=roundf(u+span*.5)
+		ruby(d,cx,y+(4 if typing_now else 3),s,count)
+		if count>=s.length():d.rect(cx-(8 if typing_now else 7),y+(17 if typing_now else 15),16 if typing_now else 14,17 if typing_now else 14,gold)
+		d.center(cx,y+(31 if typing_now else (27 if fixed44 else 26)),k.name[j],15 if typing_now else 12,ink if count>=s.length() else cream)
 		count-=s.length();u+=span
 func render(d,orders:Array) -> void:
 	word_rects.clear();matches.clear()
@@ -194,4 +202,5 @@ func render(d,orders:Array) -> void:
 	d.protected_rects=used.duplicate()
 	for child in d.sim.orders():
 		bubble45(d,child,used)
+	d.sim.checkout.draw(d,used)
 	echo(d)

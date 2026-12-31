@@ -9,13 +9,13 @@ const CRATE=Vector2(113,282)
 # Jaw of the opener fixed just above the right lip of the red crate. The clerk stands at CRATE.
 const OPENER=Vector2(92,246)
 const STAND={"candy":124.,"latiao":179.,"peng":250.,"gan":309.,"tang":367.,"bing":411.,"soda":113.,"qizi":113.,"empty":113.}
-const PRICES={"noodle":50,"sausage":30,"candy":10,"latiao":10,"peng":15,"gan":15,"tang":15,"bing":10,"soda":20}
+const PRICES={"noodle":35,"sausage":15,"candy":5,"latiao":10,"peng":15,"gan":15,"tang":25,"bing":15,"soda":20}
 const CATS=["candy","latiao","peng","gan","tang","bing"]
 const SPECIAL={"noodle":["泡面",""],"signal":["手势",""],"english":["糖","candy"],"sausage":["烤肠",""],"soda":["汽水","qishui"],"qizi":["起子","qizi"],"empty":["回收","huishou"]}
 const LENGTH=150.
 # Only a completed path can start the short pause. Waypoints never open an order.
 const SETTLE50=0.16
-const STORY=[[7,"bing","ice",4],[28,"soda","bottle",3],[44,"gan","card",1],[66,"latiao","qq",8],[89,"soda","",7],[124,"soda","",5]]
+const STORY=[[7,"bing","ice",4],[24,"soda","bottle",3],[44,"gan","card",1],[96,"soda","",7],[124,"soda","",5]]
 var schedule=STORY
 var second:=false
 func lesson_active() -> bool:return false
@@ -79,15 +79,22 @@ var soft_stop:=false
 var pending_dialog:Array=[]
 var rng=RandomNumberGenerator.new()
 var stock=preload("res://summer/stock.gd").new()
+var checkout=preload("res://summer/checkout.gd").new()
+var pacing=preload("res://summer/pacing.gd").new()
 var peak:=0
 
 var last_chime:=-1
 var ledger:Dictionary={}
 
+func shift_length() -> float:
+	return pacing.cfg().营业总时长_秒 if not second else LENGTH
+
 func setup(owner,seed_value:int) -> void:
 	host=owner
 	rng.seed=seed_value
-	stock.setup(WORDS.data,seed_value)
+	checkout.reset()
+	pacing.reset(owner.get_parent().get("节奏配置") if owner.get_parent() else null)
+	stock.setup(WORDS.data,seed_value,not second)
 	spawn(1,"latiao","first",2)
 
 func free_lanes() -> Array:
@@ -107,6 +114,7 @@ func spawn(slot:int,cat:String,story:String,sprite:int) -> void:
 	var patience=25. if t<90 else 20.
 	if cat=="sausage":patience=42.
 	if story!="":patience=48.
+	if not second:patience*=pacing.cfg().顾客耐心倍率
 	var path=[Vector2(511,195)]
 	if slot==4:path.append_array([Vector2(290,310),Vector2(188,327)])
 	elif slot>0:path.append(LANES[slot]+Vector2(16,10))
@@ -124,6 +132,7 @@ func spawn(slot:int,cat:String,story:String,sprite:int) -> void:
 # patience, closing time and number of places at the counter are unchanged.
 var paired41:=false
 func next_gap41() -> float:
+	if not second:return pacing.regular_gap(self)
 	var normal=4.15 if t<59. else 5.4 if t<100. else 3.35
 	if not host.fast41 or t<34. or (t>=59. and t<80.) or host.lesson36.step!="":
 		paired41=false
@@ -143,12 +152,13 @@ func pace41(k:Dictionary) -> float:
 	return pace
 
 func clerk41() -> float:
-	return base_speed55()*(1.2 if SHOES in perks else 1.)
+	var mult:float=1.0 if second else pacing.cfg().主角走速倍率
+	return base_speed55()*(1.2 if SHOES in perks else 1.)*mult
 
 func base_speed55() -> float:
-	if not host.fast41:return 125. if backlog()>=3 else 108.
-	if backlog()>=3:return 142.
-	return 128. if backlog()>=2 else 118.
+	if not host.fast41:return 145. if backlog()>=3 else 128.
+	if backlog()>=3:return 165.
+	return 148. if backlog()>=2 else 138.
 
 # A scripted visit must never create a second copy of a child who is still
 # walking out. Never change a kid's portrait mid-order or reroll their product.
@@ -159,19 +169,23 @@ func cast41() -> Array:
 	return available
 
 func announce() -> void:
-	if next_story<schedule.size() and t>=schedule[next_story][0]:
-		var task=schedule[next_story]
-		var free=free_lanes()
-		if second and kids.any(func(other):return other.who==task[3]):return
-		if task[1]=="soda" and lane_for_soda():
-			spawn(4,task[1],task[2],task[3]);next_story+=1
-		elif task[1]!="soda" and not free.is_empty():
-			spawn(free[0],task[1],task[2],task[3]);next_story+=1
-		return
-	if t<next_spawn or t>140.:return
+	if next_story<schedule.size():
+		var story_at:float=float(schedule[next_story][0])*(shift_length()/LENGTH if not second else 1.0)
+		if t>=story_at:
+			var task=schedule[next_story]
+			var free=free_lanes()
+			if second and kids.any(func(other):return other.who==task[3]):return
+			if task[1]=="soda" and lane_for_soda():
+				spawn(4,task[1],task[2],task[3]);next_story+=1
+			elif task[1]!="soda" and not free.is_empty():
+				spawn(free[0],task[1],task[2],task[3]);next_story+=1
+			return
+	if not second and pacing.in_intermission(self):return
+	var stop_at:float=140. if second else pacing.cfg().stop_spawn_sec()
+	if t<next_spawn or t>stop_at:return
 	var free=free_lanes()
-	var limit=2 if t<33. or (t>59. and t<80.) else (4 if t>103. else 3)
-	if 4-free.size()>=limit or (t>58. and t<65.):return
+	var limit=pacing.regular_limit(self) if not second else (2 if t<33. or (t>59. and t<80.) else (4 if t>103. else 3))
+	if 4-free.size()>=limit or (second and t>58. and t<65.):return
 	var available=cast41()
 	if available.is_empty():return
 	var category=CATS[rng.randi_range(0,5)]
@@ -187,8 +201,9 @@ func add_bottle() -> void:
 		push_error("Bottle not open");return
 	due.append(t+WINDOW56)
 	host.snd.play("clink")
+	host.snd.play("bell")
 	if has_basket():host.toast("提篮里有 %d 只空瓶，收摊时一起退。"%due.size())
-	elif host.lesson36.finished:host.toast("空瓶保留 %d 秒，敲 huishou 退一只。"%int(WINDOW56))
+	elif host.lesson36.finished:host.toast("有空瓶！%d 秒内敲 huishou 回收。"%int(WINDOW56),2.2)
 
 func expire_bottles() -> void:
 	if has_basket():return
@@ -268,6 +283,9 @@ func customers(dt:float) -> void:
 			if k.take_left<=0:sell(k,"sausage")
 		elif k.phase=="wait" and not k.reserved and not opening:
 			if k.id!=reader and (host.lesson36.step not in ["soda","qizi","empty"] or host.lesson36.owner==k.id):k.pat-=dt
+			if k.pat<=0:leave(k,false)
+		elif k.phase=="pay" and not opening:
+			k.pat-=dt*0.75
 			if k.pat<=0:leave(k,false)
 		elif k.phase=="drink":
 			k.drink-=dt
@@ -484,7 +502,7 @@ func tasks(dt:float) -> void:
 		if k.phase=="enter":return
 		motion="pass";phase_time=.27;facing=true;host.snd.play("toss");return
 	if motion=="pass":
-		sell(k,held);finish_work()
+		checkout.begin_pay(self,k,held);finish_work()
 
 func sell(k:Dictionary,product:String) -> void:
 	if k.paid:return
@@ -515,25 +533,21 @@ func end_day() -> void:
 func tick(dt:float) -> void:
 	if closed:return
 	if not opening and not (final_pickup and has_basket()):t+=dt
-	if t<LENGTH:
+	if t<shift_length():
+		pacing.tick(self,dt)
 		announce()
-		var wave=0 if t<12 else (1 if t<59 else (2 if t<100 else 3))
-		if wave!=last_chime:
-			last_chime=wave;host.snd.set_mood("rush" if wave in [1,3] else "class")
-			if wave==3:host.snd.play("bell")
+		if second:
+			var wave=0 if t<12 else (1 if t<59 else (2 if t<100 else 3))
+			if wave!=last_chime:
+				last_chime=wave;host.snd.set_mood("rush" if wave in [1,3] else "class")
+				if wave==3:host.snd.play("bell")
 	elif not soft_stop:
 		soft_stop=true
-		if due.is_empty() or not "huishou".begins_with(typed):typed="";selected=-1
-		host.toast("打烊啦，把手上的单子送完。")
-		for k in kids:
-			if k.phase in ["enter","settling"]:
-				# A visit that never produced an order cannot count against the player.
-				leave(k,true)
-			elif not k.reserved and k.phase not in ["drink","out"]:leave(k,false)
-	expire_bottles();customers(dt);tasks(dt)
+		host.toast("打烊啦，把店里客人都送完再收摊。",2.2)
+	expire_bottles();checkout.tick(self,dt);customers(dt);tasks(dt)
 	if second:stove.assign(self)
 	if not typed.is_empty() and choices(typed).is_empty():typed="";selected=-1
-	if soft_stop and backlog()==0 and kids.all(func(k):return k.phase=="out" and k.get("sulk",0.)<.5 and not k.has("seat63")):
+	if soft_stop and backlog()==0 and kids.all(func(k):return k.phase=="out" and k.get("sulk",0.)<.5 and k.get("smile",0.)<=0. and not k.has("seat63")):
 		if not due.is_empty():
 			final_pickup=true
 			return

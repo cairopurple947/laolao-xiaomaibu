@@ -2,6 +2,7 @@ extends Node2D
 @export_range(1,7) var date:=1
 @export_enum("day","night","cinema","ending","cast") var part:="day"
 @export var game:=""
+@export var 节奏配置:PacingConfig=preload("res://summer/节奏手感配置.tres")
 func _ready():
 	var d=$Day
 	if d.testing:return

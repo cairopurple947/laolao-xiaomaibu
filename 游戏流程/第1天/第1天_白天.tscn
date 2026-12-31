@@ -1,6 +1,5 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dp8ydmg5p3sni"]
+
 [ext_resource type="PackedScene" path="res://summer/main.tscn" id="1"]
-[node name="第1天_白天" instance=ExtResource("1")]
-date = 1
-part = "day"
-game = ""
+
+[node name="第1天_白天" unique_id=1180776069 instance=ExtResource("1")]
