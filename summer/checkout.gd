@@ -35,7 +35,7 @@ func begin_pay(sim, k: Dictionary, product: String) -> void:
 	k.pay_product = product
 	k.pay_jiao = jiao
 	k.pay_code = price_code(jiao)
-	var min_pat: float = 14.0 if sim.second else float(sim.pacing.cfg().收钱阶段最少耐心)
+	var min_pat: float = 14.0 if sim.second else float(sim.pacing.cfg().收钱阶段最少耐心_秒)
 	k.pat = maxf(float(k.pat), min_pat)
 	k.limit = maxf(float(k.limit), min_pat)
 	if sim.host and sim.host.has_node("../Sound"):

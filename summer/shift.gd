@@ -87,7 +87,7 @@ var last_chime:=-1
 var ledger:Dictionary={}
 
 func shift_length() -> float:
-	return pacing.cfg().营业总时长 if not second else LENGTH
+	return pacing.cfg().营业总时长_秒 if not second else LENGTH
 
 func setup(owner,seed_value:int) -> void:
 	host=owner
@@ -169,15 +169,17 @@ func cast41() -> Array:
 	return available
 
 func announce() -> void:
-	if next_story<schedule.size() and t>=schedule[next_story][0]:
-		var task=schedule[next_story]
-		var free=free_lanes()
-		if second and kids.any(func(other):return other.who==task[3]):return
-		if task[1]=="soda" and lane_for_soda():
-			spawn(4,task[1],task[2],task[3]);next_story+=1
-		elif task[1]!="soda" and not free.is_empty():
-			spawn(free[0],task[1],task[2],task[3]);next_story+=1
-		return
+	if next_story<schedule.size():
+		var story_at:float=float(schedule[next_story][0])*(shift_length()/LENGTH if not second else 1.0)
+		if t>=story_at:
+			var task=schedule[next_story]
+			var free=free_lanes()
+			if second and kids.any(func(other):return other.who==task[3]):return
+			if task[1]=="soda" and lane_for_soda():
+				spawn(4,task[1],task[2],task[3]);next_story+=1
+			elif task[1]!="soda" and not free.is_empty():
+				spawn(free[0],task[1],task[2],task[3]);next_story+=1
+			return
 	if not second and pacing.in_intermission(self):return
 	var stop_at:float=140. if second else pacing.cfg().stop_spawn_sec()
 	if t<next_spawn or t>stop_at:return

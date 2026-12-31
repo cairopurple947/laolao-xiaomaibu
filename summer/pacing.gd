@@ -76,7 +76,7 @@ func tick(sim, dt: float) -> void:
 	# 第一波预告：下课铃响 + 预告缓冲（PvZ 式先深吸一口气，再进第一批）
 	if not wave1_shown and sim.t >= w1:
 		wave1_shown = true
-		wave_grace = c.预告后缓冲秒数
+		wave_grace = c.预告后缓冲_秒
 		sim.next_spawn = maxf(sim.next_spawn, sim.t + wave_grace)
 		trigger_banner("下课铃响啦！", "一大波小孩正冲向小卖部")
 		sim.host.snd.play("bell")
@@ -86,7 +86,7 @@ func tick(sim, dt: float) -> void:
 		if sim.host.snd.scale_name != "class":
 			sim.host.snd.set_mood("class")
 		if not intermission_spawned and not sim.friend:
-			if is_shop_quiet(sim) or sim.t >= mid + c.营业总时长 * 0.09:
+			if is_shop_quiet(sim) or sim.t >= mid + c.营业总时长_秒 * 0.09:
 				var free: Array = sim.free_lanes()
 				if not free.is_empty():
 					intermission_spawned = true
@@ -96,36 +96,38 @@ func tick(sim, dt: float) -> void:
 	var ready_for_wave2: bool = sim.t >= w2 or (intermission_spawned and sim.friend and is_shop_quiet(sim) and sim.t >= mid + 7.0)
 	if not wave2_shown and ready_for_wave2:
 		wave2_shown = true
-		wave_grace = c.预告后缓冲秒数
+		wave_grace = c.预告后缓冲_秒
 		sim.next_spawn = maxf(sim.next_spawn, sim.t + wave_grace)
 		trigger_banner("放学大军来啦！", "傍晚最后一波高峰")
 		sim.host.snd.play("bell")
 		sim.host.snd.set_mood("rush")
-	# PvZ 灵魂数值（提前刷新规则）：店里清得快（场上无人或高峰期只剩≤1人）时，缩短等待立刻补人；
+	# PvZ 灵魂数值（提前刷新规则）：店里清得快（热身空店 / 高峰只剩≤1人）时缩短等待立刻补人；
 	# 反之店里正忙时，绝不硬塞，老老实实走保底间隔！
 	if not in_intermission(sim) and wave_grace <= 0.0 and sim.t < c.stop_spawn_sec():
 		var active := active_count(sim)
-		var early_threshold := 0 if sim.t < w1 else 1
-		if active <= early_threshold:
-			sim.next_spawn = minf(sim.next_spawn, sim.t + c.清场提前来客秒数)
+		if sim.t < w1:
+			if active == 0:
+				sim.next_spawn = minf(sim.next_spawn, sim.t + c.热身_空店补客秒)
+		elif active <= 1:
+			sim.next_spawn = minf(sim.next_spawn, sim.t + c.高峰_清场补客秒)
 
 
 func regular_gap(sim) -> float:
 	var c := cfg()
 	if sim.t < c.wave1_sec():
-		return c.热身保底间隔
+		return c.热身_保底间隔秒
 	if wave2_shown:
-		return c.第二波保底间隔
-	return c.第一波保底间隔
+		return c.最终波_保底间隔秒
+	return c.第一波_保底间隔秒
 
 
 func regular_limit(sim) -> int:
 	var c := cfg()
 	if sim.t < c.wave1_sec():
-		return c.热身最多同屏人数
+		return c.热身_最多同屏人
 	if wave2_shown:
-		return c.第二波最多同屏人数
-	return c.第一波最多同屏人数
+		return c.最终波_最多同屏人
+	return c.第一波_最多同屏人
 
 
 func draw_banner(d) -> void:
