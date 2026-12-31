@@ -86,11 +86,14 @@ var peak:=0
 var last_chime:=-1
 var ledger:Dictionary={}
 
+func shift_length() -> float:
+	return pacing.cfg().营业总时长 if not second else LENGTH
+
 func setup(owner,seed_value:int) -> void:
 	host=owner
 	rng.seed=seed_value
 	checkout.reset()
-	pacing.reset()
+	pacing.reset(owner.get_parent().get("节奏配置") if owner.get_parent() else null)
 	stock.setup(WORDS.data,seed_value,not second)
 	spawn(1,"latiao","first",2)
 
@@ -111,6 +114,7 @@ func spawn(slot:int,cat:String,story:String,sprite:int) -> void:
 	var patience=25. if t<90 else 20.
 	if cat=="sausage":patience=42.
 	if story!="":patience=48.
+	if not second:patience*=pacing.cfg().顾客耐心倍率
 	var path=[Vector2(511,195)]
 	if slot==4:path.append_array([Vector2(290,310),Vector2(188,327)])
 	elif slot>0:path.append(LANES[slot]+Vector2(16,10))
@@ -148,7 +152,8 @@ func pace41(k:Dictionary) -> float:
 	return pace
 
 func clerk41() -> float:
-	return base_speed55()*(1.2 if SHOES in perks else 1.)
+	var mult:float=1.0 if second else pacing.cfg().主角走速倍率
+	return base_speed55()*(1.2 if SHOES in perks else 1.)*mult
 
 func base_speed55() -> float:
 	if not host.fast41:return 145. if backlog()>=3 else 128.
@@ -525,7 +530,7 @@ func end_day() -> void:
 func tick(dt:float) -> void:
 	if closed:return
 	if not opening and not (final_pickup and has_basket()):t+=dt
-	if t<LENGTH:
+	if t<shift_length():
 		pacing.tick(self,dt)
 		announce()
 		if second:

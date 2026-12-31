@@ -1751,7 +1751,8 @@ func footer45(focus:Dictionary) -> void:
 		var over=hot(x,336,w+35,23,str([KEY_TAB,KEY_SPACE,KEY_F1][i]))
 		rect(x,341,w,15,Color("a66e48"));rect(x+1,339,w-2,16,Color("e6c499"));rect(x,340,w,14,PAPER)
 		center(x+w*.5,351,key,12,INK);txt(x+w+5,352,["换单","暂停","帮助"][i],12,AMBER if over else Color("edd7b6"))
-	var ratio=clampf(sim.t/sim.LENGTH,0.,1.);var mins=wall_minutes();var left=ceili(maxf(0,sim.LENGTH-sim.t))
+	var total_len:float=sim.shift_length()
+	var ratio=clampf(sim.t/total_len,0.,1.);var mins=wall_minutes();var left=ceili(maxf(0,total_len-sim.t))
 	stamp(asset("hud48_dusk" if ratio>.78 else "hud48_noon"),468,309,168,50)
 	if ratio>.82:
 		box(473,313,40,17,Color("723b34"),AMBER,false);center(493,326,"傍晚",12,PAPER)

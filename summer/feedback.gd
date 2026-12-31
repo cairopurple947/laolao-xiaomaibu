@@ -70,9 +70,10 @@ func ruby(d,cx:float,y:float,s:String,n:int) -> void:
 const SITES44={"noodle":Vector2(163,255),"sausage":Vector2(215,187),"draw":Vector2(555,226),"english":Vector2(401,115),"candy":Vector2(50,201),"latiao":Vector2(110,166),"peng":Vector2(167,131),"gan":Vector2(276,101),"tang":Vector2(353,66),"bing":Vector2(482,107),"soda":Vector2(42,270),"qizi":Vector2(73,236),"empty":Vector2(54,326)}
 var fixed44:=true
 func round49(d,x,y,w,h,r,c) -> void:
-	d.rect(x,y+r,w,h-2*r,c)
-	for i in r:
-		var pad=[0,1,1,2,3,5,6][r-i]
+	var rr:int=clampi(r,0,6)
+	d.rect(x,y+rr,w,h-2*rr,c)
+	for i in rr:
+		var pad=[0,1,1,2,3,5,6][rr-i]
 		d.rect(x+pad,y+i,w-2*pad,1,c)
 		d.rect(x+pad,y+h-1-i,w-2*pad,1,c)
 func bubble45(d,k,used:Array) -> void:

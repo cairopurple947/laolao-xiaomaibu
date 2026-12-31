@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PacingConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://summer/pacing_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+营业总时长 = 150.0
+第一波开始时间 = 38.0
+中场休息开始时间 = 68.0
+第二波开始时间 = 96.0
+热身来客间隔 = 5.2
+热身最多同屏人数 = 2
+第一波来客间隔 = 3.2
+第一波最多同屏人数 = 3
+第二波来客间隔 = 2.6
+第二波最多同屏人数 = 4
+顾客耐心倍率 = 1.15
+收钱阶段最少耐心 = 16.0
+主角走速倍率 = 1.0

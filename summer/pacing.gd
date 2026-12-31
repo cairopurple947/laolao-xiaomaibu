@@ -2,12 +2,10 @@ extends RefCounted
 ## PvZ 式手风琴波次节奏 + 预告横幅 + 进度条小旗 + 场景头顶对话气泡（独立小插件）
 ## 节奏结构：热身散客 → [预告横幅1] 第一波高峰 → 清场中场休息(非主流小孩) → [预告横幅2] 傍晚最终波 → 打烊接完收摊
 
-const WAVE1_TIME := 34.0
-const INTERMISSION_START := 64.0
-const INTERMISSION_FALLBACK := 78.0
-const WAVE2_TIME := 90.0
+const DEFAULT_CONFIG := preload("res://summer/节奏手感配置.tres")
 const BANNER_DURATION := 2.4
 
+var config: PacingConfig = DEFAULT_CONFIG
 var wave1_shown := false
 var wave2_shown := false
 var intermission_spawned := false
@@ -17,7 +15,13 @@ var banner_left := 0.0
 var banner_total := BANNER_DURATION
 
 
-func reset() -> void:
+func cfg() -> PacingConfig:
+	return config if config != null else DEFAULT_CONFIG
+
+
+func reset(custom_cfg: PacingConfig = null) -> void:
+	if custom_cfg != null:
+		config = custom_cfg
 	wave1_shown = false
 	wave2_shown = false
 	intermission_spawned = false
@@ -43,7 +47,7 @@ func is_shop_quiet(sim) -> bool:
 func in_intermission(sim) -> bool:
 	if sim.second:
 		return false
-	if sim.t < INTERMISSION_START or wave2_shown:
+	if sim.t < cfg().中场休息开始时间 or wave2_shown:
 		return false
 	return true
 
@@ -53,25 +57,26 @@ func tick(sim, dt: float) -> void:
 		banner_left = maxf(0.0, banner_left - dt)
 	if sim.second or sim.soft_stop or sim.opening:
 		return
+	var c := cfg()
 	# 第一波预告：下课铃响
-	if not wave1_shown and sim.t >= WAVE1_TIME:
+	if not wave1_shown and sim.t >= c.第一波开始时间:
 		wave1_shown = true
 		trigger_banner("下课铃响啦！", "一大波小孩正冲向小卖部")
 		sim.host.snd.play("bell")
 		sim.host.snd.set_mood("rush")
 	# 进入中场休息：切回轻松曲调，等清场后放非主流小孩进门
-	if sim.t >= INTERMISSION_START and not wave2_shown:
+	if sim.t >= c.中场休息开始时间 and not wave2_shown:
 		if sim.host.snd.scale_name != "class":
 			sim.host.snd.set_mood("class")
 		if not intermission_spawned and not sim.friend:
-			if is_shop_quiet(sim) or sim.t >= INTERMISSION_FALLBACK:
+			if is_shop_quiet(sim) or sim.t >= c.中场休息开始时间 + 14.0:
 				var free: Array = sim.free_lanes()
 				if not free.is_empty():
 					intermission_spawned = true
 					sim.spawn(free[0], "latiao", "qq", 8)
 					sim.host.toast("店里清静了会儿，来了个怪打扮的小孩……", 2.0)
-	# 第二波预告：傍晚最终波（中场小孩聊完后或到 90 秒触发）
-	var ready_for_wave2: bool = sim.t >= WAVE2_TIME or (intermission_spawned and sim.friend and is_shop_quiet(sim) and sim.t >= INTERMISSION_START + 8.0)
+	# 第二波预告：傍晚最终波（中场小孩聊完后或到第二波时间触发）
+	var ready_for_wave2: bool = sim.t >= c.第二波开始时间 or (intermission_spawned and sim.friend and is_shop_quiet(sim) and sim.t >= c.中场休息开始时间 + 8.0)
 	if not wave2_shown and ready_for_wave2:
 		wave2_shown = true
 		trigger_banner("放学大军来啦！", "傍晚最后一波高峰")
@@ -80,21 +85,23 @@ func tick(sim, dt: float) -> void:
 
 
 func regular_gap(sim) -> float:
-	if sim.t < WAVE1_TIME:
-		return 4.6
+	var c := cfg()
+	if sim.t < c.第一波开始时间:
+		return c.热身来客间隔
 	if wave2_shown:
 		sim.paired41 = not sim.paired41
-		return 1.45 if sim.paired41 else 2.85
+		return c.第二波来客间隔 * (0.78 if sim.paired41 else 1.22)
 	sim.paired41 = not sim.paired41
-	return 1.75 if sim.paired41 else 3.25
+	return c.第一波来客间隔 * (0.82 if sim.paired41 else 1.18)
 
 
 func regular_limit(sim) -> int:
-	if sim.t < WAVE1_TIME:
-		return 2
+	var c := cfg()
+	if sim.t < c.第一波开始时间:
+		return c.热身最多同屏人数
 	if wave2_shown:
-		return 4
-	return 4
+		return c.第二波最多同屏人数
+	return c.第一波最多同屏人数
 
 
 func draw_banner(d) -> void:
@@ -127,8 +134,9 @@ func draw_banner(d) -> void:
 func draw_flags(d, bar_x: float, bar_y: float, bar_w: float) -> void:
 	if d.sim.second:
 		return
-	for t_mark in [WAVE1_TIME, WAVE2_TIME]:
-		var fx := roundf(bar_x + bar_w * clampf(t_mark / d.sim.LENGTH, 0.0, 1.0))
+	var c := cfg()
+	for t_mark in [c.第一波开始时间, c.第二波开始时间]:
+		var fx := roundf(bar_x + bar_w * clampf(t_mark / d.sim.shift_length(), 0.0, 1.0))
 		var passed: bool = d.sim.t >= t_mark
 		var pole := Color("fff2c6") if passed else Color("c7a474")
 		var flag := Color("ff5c3e") if not passed else Color("ffd46b")
@@ -166,9 +174,9 @@ func draw_scene_dialog(d, data: Array) -> void:
 	var rim := Color("402018")
 	var fill := Color("fffaf0")
 	# 柔和阴影 + 圆角暖白对话气泡（尾巴指向说话人）
-	d.feedback.round49(d, x + 2, y + 3, w, h, 8, Color(0.10, 0.04, 0.02, 0.34))
-	d.feedback.round49(d, x, y, w, h, 8, rim)
-	d.feedback.round49(d, x + 2, y + 2, w - 4, h - 4, 6, fill)
+	d.feedback.round49(d, x + 2, y + 3, w, h, 6, Color(0.10, 0.04, 0.02, 0.34))
+	d.feedback.round49(d, x, y, w, h, 6, rim)
+	d.feedback.round49(d, x + 2, y + 2, w - 4, h - 4, 5, fill)
 	var tip := clampf(anchor.x, x + 18.0, x + w - 18.0)
 	for i in 8:
 		d.rect(tip - 7 + i, y + h - 1 + i, 15 - 2 * i, 1, rim)
