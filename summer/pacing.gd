@@ -13,6 +13,7 @@ var banner_text := ""
 var banner_sub := ""
 var banner_left := 0.0
 var banner_total := BANNER_DURATION
+var wave_grace := 0.0
 
 
 func cfg() -> PacingConfig:
@@ -28,6 +29,15 @@ func reset(custom_cfg: PacingConfig = null) -> void:
 	banner_text = ""
 	banner_sub = ""
 	banner_left = 0.0
+	wave_grace = 0.0
+
+
+func active_count(sim) -> int:
+	var n := 0
+	for k in sim.kids:
+		if k.phase not in ["out", "drink"]:
+			n += 1
+	return n
 
 
 func trigger_banner(title: String, sub: String = "") -> void:
@@ -47,7 +57,7 @@ func is_shop_quiet(sim) -> bool:
 func in_intermission(sim) -> bool:
 	if sim.second:
 		return false
-	if sim.t < cfg().中场休息开始时间 or wave2_shown:
+	if sim.t < cfg().intermission_sec() or wave2_shown:
 		return false
 	return true
 
@@ -55,49 +65,63 @@ func in_intermission(sim) -> bool:
 func tick(sim, dt: float) -> void:
 	if banner_left > 0.0:
 		banner_left = maxf(0.0, banner_left - dt)
+	if wave_grace > 0.0:
+		wave_grace = maxf(0.0, wave_grace - dt)
 	if sim.second or sim.soft_stop or sim.opening:
 		return
 	var c := cfg()
-	# 第一波预告：下课铃响
-	if not wave1_shown and sim.t >= c.第一波开始时间:
+	var w1 := c.wave1_sec()
+	var mid := c.intermission_sec()
+	var w2 := c.wave2_sec()
+	# 第一波预告：下课铃响 + 预告缓冲（PvZ 式先深吸一口气，再进第一批）
+	if not wave1_shown and sim.t >= w1:
 		wave1_shown = true
+		wave_grace = c.预告后缓冲秒数
+		sim.next_spawn = maxf(sim.next_spawn, sim.t + wave_grace)
 		trigger_banner("下课铃响啦！", "一大波小孩正冲向小卖部")
 		sim.host.snd.play("bell")
 		sim.host.snd.set_mood("rush")
 	# 进入中场休息：切回轻松曲调，等清场后放非主流小孩进门
-	if sim.t >= c.中场休息开始时间 and not wave2_shown:
+	if sim.t >= mid and not wave2_shown:
 		if sim.host.snd.scale_name != "class":
 			sim.host.snd.set_mood("class")
 		if not intermission_spawned and not sim.friend:
-			if is_shop_quiet(sim) or sim.t >= c.中场休息开始时间 + 14.0:
+			if is_shop_quiet(sim) or sim.t >= mid + c.营业总时长 * 0.09:
 				var free: Array = sim.free_lanes()
 				if not free.is_empty():
 					intermission_spawned = true
 					sim.spawn(free[0], "latiao", "qq", 8)
 					sim.host.toast("店里清静了会儿，来了个怪打扮的小孩……", 2.0)
-	# 第二波预告：傍晚最终波（中场小孩聊完后或到第二波时间触发）
-	var ready_for_wave2: bool = sim.t >= c.第二波开始时间 or (intermission_spawned and sim.friend and is_shop_quiet(sim) and sim.t >= c.中场休息开始时间 + 8.0)
+	# 第二波预告：傍晚最终波（中场小孩聊完后或到第二波占比触发）
+	var ready_for_wave2: bool = sim.t >= w2 or (intermission_spawned and sim.friend and is_shop_quiet(sim) and sim.t >= mid + 7.0)
 	if not wave2_shown and ready_for_wave2:
 		wave2_shown = true
+		wave_grace = c.预告后缓冲秒数
+		sim.next_spawn = maxf(sim.next_spawn, sim.t + wave_grace)
 		trigger_banner("放学大军来啦！", "傍晚最后一波高峰")
 		sim.host.snd.play("bell")
 		sim.host.snd.set_mood("rush")
+	# PvZ 灵魂数值（提前刷新规则）：店里清得快（场上无人或高峰期只剩≤1人）时，缩短等待立刻补人；
+	# 反之店里正忙时，绝不硬塞，老老实实走保底间隔！
+	if not in_intermission(sim) and wave_grace <= 0.0 and sim.t < c.stop_spawn_sec():
+		var active := active_count(sim)
+		var early_threshold := 0 if sim.t < w1 else 1
+		if active <= early_threshold:
+			sim.next_spawn = minf(sim.next_spawn, sim.t + c.清场提前来客秒数)
 
 
 func regular_gap(sim) -> float:
 	var c := cfg()
-	if sim.t < c.第一波开始时间:
-		return c.热身来客间隔
+	if sim.t < c.wave1_sec():
+		return c.热身保底间隔
 	if wave2_shown:
-		sim.paired41 = not sim.paired41
-		return c.第二波来客间隔 * (0.78 if sim.paired41 else 1.22)
-	sim.paired41 = not sim.paired41
-	return c.第一波来客间隔 * (0.82 if sim.paired41 else 1.18)
+		return c.第二波保底间隔
+	return c.第一波保底间隔
 
 
 func regular_limit(sim) -> int:
 	var c := cfg()
-	if sim.t < c.第一波开始时间:
+	if sim.t < c.wave1_sec():
 		return c.热身最多同屏人数
 	if wave2_shown:
 		return c.第二波最多同屏人数
@@ -135,7 +159,7 @@ func draw_flags(d, bar_x: float, bar_y: float, bar_w: float) -> void:
 	if d.sim.second:
 		return
 	var c := cfg()
-	for t_mark in [c.第一波开始时间, c.第二波开始时间]:
+	for t_mark in [c.wave1_sec(), c.wave2_sec()]:
 		var fx := roundf(bar_x + bar_w * clampf(t_mark / d.sim.shift_length(), 0.0, 1.0))
 		var passed: bool = d.sim.t >= t_mark
 		var pole := Color("fff2c6") if passed else Color("c7a474")

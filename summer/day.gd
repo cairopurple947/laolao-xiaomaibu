@@ -597,7 +597,7 @@ func sync_scene() -> void:
 	show38(body,walking)
 	crowd.queue_redraw();arms.queue_redraw();basket.queue_redraw()
 	shop.set_hour(clampf(sim.t/150.,.04,1.))
-	sunset.apply(shop,sim.t,false)
+	sunset.apply(shop,sim.t*(sim.LENGTH/sim.shift_length()),false)
 	shop.wall_set.set_time(wall_minutes())
 
 func wall_minutes() -> int:

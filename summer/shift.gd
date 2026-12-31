@@ -179,7 +179,8 @@ func announce() -> void:
 			spawn(free[0],task[1],task[2],task[3]);next_story+=1
 		return
 	if not second and pacing.in_intermission(self):return
-	if t<next_spawn or t>140.:return
+	var stop_at:float=140. if second else pacing.cfg().stop_spawn_sec()
+	if t<next_spawn or t>stop_at:return
 	var free=free_lanes()
 	var limit=pacing.regular_limit(self) if not second else (2 if t<33. or (t>59. and t<80.) else (4 if t>103. else 3))
 	if 4-free.size()>=limit or (second and t>58. and t<65.):return
