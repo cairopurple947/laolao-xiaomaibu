@@ -1,0 +1,182 @@
+[
+ {
+  "stage": 4,
+  "group": "cords",
+  "texture": "refine/assets/TwistedPair.png",
+  "name": "TwistedPair",
+  "xy": [
+   101,
+   0
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 4,
+  "group": "wallpaper",
+  "texture": "refine/assets/PaperCurl.png",
+  "name": "PaperCurl",
+  "xy": [
+   33,
+   16
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 4,
+  "group": "jamb",
+  "texture": "refine/assets/PencilMarks.png",
+  "name": "PencilMarks",
+  "xy": [
+   516,
+   56
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 4,
+  "group": "jamb",
+  "texture": "refine/assets/WornSill.png",
+  "name": "WornSill",
+  "xy": [
+   514,
+   141
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 4,
+  "group": "cords",
+  "texture": "refine/assets/AgedLime.png",
+  "name": "AgedLime",
+  "xy": [
+   9,
+   0
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 5,
+  "group": "apron",
+  "texture": "refine/assets/Stitches.png",
+  "name": "Stitches",
+  "xy": [
+   546,
+   276
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 5,
+  "group": "market",
+  "texture": "refine/assets/CountDown1.png",
+  "name": "CountDown1",
+  "xy": [
+   522,
+   246
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "",
+  "mode": "day1",
+  "z": 0
+ },
+ {
+  "stage": 5,
+  "group": "market",
+  "texture": "refine/assets/CountDown2.png",
+  "name": "CountDown2",
+  "xy": [
+   522,
+   246
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "",
+  "mode": "day2",
+  "z": 0
+ },
+ {
+  "stage": 5,
+  "group": "market",
+  "texture": "refine/assets/CountDown3.png",
+  "name": "CountDown3",
+  "xy": [
+   522,
+   246
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "",
+  "mode": "day3",
+  "z": 0
+ },
+ {
+  "stage": 5,
+  "group": "market",
+  "texture": "refine/assets/PrizeGrid.png",
+  "name": "PrizeGrid",
+  "xy": [
+   550,
+   234
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "",
+  "mode": "all_stock",
+  "z": 0
+ },
+ {
+  "stage": 5,
+  "group": "market",
+  "texture": "refine/assets/Program.png",
+  "name": "Program",
+  "xy": [
+   570,
+   267
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 5,
+  "group": "apron",
+  "texture": "refine/assets/PennantShade.png",
+  "name": "PennantShade",
+  "xy": [
+   570,
+   272
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "",
+  "mode": "all",
+  "z": 0
+ }
+]

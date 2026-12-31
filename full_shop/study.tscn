@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://fixtures/fixtures.tscn" id="1_furniture"]
+[ext_resource type="PackedScene" path="res://freezer/cabinet.tscn" id="2_box"]
+[ext_resource type="Script" path="res://full_shop/study.gd" id="3_shop"]
+
+[node name="FiveBayShop" type="Node2D"]
+texture_filter = 1
+script = ExtResource("3_shop")
+
+[node name="Shop" parent="." instance=ExtResource("1_furniture")]
+
+[node name="IceBox" parent="." instance=ExtResource("2_box")]
+position = Vector2(459, 154)

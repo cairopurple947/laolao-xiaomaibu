@@ -1,0 +1,159 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="PackedScene" path="res://tea08/preview.tscn" id="1_base"]
+[ext_resource type="Script" path="res://tea09/waffle.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://tea09/art/eggCast.png" id="tx_eggCast"]
+[ext_resource type="Texture2D" path="res://tea09/art/eggBase.png" id="tx_eggBase"]
+[ext_resource type="Texture2D" path="res://tea09/art/eggLamp.png" id="tx_eggLamp"]
+[ext_resource type="Texture2D" path="res://tea09/art/eggLid.png" id="tx_eggLid"]
+[ext_resource type="Texture2D" path="res://tea09/art/eggShut.png" id="tx_eggShut"]
+[ext_resource type="Texture2D" path="res://tea09/art/eggBatter.png" id="tx_eggBatter"]
+[ext_resource type="Texture2D" path="res://tea09/art/eggWaffle.png" id="tx_eggWaffle"]
+[ext_resource type="Texture2D" path="res://tea09/art/eggHeat.png" id="tx_eggHeat"]
+[ext_resource type="Texture2D" path="res://tea09/art/jugBase.png" id="tx_jugBase"]
+[ext_resource type="Texture2D" path="res://tea09/art/jug_full.png" id="tx_jug_full"]
+[ext_resource type="Texture2D" path="res://tea09/art/jug_low.png" id="tx_jug_low"]
+[ext_resource type="Texture2D" path="res://tea09/art/jugSpoon.png" id="tx_jugSpoon"]
+[ext_resource type="Texture2D" path="res://tea09/art/bagHolder.png" id="tx_bagHolder"]
+[ext_resource type="Texture2D" path="res://tea09/art/waffleBag0.png" id="tx_waffleBag0"]
+[ext_resource type="Texture2D" path="res://tea09/art/waffleBag1.png" id="tx_waffleBag1"]
+[ext_resource type="Texture2D" path="res://tea09/art/waffleBag2.png" id="tx_waffleBag2"]
+[ext_resource type="Texture2D" path="res://tea09/art/bagClip.png" id="tx_bagClip"]
+[ext_resource type="Texture2D" path="res://tea09/art/wrapped.png" id="tx_wrapped"]
+
+[node name="TeaShop09" type="Node2D"]
+texture_filter = 1
+script = ExtResource("2_script")
+
+[node name="TeaShop08" parent="." instance=ExtResource("1_base")]
+
+[node name="Iron" type="Node2D" parent="."]
+
+[node name="eggCast" type="Sprite2D" parent="Iron"]
+position = Vector2(131.0, 188.0)
+centered = false
+texture = ExtResource("tx_eggCast")
+metadata/anchor_world = Vector2(162, 218)
+
+[node name="eggBase" type="Sprite2D" parent="Iron"]
+position = Vector2(140.0, 189.0)
+centered = false
+texture = ExtResource("tx_eggBase")
+metadata/anchor_world = Vector2(162, 218)
+
+[node name="eggLamp" type="Sprite2D" parent="Iron"]
+position = Vector2(166.0, 219.0)
+centered = false
+texture = ExtResource("tx_eggLamp")
+metadata/anchor_world = Vector2(162, 218)
+metadata/when = ["poured", "closed", "ready"]
+
+[node name="eggLid" type="Sprite2D" parent="Iron"]
+position = Vector2(165.0, 176.0)
+centered = false
+texture = ExtResource("tx_eggLid")
+metadata/anchor_world = Vector2(167, 197)
+metadata/when = ["open", "poured", "ready", "bagged"]
+
+[node name="eggShut" type="Sprite2D" parent="Iron"]
+position = Vector2(140.0, 187.0)
+centered = false
+texture = ExtResource("tx_eggShut")
+metadata/anchor_world = Vector2(167, 197)
+visible = false
+metadata/when = ["closed"]
+
+[node name="eggBatter" type="Sprite2D" parent="Iron"]
+position = Vector2(150.0, 200.0)
+centered = false
+texture = ExtResource("tx_eggBatter")
+metadata/anchor_world = Vector2(160, 206)
+visible = false
+metadata/when = ["poured"]
+
+[node name="eggWaffle" type="Sprite2D" parent="Iron"]
+position = Vector2(149.0, 199.0)
+centered = false
+texture = ExtResource("tx_eggWaffle")
+metadata/anchor_world = Vector2(160, 206)
+metadata/when = ["ready"]
+
+[node name="eggHeat" type="Sprite2D" parent="Iron"]
+position = Vector2(152.0, 185.0)
+centered = false
+texture = ExtResource("tx_eggHeat")
+metadata/anchor_world = Vector2(160, 206)
+metadata/when = ["ready"]
+metadata/option = "steam"
+
+[node name="Batter" type="Node2D" parent="."]
+
+[node name="jugBase" type="Sprite2D" parent="Batter"]
+position = Vector2(112.0, 195.0)
+centered = false
+texture = ExtResource("tx_jugBase")
+metadata/anchor_world = Vector2(132, 212)
+
+[node name="jug_full" type="Sprite2D" parent="Batter"]
+position = Vector2(126.0, 198.0)
+centered = false
+texture = ExtResource("tx_jug_full")
+metadata/anchor_world = Vector2(132, 212)
+metadata/option = "full"
+
+[node name="jug_low" type="Sprite2D" parent="Batter"]
+position = Vector2(127.0, 200.0)
+centered = false
+texture = ExtResource("tx_jug_low")
+metadata/anchor_world = Vector2(132, 212)
+visible = false
+metadata/option = "low"
+
+[node name="jugSpoon" type="Sprite2D" parent="Batter"]
+position = Vector2(127.0, 188.0)
+centered = false
+texture = ExtResource("tx_jugSpoon")
+metadata/anchor_world = Vector2(132, 212)
+
+[node name="Packing" type="Node2D" parent="."]
+
+[node name="bagHolder" type="Sprite2D" parent="Packing"]
+position = Vector2(125.0, 215.0)
+centered = false
+texture = ExtResource("tx_bagHolder")
+metadata/anchor_world = Vector2(140, 242)
+
+[node name="waffleBag0" type="Sprite2D" parent="Packing"]
+position = Vector2(136.0, 227.0)
+centered = false
+texture = ExtResource("tx_waffleBag0")
+metadata/anchor_world = Vector2(140, 242)
+metadata/option = "bag0"
+
+[node name="waffleBag1" type="Sprite2D" parent="Packing"]
+position = Vector2(132.0, 222.0)
+centered = false
+texture = ExtResource("tx_waffleBag1")
+metadata/anchor_world = Vector2(140, 242)
+metadata/option = "bag1"
+
+[node name="waffleBag2" type="Sprite2D" parent="Packing"]
+position = Vector2(129.0, 223.0)
+centered = false
+texture = ExtResource("tx_waffleBag2")
+metadata/anchor_world = Vector2(140, 242)
+metadata/option = "bag2"
+
+[node name="bagClip" type="Sprite2D" parent="Packing"]
+position = Vector2(128.0, 234.0)
+centered = false
+texture = ExtResource("tx_bagClip")
+metadata/anchor_world = Vector2(140, 242)
+
+[node name="wrapped" type="Sprite2D" parent="Packing"]
+position = Vector2(131.0, 215.0)
+centered = false
+texture = ExtResource("tx_wrapped")
+metadata/anchor_world = Vector2(140, 242)
+visible = false
+metadata/when = ["bagged"]

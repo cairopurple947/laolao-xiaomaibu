@@ -1,0 +1,334 @@
+[gd_scene load_steps=33 format=3]
+
+[ext_resource type="Script" path="res://warmer/box.gd" id="1"]
+[ext_resource type="Texture2D" path="res://warmer/assets/Contact.png" id="t_Contact"]
+[ext_resource type="Texture2D" path="res://warmer/assets/Feet.png" id="t_Feet"]
+[ext_resource type="Texture2D" path="res://warmer/assets/Shell.png" id="t_Shell"]
+[ext_resource type="Texture2D" path="res://warmer/assets/AFace.png" id="t_AFace"]
+[ext_resource type="Texture2D" path="res://warmer/assets/APilot.png" id="t_APilot"]
+[ext_resource type="Texture2D" path="res://warmer/assets/BFace.png" id="t_BFace"]
+[ext_resource type="Texture2D" path="res://warmer/assets/BPilot.png" id="t_BPilot"]
+[ext_resource type="Texture2D" path="res://warmer/assets/Pan.png" id="t_Pan"]
+[ext_resource type="Texture2D" path="res://warmer/assets/PanInside.png" id="t_PanInside"]
+[ext_resource type="Texture2D" path="res://warmer/assets/HoneyLight.png" id="t_HoneyLight"]
+[ext_resource type="Texture2D" path="res://warmer/assets/Channels3.png" id="t_Channels3"]
+[ext_resource type="Texture2D" path="res://warmer/assets/Channels5.png" id="t_Channels5"]
+[ext_resource type="Texture2D" path="res://warmer/assets/ALeftGlass.png" id="t_ALeftGlass"]
+[ext_resource type="Texture2D" path="res://warmer/assets/ABack.png" id="t_ABack"]
+[ext_resource type="Texture2D" path="res://warmer/assets/AHeat.png" id="t_AHeat"]
+[ext_resource type="Texture2D" path="res://warmer/assets/BRear.png" id="t_BRear"]
+[ext_resource type="Texture2D" path="res://warmer/assets/BPosts.png" id="t_BPosts"]
+[ext_resource type="Texture2D" path="res://warmer/assets/BGlow.png" id="t_BGlow"]
+[ext_resource type="Texture2D" path="res://warmer/assets/Shade1.png" id="t_Shade1"]
+[ext_resource type="Texture2D" path="res://warmer/assets/Cooked.png" id="t_Cooked"]
+[ext_resource type="Texture2D" path="res://warmer/assets/Shade2.png" id="t_Shade2"]
+[ext_resource type="Texture2D" path="res://warmer/assets/Shade3.png" id="t_Shade3"]
+[ext_resource type="Texture2D" path="res://warmer/assets/Shade4.png" id="t_Shade4"]
+[ext_resource type="Texture2D" path="res://warmer/assets/Shade5.png" id="t_Shade5"]
+[ext_resource type="Texture2D" path="res://warmer/assets/ACurve.png" id="t_ACurve"]
+[ext_resource type="Texture2D" path="res://warmer/assets/AFront.png" id="t_AFront"]
+[ext_resource type="Texture2D" path="res://warmer/assets/AGrip.png" id="t_AGrip"]
+[ext_resource type="Texture2D" path="res://warmer/assets/BFore.png" id="t_BFore"]
+[ext_resource type="Texture2D" path="res://warmer/assets/BPanels.png" id="t_BPanels"]
+[ext_resource type="Texture2D" path="res://warmer/assets/BCanopy.png" id="t_BCanopy"]
+[ext_resource type="Texture2D" path="res://warmer/assets/BLamp.png" id="t_BLamp"]
+
+[node name="HoldingCase" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1")
+
+[node name="Contact" type="Sprite2D" parent="."]
+position = Vector2(-34,-33)
+texture = ExtResource("t_Contact")
+centered = false
+metadata/style = "*"
+metadata/kind = "contact"
+metadata/slot = -1
+
+[node name="Feet" type="Sprite2D" parent="."]
+position = Vector2(-22,-30)
+texture = ExtResource("t_Feet")
+centered = false
+metadata/style = "*"
+metadata/kind = "fixed"
+metadata/slot = -1
+
+[node name="Shell" type="Sprite2D" parent="."]
+position = Vector2(-25,-38)
+texture = ExtResource("t_Shell")
+centered = false
+metadata/style = "*"
+metadata/kind = "fixed"
+metadata/slot = -1
+
+[node name="AFace" type="Sprite2D" parent="."]
+position = Vector2(-25,-28)
+texture = ExtResource("t_AFace")
+centered = false
+metadata/style = "A"
+metadata/kind = "fixed"
+metadata/slot = -1
+
+[node name="APilot" type="Sprite2D" parent="."]
+position = Vector2(26,-22)
+texture = ExtResource("t_APilot")
+centered = false
+metadata/style = "A"
+metadata/kind = "lamp"
+metadata/slot = -1
+
+[node name="BFace" type="Sprite2D" parent="."]
+position = Vector2(-25,-28)
+texture = ExtResource("t_BFace")
+centered = false
+metadata/style = "B"
+metadata/kind = "fixed"
+metadata/slot = -1
+visible = false
+
+[node name="BPilot" type="Sprite2D" parent="."]
+position = Vector2(17,-19)
+texture = ExtResource("t_BPilot")
+centered = false
+metadata/style = "B"
+metadata/kind = "lamp"
+metadata/slot = -1
+visible = false
+
+[node name="Pan" type="Sprite2D" parent="."]
+position = Vector2(-23,-38)
+texture = ExtResource("t_Pan")
+centered = false
+metadata/style = "*"
+metadata/kind = "fixed"
+metadata/slot = -1
+
+[node name="PanInside" type="Sprite2D" parent="."]
+position = Vector2(-21,-38)
+texture = ExtResource("t_PanInside")
+centered = false
+metadata/style = "*"
+metadata/kind = "fixed"
+metadata/slot = -1
+
+[node name="HoneyLight" type="Sprite2D" parent="."]
+position = Vector2(-21,-38)
+texture = ExtResource("t_HoneyLight")
+centered = false
+metadata/style = "*"
+metadata/kind = "lamp"
+metadata/slot = -1
+
+[node name="Channels3" type="Sprite2D" parent="."]
+position = Vector2(-10,-34)
+texture = ExtResource("t_Channels3")
+centered = false
+metadata/style = "*"
+metadata/kind = "rack"
+metadata/slot = 3
+
+[node name="Channels5" type="Sprite2D" parent="."]
+position = Vector2(-14,-36)
+texture = ExtResource("t_Channels5")
+centered = false
+metadata/style = "*"
+metadata/kind = "rack"
+metadata/slot = 5
+visible = false
+
+[node name="ALeftGlass" type="Sprite2D" parent="."]
+position = Vector2(-25,-34)
+texture = ExtResource("t_ALeftGlass")
+centered = false
+metadata/style = "A"
+metadata/kind = "cover"
+metadata/slot = -1
+
+[node name="ABack" type="Sprite2D" parent="."]
+position = Vector2(-25,-52)
+texture = ExtResource("t_ABack")
+centered = false
+metadata/style = "A"
+metadata/kind = "cover"
+metadata/slot = -1
+
+[node name="AHeat" type="Sprite2D" parent="."]
+position = Vector2(-20,-48)
+texture = ExtResource("t_AHeat")
+centered = false
+metadata/style = "A"
+metadata/kind = "strip"
+metadata/slot = -1
+
+[node name="BRear" type="Sprite2D" parent="."]
+position = Vector2(-25,-43)
+texture = ExtResource("t_BRear")
+centered = false
+metadata/style = "B"
+metadata/kind = "cover"
+metadata/slot = -1
+visible = false
+
+[node name="BPosts" type="Sprite2D" parent="."]
+position = Vector2(-24,-64)
+texture = ExtResource("t_BPosts")
+centered = false
+metadata/style = "B"
+metadata/kind = "cover"
+metadata/slot = -1
+visible = false
+
+[node name="BGlow" type="Sprite2D" parent="."]
+position = Vector2(-23,-62)
+texture = ExtResource("t_BGlow")
+centered = false
+metadata/style = "B"
+metadata/kind = "strip"
+metadata/slot = -1
+visible = false
+
+[node name="Shade1" type="Sprite2D" parent="."]
+position = Vector2(-20,-27)
+texture = ExtResource("t_Shade1")
+centered = false
+metadata/style = "*"
+metadata/kind = "shade"
+metadata/slot = 0
+
+[node name="Serving1" type="Sprite2D" parent="."]
+position = Vector2(-18,-28)
+texture = ExtResource("t_Cooked")
+centered = false
+metadata/style = "*"
+metadata/kind = "food"
+metadata/slot = 0
+
+[node name="Shade2" type="Sprite2D" parent="."]
+position = Vector2(-12,-30)
+texture = ExtResource("t_Shade2")
+centered = false
+metadata/style = "*"
+metadata/kind = "shade"
+metadata/slot = 1
+visible = false
+
+[node name="Serving2" type="Sprite2D" parent="."]
+position = Vector2(-10,-31)
+texture = ExtResource("t_Cooked")
+centered = false
+metadata/style = "*"
+metadata/kind = "food"
+metadata/slot = 1
+visible = false
+
+[node name="Shade3" type="Sprite2D" parent="."]
+position = Vector2(-5,-34)
+texture = ExtResource("t_Shade3")
+centered = false
+metadata/style = "*"
+metadata/kind = "shade"
+metadata/slot = 2
+visible = false
+
+[node name="Serving3" type="Sprite2D" parent="."]
+position = Vector2(-3,-34)
+texture = ExtResource("t_Cooked")
+centered = false
+metadata/style = "*"
+metadata/kind = "food"
+metadata/slot = 2
+visible = false
+
+[node name="Shade4" type="Sprite2D" parent="."]
+position = Vector2(2,-37)
+texture = ExtResource("t_Shade4")
+centered = false
+metadata/style = "*"
+metadata/kind = "shade"
+metadata/slot = 3
+visible = false
+
+[node name="Serving4" type="Sprite2D" parent="."]
+position = Vector2(4,-37)
+texture = ExtResource("t_Cooked")
+centered = false
+metadata/style = "*"
+metadata/kind = "food"
+metadata/slot = 3
+visible = false
+
+[node name="Shade5" type="Sprite2D" parent="."]
+position = Vector2(10,-40)
+texture = ExtResource("t_Shade5")
+centered = false
+metadata/style = "*"
+metadata/kind = "shade"
+metadata/slot = 4
+
+[node name="Serving5" type="Sprite2D" parent="."]
+position = Vector2(12,-41)
+texture = ExtResource("t_Cooked")
+centered = false
+metadata/style = "*"
+metadata/kind = "food"
+metadata/slot = 4
+
+[node name="ACurve" type="Sprite2D" parent="."]
+position = Vector2(-24,-53)
+texture = ExtResource("t_ACurve")
+centered = false
+metadata/style = "A"
+metadata/kind = "cover"
+metadata/slot = -1
+
+[node name="AFront" type="Sprite2D" parent="."]
+position = Vector2(0,-32)
+texture = ExtResource("t_AFront")
+centered = false
+metadata/style = "A"
+metadata/kind = "cover"
+metadata/slot = -1
+
+[node name="AGrip" type="Sprite2D" parent="."]
+position = Vector2(12,-26)
+texture = ExtResource("t_AGrip")
+centered = false
+metadata/style = "A"
+metadata/kind = "cover"
+metadata/slot = -1
+
+[node name="BFore" type="Sprite2D" parent="."]
+position = Vector2(-1,-55)
+texture = ExtResource("t_BFore")
+centered = false
+metadata/style = "B"
+metadata/kind = "cover"
+metadata/slot = -1
+visible = false
+
+[node name="BPanels" type="Sprite2D" parent="."]
+position = Vector2(-24,-52)
+texture = ExtResource("t_BPanels")
+centered = false
+metadata/style = "B"
+metadata/kind = "cover"
+metadata/slot = -1
+visible = false
+
+[node name="BCanopy" type="Sprite2D" parent="."]
+position = Vector2(-26,-69)
+texture = ExtResource("t_BCanopy")
+centered = false
+metadata/style = "B"
+metadata/kind = "cover"
+metadata/slot = -1
+visible = false
+
+[node name="BLamp" type="Sprite2D" parent="."]
+position = Vector2(2,-53)
+texture = ExtResource("t_BLamp")
+centered = false
+metadata/style = "B"
+metadata/kind = "strip"
+metadata/slot = -1
+visible = false

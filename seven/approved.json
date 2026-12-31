@@ -1,0 +1,112 @@
+{
+ "parts": [
+  {
+   "name": "AtTillPreservesContact",
+   "xy": [
+    307,
+    171
+   ],
+   "image": "complete/assets/PreservesContact.png",
+   "group": "Surface",
+   "scale": 1.0
+  },
+  {
+   "name": "AtTillPreserves",
+   "xy": [
+    321,
+    158
+   ],
+   "image": "complete/assets/Preserves.png",
+   "group": "Surface",
+   "scale": 1.0
+  },
+  {
+   "name": "AtTillFruitCandyContact",
+   "xy": [
+    375,
+    143
+   ],
+   "image": "complete/assets/FruitCandyContact.png",
+   "group": "Surface",
+   "scale": 1.0
+  },
+  {
+   "name": "AtTillFruitCandy",
+   "xy": [
+    387,
+    133
+   ],
+   "image": "complete/assets/FruitCandy.png",
+   "group": "Surface",
+   "scale": 1.0
+  },
+  {
+   "name": "AtTillScaleContact",
+   "xy": [
+    329,
+    155
+   ],
+   "image": "complete/assets/ScaleContact.png",
+   "group": "Surface",
+   "scale": 1.0
+  },
+  {
+   "name": "AtTillScale",
+   "xy": [
+    352,
+    134
+   ],
+   "image": "complete/assets/Scale.png",
+   "group": "Surface",
+   "scale": 1.0
+  },
+  {
+   "name": "NewsFoot",
+   "xy": [
+    148,
+    265
+   ],
+   "image": "seven/art/NewsFoot.png",
+   "group": "Floor",
+   "scale": 1.0
+  },
+  {
+   "name": "Magazines",
+   "xy": [
+    160,
+    201
+   ],
+   "image": "seven/art/Magazines.png",
+   "group": "Floor",
+   "scale": 1.0
+  }
+ ],
+ "rack_offset": [
+  8,
+  12
+ ],
+ "noodle_offset": [
+  -3,
+  6
+ ],
+ "jar_lip": {
+  "AtTillPreserves": [
+   10,
+   3
+  ],
+  "AtTillFruitCandy": [
+   9,
+   2
+  ]
+ },
+ "with_warmer": {
+  "AtTillPreserves": [
+   11,
+   -5
+  ],
+  "AtTillScale": [
+   4,
+   -2
+  ]
+ }
+}

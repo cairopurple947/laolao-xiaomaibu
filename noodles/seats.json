@@ -1,0 +1,214 @@
+{
+  "areas": [
+    [
+      6.5249999999999995,
+      5.984999999999999,
+      6.995,
+      6.455
+    ],
+    [
+      5.114999999999999,
+      5.984999999999999,
+      5.585,
+      6.455
+    ]
+  ],
+  "centers": [
+    [
+      393,
+      330
+    ],
+    [
+      453,
+      304
+    ]
+  ],
+  "guests": [
+    4,
+    1
+  ],
+  "parts": [
+    {
+      "id": "Seat1Ground",
+      "slot": 0,
+      "role": "Ground",
+      "xy": [
+        364,
+        315
+      ],
+      "size": [
+        51,
+        30
+      ]
+    },
+    {
+      "id": "Seat1Frame",
+      "slot": 0,
+      "role": "Frame",
+      "xy": [
+        378,
+        306
+      ],
+      "size": [
+        30,
+        30
+      ]
+    },
+    {
+      "id": "Seat1Plank",
+      "slot": 0,
+      "role": "Plank",
+      "xy": [
+        374,
+        301
+      ],
+      "size": [
+        39,
+        20
+      ]
+    },
+    {
+      "id": "Seat1Child",
+      "slot": 0,
+      "role": "Child",
+      "xy": [
+        381,
+        270
+      ],
+      "size": [
+        34,
+        69
+      ]
+    },
+    {
+      "id": "Seat1Meal",
+      "slot": 0,
+      "role": "Meal",
+      "xy": [
+        396,
+        293
+      ],
+      "size": [
+        16,
+        13
+      ]
+    },
+    {
+      "id": "Seat1Sticks",
+      "slot": 0,
+      "role": "Sticks",
+      "xy": [
+        399,
+        287
+      ],
+      "size": [
+        16,
+        12
+      ]
+    },
+    {
+      "id": "Seat1Vapor",
+      "slot": 0,
+      "role": "Vapor",
+      "xy": [
+        404,
+        284
+      ],
+      "size": [
+        10,
+        10
+      ]
+    },
+    {
+      "id": "Seat2Ground",
+      "slot": 1,
+      "role": "Ground",
+      "xy": [
+        423,
+        290
+      ],
+      "size": [
+        51,
+        30
+      ]
+    },
+    {
+      "id": "Seat2Frame",
+      "slot": 1,
+      "role": "Frame",
+      "xy": [
+        437,
+        281
+      ],
+      "size": [
+        31,
+        30
+      ]
+    },
+    {
+      "id": "Seat2Plank",
+      "slot": 1,
+      "role": "Plank",
+      "xy": [
+        433,
+        276
+      ],
+      "size": [
+        39,
+        20
+      ]
+    },
+    {
+      "id": "Seat2Child",
+      "slot": 1,
+      "role": "Child",
+      "xy": [
+        432,
+        246
+      ],
+      "size": [
+        34,
+        67
+      ]
+    },
+    {
+      "id": "Seat2Meal",
+      "slot": 1,
+      "role": "Meal",
+      "xy": [
+        435,
+        267
+      ],
+      "size": [
+        16,
+        13
+      ]
+    },
+    {
+      "id": "Seat2Sticks",
+      "slot": 1,
+      "role": "Sticks",
+      "xy": [
+        432,
+        262
+      ],
+      "size": [
+        16,
+        11
+      ]
+    },
+    {
+      "id": "Seat2Vapor",
+      "slot": 1,
+      "role": "Vapor",
+      "xy": [
+        433,
+        258
+      ],
+      "size": [
+        10,
+        10
+      ]
+    }
+  ]
+}

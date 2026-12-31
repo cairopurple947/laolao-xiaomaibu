@@ -1,0 +1,99 @@
+{
+  "Street": [
+    [
+      "street",
+      "门外街面",
+      "normal"
+    ],
+    [
+      "canopy",
+      "门外树冠",
+      "normal"
+    ]
+  ],
+  "Door": [
+    [
+      "door_open",
+      "六格木门 · 外开",
+      "normal"
+    ],
+    [
+      "door_light",
+      "门扇暖光",
+      "add"
+    ],
+    [
+      "door_closed",
+      "六格木门 · 合拢",
+      "closed"
+    ]
+  ],
+  "Floor": [
+    [
+      "tiles",
+      "陶土地砖",
+      "normal"
+    ]
+  ],
+  "Plaster": [
+    [
+      "west_wall",
+      "后墙石灰面",
+      "normal"
+    ],
+    [
+      "east_wall",
+      "门侧石灰面",
+      "normal"
+    ],
+    [
+      "blue_dado",
+      "旧蓝灰墙裙",
+      "normal"
+    ],
+    [
+      "kick",
+      "深色踢脚线",
+      "normal"
+    ]
+  ],
+  "Lighting": [
+    [
+      "occlusion",
+      "墙角与墙根遮光",
+      "normal"
+    ],
+    [
+      "bounce",
+      "墙面与地砖反光",
+      "add"
+    ],
+    [
+      "beam",
+      "从门口照进来的阳光",
+      "beam"
+    ],
+    [
+      "leaves",
+      "树荫遮光蒙版",
+      "mask"
+    ]
+  ],
+  "Joinery": [
+    [
+      "sill",
+      "石门槛",
+      "normal"
+    ],
+    [
+      "casing",
+      "实木门框",
+      "normal"
+    ],
+    [
+      "casing_glow",
+      "门框和门槛受光",
+      "add"
+    ]
+  ]
+}

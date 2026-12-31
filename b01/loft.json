@@ -1,0 +1,302 @@
+[
+ {
+  "stage": 2,
+  "group": "loft",
+  "texture": "b01/assets/Loft_WallShadow.png",
+  "name": "Loft_WallShadow",
+  "xy": [
+   0,
+   86
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "loft",
+  "texture": "b01/assets/Loft_Back.png",
+  "name": "Loft_Back",
+  "xy": [
+   0,
+   92
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "loft",
+  "texture": "b01/assets/Loft_Falloff.png",
+  "name": "Loft_Falloff",
+  "xy": [
+   0,
+   114
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "loft",
+  "texture": "b01/assets/Loft_Cheek.png",
+  "name": "Loft_Cheek",
+  "xy": [
+   139,
+   92
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "loft",
+  "texture": "b01/assets/Loft_Post.png",
+  "name": "Loft_Post",
+  "xy": [
+   157,
+   98
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "loft",
+  "texture": "b01/assets/Loft_Cap.png",
+  "name": "Loft_Cap",
+  "xy": [
+   0,
+   90
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "reserve",
+  "texture": "b01/assets/Loft_BundleBack.png",
+  "name": "Loft_BundleBack",
+  "xy": [
+   20,
+   160
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "b01/assets/Loft_BundleBack_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "reserve",
+  "texture": "b01/assets/Loft_Bundle.png",
+  "name": "Loft_Bundle",
+  "xy": [
+   2,
+   167
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "b01/assets/Loft_Bundle_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "reserve",
+  "texture": "b01/assets/Loft_Bundle2.png",
+  "name": "Loft_Bundle2",
+  "xy": [
+   21,
+   164
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "b01/assets/Loft_Bundle2_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "reserve",
+  "texture": "b01/assets/Loft_TallBox.png",
+  "name": "Loft_TallBox",
+  "xy": [
+   48,
+   139
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "b01/assets/Loft_TallBox_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "reserve",
+  "texture": "b01/assets/Loft_Tucked.png",
+  "name": "Loft_Tucked",
+  "xy": [
+   41,
+   152
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "b01/assets/Loft_Tucked_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "reserve",
+  "texture": "b01/assets/Loft_Side.png",
+  "name": "Loft_Side",
+  "xy": [
+   48,
+   154
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "b01/assets/Loft_Side_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "reserve",
+  "texture": "b01/assets/Loft_SmallTin.png",
+  "name": "Loft_SmallTin",
+  "xy": [
+   73,
+   142
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "b01/assets/Loft_SmallTin_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "reserve",
+  "texture": "b01/assets/Loft_Low.png",
+  "name": "Loft_Low",
+  "xy": [
+   81,
+   141
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "b01/assets/Loft_Low_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "reserve",
+  "texture": "b01/assets/Loft_Liner.png",
+  "name": "Loft_Liner",
+  "xy": [
+   116,
+   114
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "b01/assets/Loft_Liner_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "reserve",
+  "texture": "b01/assets/Loft_Bag0.png",
+  "name": "Loft_Bag0",
+  "xy": [
+   115,
+   122
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "b01/assets/Loft_Bag0_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "reserve",
+  "texture": "b01/assets/Loft_Bag1.png",
+  "name": "Loft_Bag1",
+  "xy": [
+   123,
+   120
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "b01/assets/Loft_Bag1_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "reserve",
+  "texture": "b01/assets/Loft_Bag2.png",
+  "name": "Loft_Bag2",
+  "xy": [
+   130,
+   114
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "b01/assets/Loft_Bag2_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "reserve",
+  "texture": "b01/assets/Loft_Bag3.png",
+  "name": "Loft_Bag3",
+  "xy": [
+   137,
+   114
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "b01/assets/Loft_Bag3_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "reserve",
+  "texture": "b01/assets/Loft_Rim.png",
+  "name": "Loft_Rim",
+  "xy": [
+   116,
+   119
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "",
+  "mode": "all",
+  "z": 0
+ }
+]

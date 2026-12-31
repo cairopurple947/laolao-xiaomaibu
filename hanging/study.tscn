@@ -1,0 +1,442 @@
+[gd_scene load_steps=40 format=3]
+
+[ext_resource type="PackedScene" path="res://room/room.tscn" id="1_room"]
+[ext_resource type="Script" path="res://hanging/study.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://fixtures/assets/wall_shadow.png" id="t_wall_shadow"]
+[ext_resource type="Texture2D" path="res://fixtures/assets/shelf_back.png" id="t_shelf_back"]
+[ext_resource type="Texture2D" path="res://fixtures/assets/shelf_cupboard.png" id="t_shelf_cupboard"]
+[ext_resource type="Texture2D" path="res://fixtures/assets/shelf_returns.png" id="t_shelf_returns"]
+[ext_resource type="Texture2D" path="res://fixtures/assets/plank1.png" id="t_plank1"]
+[ext_resource type="Texture2D" path="res://fixtures/assets/plank2.png" id="t_plank2"]
+[ext_resource type="Texture2D" path="res://fixtures/assets/plank3.png" id="t_plank3"]
+[ext_resource type="Texture2D" path="res://fixtures/assets/shelf_posts.png" id="t_shelf_posts"]
+[ext_resource type="Texture2D" path="res://fixtures/assets/shelf_lips.png" id="t_shelf_lips"]
+[ext_resource type="Texture2D" path="res://fixtures/assets/shelf_crown.png" id="t_shelf_crown"]
+[ext_resource type="Texture2D" path="res://fixtures/assets/counter_shadow.png" id="t_counter_shadow"]
+[ext_resource type="Texture2D" path="res://fixtures/assets/case_back.png" id="t_case_back"]
+[ext_resource type="Texture2D" path="res://fixtures/assets/case_base.png" id="t_case_base"]
+[ext_resource type="Texture2D" path="res://fixtures/assets/case_insert.png" id="t_case_insert"]
+[ext_resource type="Texture2D" path="res://fixtures/assets/case_drawers.png" id="t_case_drawers"]
+[ext_resource type="Texture2D" path="res://fixtures/assets/case_end.png" id="t_case_end"]
+[ext_resource type="Texture2D" path="res://fixtures/assets/glass_front.png" id="t_glass_front"]
+[ext_resource type="Texture2D" path="res://fixtures/assets/glass_top.png" id="t_glass_top"]
+[ext_resource type="Texture2D" path="res://fixtures/assets/case_frame.png" id="t_case_frame"]
+[ext_resource type="Texture2D" path="res://fixtures/assets/highlights.png" id="t_highlights"]
+[ext_resource type="Texture2D" path="res://fixtures/assets/edge_light.png" id="t_edge_light"]
+[ext_resource type="Texture2D" path="res://fixtures/assets/clerk.png" id="t_clerk"]
+[ext_resource type="Texture2D" path="res://fixtures/assets/child1.png" id="t_child1"]
+[ext_resource type="Texture2D" path="res://fixtures/assets/child2.png" id="t_child2"]
+[ext_resource type="Texture2D" path="res://fixtures/assets/child3.png" id="t_child3"]
+[ext_resource type="Texture2D" path="res://fixtures/assets/child4.png" id="t_child4"]
+
+[ext_resource type="Texture2D" path="res://hanging/assets/clip_rail.png" id="h_clip_rail"]
+[ext_resource type="Texture2D" path="res://hanging/assets/hook.png" id="h_hook"]
+[ext_resource type="Texture2D" path="res://hanging/assets/plank2_short.png" id="h_plank2_short"]
+[ext_resource type="Texture2D" path="res://hanging/assets/plank3_short.png" id="h_plank3_short"]
+[ext_resource type="Texture2D" path="res://hanging/assets/pouch_1.png" id="h_pouch_1"]
+[ext_resource type="Texture2D" path="res://hanging/assets/pouch_2.png" id="h_pouch_2"]
+[ext_resource type="Texture2D" path="res://hanging/assets/pouch_3.png" id="h_pouch_3"]
+[ext_resource type="Texture2D" path="res://hanging/assets/pouch_4.png" id="h_pouch_4"]
+[ext_resource type="Texture2D" path="res://hanging/assets/pouch_5.png" id="h_pouch_5"]
+[ext_resource type="Texture2D" path="res://hanging/assets/shelf_lips_short.png" id="h_shelf_lips_short"]
+[ext_resource type="Texture2D" path="res://hanging/assets/wire_mesh.png" id="h_wire_mesh"]
+
+[node name="AisleStudy" type="Node2D"]
+texture_filter = 1
+script = ExtResource("2_script")
+
+[node name="Room" parent="." instance=ExtResource("1_room")]
+
+[node name="Rack" type="Node2D" parent="."]
+position = Vector2(-10, 296)
+
+[node name="Shelf" type="Node2D" parent="Rack"]
+
+[node name="wall_shadow" type="Sprite2D" parent="Rack/Shelf"]
+position = Vector2(-38, -296)
+texture = ExtResource("t_wall_shadow")
+centered = false
+editor_description = "货架落影"
+
+[node name="shelf_back" type="Sprite2D" parent="Rack/Shelf"]
+position = Vector2(-19, -291)
+texture = ExtResource("t_shelf_back")
+centered = false
+editor_description = "木背板"
+
+[node name="shelf_cupboard" type="Sprite2D" parent="Rack/Shelf"]
+position = Vector2(-1, -212)
+texture = ExtResource("t_shelf_cupboard")
+centered = false
+editor_description = "推拉底柜"
+
+[node name="shelf_returns" type="Sprite2D" parent="Rack/Shelf"]
+position = Vector2(-21, -291)
+texture = ExtResource("t_shelf_returns")
+centered = false
+editor_description = "格内侧板"
+
+[node name="plank1" type="Sprite2D" parent="Rack/Shelf"]
+position = Vector2(-20, -214)
+texture = ExtResource("t_plank1")
+centered = false
+editor_description = "陈列板1"
+
+[node name="Goods1" type="Node2D" parent="Rack/Shelf"]
+
+[node name="Bay1" type="Marker2D" parent="Rack/Shelf/Goods1"]
+position = Vector2(36.49, -43.59)
+
+[node name="Bay2" type="Marker2D" parent="Rack/Shelf/Goods1"]
+position = Vector2(121.84, -80.16)
+
+[node name="Bay3" type="Marker2D" parent="Rack/Shelf/Goods1"]
+position = Vector2(207.18, -116.74)
+
+[node name="Bay4" type="Marker2D" parent="Rack/Shelf/Goods1"]
+position = Vector2(292.52, -153.32)
+
+[node name="plank2" type="Sprite2D" parent="Rack/Shelf"]
+position = Vector2(-20, -239)
+texture = ExtResource("h_plank2_short")
+centered = false
+editor_description = "陈列板2"
+
+[node name="Goods2" type="Node2D" parent="Rack/Shelf"]
+
+[node name="Bay1" type="Marker2D" parent="Rack/Shelf/Goods2"]
+position = Vector2(36.49, -68.99)
+
+[node name="Bay2" type="Marker2D" parent="Rack/Shelf/Goods2"]
+position = Vector2(121.84, -105.56)
+
+[node name="Bay3" type="Marker2D" parent="Rack/Shelf/Goods2"]
+position = Vector2(207.18, -142.14)
+
+[node name="Bay4" type="Marker2D" parent="Rack/Shelf/Goods2"]
+position = Vector2(292.52, -178.72)
+
+[node name="plank3" type="Sprite2D" parent="Rack/Shelf"]
+position = Vector2(-20, -265)
+texture = ExtResource("h_plank3_short")
+centered = false
+editor_description = "陈列板3"
+
+[node name="Goods3" type="Node2D" parent="Rack/Shelf"]
+
+[node name="Bay1" type="Marker2D" parent="Rack/Shelf/Goods3"]
+position = Vector2(36.49, -94.39)
+
+[node name="Bay2" type="Marker2D" parent="Rack/Shelf/Goods3"]
+position = Vector2(121.84, -130.96)
+
+[node name="Bay3" type="Marker2D" parent="Rack/Shelf/Goods3"]
+position = Vector2(207.18, -167.54)
+
+[node name="Bay4" type="Marker2D" parent="Rack/Shelf/Goods3"]
+position = Vector2(292.52, -204.12)
+
+[node name="shelf_posts" type="Sprite2D" parent="Rack/Shelf"]
+position = Vector2(-4, -284)
+texture = ExtResource("t_shelf_posts")
+centered = false
+editor_description = "货架立柱"
+
+[node name="shelf_lips" type="Sprite2D" parent="Rack/Shelf"]
+position = Vector2(-3, -258)
+texture = ExtResource("h_shelf_lips_short")
+centered = false
+editor_description = "货架前挡条"
+
+[node name="shelf_crown" type="Sprite2D" parent="Rack/Shelf"]
+position = Vector2(-21, -292)
+texture = ExtResource("t_shelf_crown")
+centered = false
+editor_description = "货架顶板"
+
+[node name="Hangers" type="Node2D" parent="Rack"]
+
+[node name="wire_mesh" type="Sprite2D" parent="Rack/Hangers"]
+position = Vector2(341, -273)
+texture = ExtResource("h_wire_mesh")
+centered = false
+
+[node name="clip_rail" type="Sprite2D" parent="Rack/Hangers"]
+position = Vector2(341, -275)
+texture = ExtResource("h_clip_rail")
+centered = false
+
+[node name="Strip1" type="Marker2D" parent="Rack/Hangers"]
+position = Vector2(350, -242)
+
+[node name="Bag4" type="Sprite2D" parent="Rack/Hangers/Strip1"]
+position = Vector2(-9, 44)
+texture = ExtResource("h_pouch_1")
+centered = false
+
+[node name="Bag3" type="Sprite2D" parent="Rack/Hangers/Strip1"]
+position = Vector2(-9, 30)
+texture = ExtResource("h_pouch_1")
+centered = false
+
+[node name="Bag2" type="Sprite2D" parent="Rack/Hangers/Strip1"]
+position = Vector2(-9, 16)
+texture = ExtResource("h_pouch_1")
+centered = false
+
+[node name="Bag1" type="Sprite2D" parent="Rack/Hangers/Strip1"]
+position = Vector2(-9, 2)
+texture = ExtResource("h_pouch_1")
+centered = false
+
+[node name="Clip" type="Sprite2D" parent="Rack/Hangers/Strip1"]
+position = Vector2(-3, -1)
+texture = ExtResource("h_hook")
+centered = false
+
+[node name="Strip2" type="Marker2D" parent="Rack/Hangers"]
+position = Vector2(365, -249)
+
+[node name="Bag3" type="Sprite2D" parent="Rack/Hangers/Strip2"]
+position = Vector2(-8, 32)
+texture = ExtResource("h_pouch_2")
+centered = false
+
+[node name="Bag2" type="Sprite2D" parent="Rack/Hangers/Strip2"]
+position = Vector2(-7, 17)
+texture = ExtResource("h_pouch_2")
+centered = false
+
+[node name="Bag1" type="Sprite2D" parent="Rack/Hangers/Strip2"]
+position = Vector2(-8, 2)
+texture = ExtResource("h_pouch_2")
+centered = false
+
+[node name="Clip" type="Sprite2D" parent="Rack/Hangers/Strip2"]
+position = Vector2(-3, -1)
+texture = ExtResource("h_hook")
+centered = false
+
+[node name="Strip3" type="Marker2D" parent="Rack/Hangers"]
+position = Vector2(380, -255)
+
+[node name="Bag4" type="Sprite2D" parent="Rack/Hangers/Strip3"]
+position = Vector2(-10, 44)
+texture = ExtResource("h_pouch_3")
+centered = false
+
+[node name="Bag3" type="Sprite2D" parent="Rack/Hangers/Strip3"]
+position = Vector2(-9, 30)
+texture = ExtResource("h_pouch_3")
+centered = false
+
+[node name="Bag2" type="Sprite2D" parent="Rack/Hangers/Strip3"]
+position = Vector2(-10, 16)
+texture = ExtResource("h_pouch_3")
+centered = false
+
+[node name="Bag1" type="Sprite2D" parent="Rack/Hangers/Strip3"]
+position = Vector2(-9, 2)
+texture = ExtResource("h_pouch_3")
+centered = false
+
+[node name="Clip" type="Sprite2D" parent="Rack/Hangers/Strip3"]
+position = Vector2(-3, -1)
+texture = ExtResource("h_hook")
+centered = false
+
+[node name="Strip4" type="Marker2D" parent="Rack/Hangers"]
+position = Vector2(395, -262)
+
+[node name="Bag3" type="Sprite2D" parent="Rack/Hangers/Strip4"]
+position = Vector2(-8, 34)
+texture = ExtResource("h_pouch_4")
+centered = false
+
+[node name="Bag2" type="Sprite2D" parent="Rack/Hangers/Strip4"]
+position = Vector2(-8, 18)
+texture = ExtResource("h_pouch_4")
+centered = false
+
+[node name="Bag1" type="Sprite2D" parent="Rack/Hangers/Strip4"]
+position = Vector2(-8, 2)
+texture = ExtResource("h_pouch_4")
+centered = false
+
+[node name="Clip" type="Sprite2D" parent="Rack/Hangers/Strip4"]
+position = Vector2(-3, -1)
+texture = ExtResource("h_hook")
+centered = false
+
+[node name="Strip5" type="Marker2D" parent="Rack/Hangers"]
+position = Vector2(410, -268)
+
+[node name="Bag4" type="Sprite2D" parent="Rack/Hangers/Strip5"]
+position = Vector2(-7, 44)
+texture = ExtResource("h_pouch_5")
+centered = false
+
+[node name="Bag3" type="Sprite2D" parent="Rack/Hangers/Strip5"]
+position = Vector2(-8, 30)
+texture = ExtResource("h_pouch_5")
+centered = false
+
+[node name="Bag2" type="Sprite2D" parent="Rack/Hangers/Strip5"]
+position = Vector2(-7, 16)
+texture = ExtResource("h_pouch_5")
+centered = false
+
+[node name="Bag1" type="Sprite2D" parent="Rack/Hangers/Strip5"]
+position = Vector2(-8, 2)
+texture = ExtResource("h_pouch_5")
+centered = false
+
+[node name="Clip" type="Sprite2D" parent="Rack/Hangers/Strip5"]
+position = Vector2(-3, -1)
+texture = ExtResource("h_hook")
+centered = false
+
+[node name="Clerk" type="Node2D" parent="."]
+
+[node name="Body" type="Sprite2D" parent="Clerk"]
+position = Vector2(310, 191)
+texture = ExtResource("t_clerk")
+centered = false
+offset = Vector2(-13, -79)
+scale = Vector2(1.0, 1.0)
+
+[node name="Case" type="Node2D" parent="."]
+position = Vector2(205, 293)
+
+[node name="Counter" type="Node2D" parent="Case"]
+
+[node name="counter_shadow" type="Sprite2D" parent="Case/Counter"]
+position = Vector2(-53, -123)
+texture = ExtResource("t_counter_shadow")
+centered = false
+editor_description = "柜台接触阴影"
+
+[node name="case_back" type="Sprite2D" parent="Case/Counter"]
+position = Vector2(-32, -160)
+texture = ExtResource("t_case_back")
+centered = false
+editor_description = "柜内背框"
+
+[node name="case_base" type="Sprite2D" parent="Case/Counter"]
+position = Vector2(-32, -129)
+texture = ExtResource("t_case_base")
+centered = false
+editor_description = "柜内陈列底板"
+
+[node name="Goods1" type="Node2D" parent="Case/Counter"]
+
+[node name="Bay1" type="Marker2D" parent="Case/Counter/Goods1"]
+position = Vector2(22.04, -31.94)
+
+[node name="Bay2" type="Marker2D" parent="Case/Counter/Goods1"]
+position = Vector2(79.79, -56.69)
+
+[node name="Bay3" type="Marker2D" parent="Case/Counter/Goods1"]
+position = Vector2(137.54, -81.44)
+
+[node name="Bay4" type="Marker2D" parent="Case/Counter/Goods1"]
+position = Vector2(195.29, -106.19)
+
+[node name="case_insert" type="Sprite2D" parent="Case/Counter"]
+position = Vector2(-31, -144)
+texture = ExtResource("t_case_insert")
+centered = false
+editor_description = "柜内活动层板"
+
+[node name="Goods2" type="Node2D" parent="Case/Counter"]
+
+[node name="Bay1" type="Marker2D" parent="Case/Counter/Goods2"]
+position = Vector2(22.04, -46.53)
+
+[node name="Bay2" type="Marker2D" parent="Case/Counter/Goods2"]
+position = Vector2(79.79, -71.28)
+
+[node name="Bay3" type="Marker2D" parent="Case/Counter/Goods2"]
+position = Vector2(137.54, -96.03)
+
+[node name="Bay4" type="Marker2D" parent="Case/Counter/Goods2"]
+position = Vector2(195.29, -120.78)
+
+[node name="case_drawers" type="Sprite2D" parent="Case/Counter"]
+position = Vector2(-1, -115)
+texture = ExtResource("t_case_drawers")
+centered = false
+editor_description = "抽屉与底座"
+
+[node name="case_end" type="Sprite2D" parent="Case/Counter"]
+position = Vector2(-32, -61)
+texture = ExtResource("t_case_end")
+centered = false
+editor_description = "柜台侧封板"
+
+[node name="Glass" type="Node2D" parent="Case"]
+
+[node name="glass_front" type="Sprite2D" parent="Case/Glass"]
+position = Vector2(0, -146)
+texture = ExtResource("t_glass_front")
+centered = false
+editor_description = "正面玻璃"
+
+[node name="glass_top" type="Sprite2D" parent="Case/Glass"]
+position = Vector2(-32, -160)
+texture = ExtResource("t_glass_top")
+centered = false
+editor_description = "玻璃台面"
+
+[node name="Frame" type="Node2D" parent="Case"]
+
+[node name="case_frame" type="Sprite2D" parent="Case/Frame"]
+position = Vector2(-33, -161)
+texture = ExtResource("t_case_frame")
+centered = false
+editor_description = "木框与铜件"
+
+[node name="Shine" type="Node2D" parent="Case"]
+
+[node name="highlights" type="Sprite2D" parent="Case/Shine"]
+position = Vector2(-28, -159)
+texture = ExtResource("t_highlights")
+centered = false
+editor_description = "窗光反射"
+
+[node name="edge_light" type="Sprite2D" parent="Case/Shine"]
+position = Vector2(198, -148)
+texture = ExtResource("t_edge_light")
+centered = false
+editor_description = "铜边亮点"
+
+[node name="Customers" type="Node2D" parent="."]
+position = Vector2(14, 21)
+
+[node name="Kid1" type="Sprite2D" parent="Customers"]
+position = Vector2(406, 210)
+texture = ExtResource("t_child1")
+centered = false
+offset = Vector2(-11, -73)
+scale = Vector2(0.92, 0.92)
+
+[node name="Kid2" type="Sprite2D" parent="Customers"]
+position = Vector2(350, 234)
+texture = ExtResource("t_child2")
+centered = false
+offset = Vector2(-11, -65)
+scale = Vector2(0.98, 0.98)
+
+[node name="Kid3" type="Sprite2D" parent="Customers"]
+position = Vector2(295, 258)
+texture = ExtResource("t_child3")
+centered = false
+offset = Vector2(-11, -71)
+scale = Vector2(1.0, 1.0)
+
+[node name="Kid4" type="Sprite2D" parent="Customers"]
+position = Vector2(240, 282)
+texture = ExtResource("t_child4")
+centered = false
+offset = Vector2(-11, -76)
+scale = Vector2(1.0, 1.0)

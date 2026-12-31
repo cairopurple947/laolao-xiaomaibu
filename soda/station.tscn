@@ -1,0 +1,201 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://soda/station.gd" id="1"]
+[ext_resource type="Texture2D" path="res://soda/assets/Ground.png" id="t_Ground"]
+[ext_resource type="Texture2D" path="res://soda/assets/Reserve.png" id="t_Reserve"]
+[ext_resource type="Texture2D" path="res://soda/assets/BackBase.png" id="t_BackBase"]
+[ext_resource type="Texture2D" path="res://soda/assets/BackWell.png" id="t_BackWell"]
+[ext_resource type="Texture2D" path="res://soda/assets/soda.png" id="t_soda"]
+[ext_resource type="Texture2D" path="res://soda/assets/BackWall.png" id="t_BackWall"]
+[ext_resource type="Texture2D" path="res://soda/assets/FrontBase.png" id="t_FrontBase"]
+[ext_resource type="Texture2D" path="res://soda/assets/FrontWell.png" id="t_FrontWell"]
+[ext_resource type="Texture2D" path="res://soda/assets/empty.png" id="t_empty"]
+[ext_resource type="Texture2D" path="res://soda/assets/FrontWall.png" id="t_FrontWall"]
+
+[node name="SodaStation" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1")
+
+[node name="Floor" type="Node2D" parent="."]
+
+[node name="Ground" type="Sprite2D" parent="Floor"]
+position = Vector2(-21, -29)
+texture = ExtResource("t_Ground")
+centered = false
+metadata/kind = "shadow"
+metadata/slot = 0
+
+[node name="Back" type="Node2D" parent="."]
+
+[node name="Reserve" type="Sprite2D" parent="Back"]
+position = Vector2(0, -23)
+texture = ExtResource("t_Reserve")
+centered = false
+metadata/kind = "fixed"
+metadata/slot = 0
+
+[node name="BackBase" type="Sprite2D" parent="Back"]
+position = Vector2(1, -34)
+texture = ExtResource("t_BackBase")
+centered = false
+metadata/kind = "base"
+metadata/slot = 0
+visible = false
+
+[node name="BackWell" type="Sprite2D" parent="Back"]
+position = Vector2(1, -46)
+texture = ExtResource("t_BackWell")
+centered = false
+metadata/kind = "well"
+metadata/slot = 0
+
+[node name="Back8" type="Sprite2D" parent="Back"]
+position = Vector2(41, -50)
+texture = ExtResource("t_soda")
+centered = false
+metadata/kind = "stock"
+metadata/slot = 8
+
+[node name="Back7" type="Sprite2D" parent="Back"]
+position = Vector2(30, -45)
+texture = ExtResource("t_soda")
+centered = false
+metadata/kind = "stock"
+metadata/slot = 7
+
+[node name="Back4" type="Sprite2D" parent="Back"]
+position = Vector2(53, -45)
+texture = ExtResource("t_soda")
+centered = false
+metadata/kind = "stock"
+metadata/slot = 4
+
+[node name="Back6" type="Sprite2D" parent="Back"]
+position = Vector2(19, -41)
+texture = ExtResource("t_soda")
+centered = false
+metadata/kind = "stock"
+metadata/slot = 6
+
+[node name="Back3" type="Sprite2D" parent="Back"]
+position = Vector2(42, -40)
+texture = ExtResource("t_soda")
+centered = false
+metadata/kind = "stock"
+metadata/slot = 3
+
+[node name="Back5" type="Sprite2D" parent="Back"]
+position = Vector2(8, -36)
+texture = ExtResource("t_soda")
+centered = false
+metadata/kind = "stock"
+metadata/slot = 5
+
+[node name="Back2" type="Sprite2D" parent="Back"]
+position = Vector2(30, -36)
+texture = ExtResource("t_soda")
+centered = false
+metadata/kind = "stock"
+metadata/slot = 2
+
+[node name="Back1" type="Sprite2D" parent="Back"]
+position = Vector2(19, -31)
+texture = ExtResource("t_soda")
+centered = false
+metadata/kind = "stock"
+metadata/slot = 1
+
+[node name="BackWall" type="Sprite2D" parent="Back"]
+position = Vector2(0, -37)
+texture = ExtResource("t_BackWall")
+centered = false
+metadata/kind = "front"
+metadata/slot = 0
+
+[node name="Front" type="Node2D" parent="."]
+
+[node name="FrontBase" type="Sprite2D" parent="Front"]
+position = Vector2(22, -7)
+texture = ExtResource("t_FrontBase")
+centered = false
+metadata/kind = "base"
+metadata/slot = 0
+visible = false
+
+[node name="FrontWell" type="Sprite2D" parent="Front"]
+position = Vector2(22, -19)
+texture = ExtResource("t_FrontWell")
+centered = false
+metadata/kind = "well"
+metadata/slot = 0
+
+[node name="Front1" type="Sprite2D" parent="Front"]
+position = Vector2(63, -24)
+texture = ExtResource("t_empty")
+centered = false
+metadata/kind = "return"
+metadata/slot = 1
+visible = false
+
+[node name="Front2" type="Sprite2D" parent="Front"]
+position = Vector2(52, -19)
+texture = ExtResource("t_empty")
+centered = false
+metadata/kind = "return"
+metadata/slot = 2
+visible = false
+
+[node name="Front5" type="Sprite2D" parent="Front"]
+position = Vector2(75, -19)
+texture = ExtResource("t_empty")
+centered = false
+metadata/kind = "return"
+metadata/slot = 5
+visible = false
+
+[node name="Front3" type="Sprite2D" parent="Front"]
+position = Vector2(41, -14)
+texture = ExtResource("t_empty")
+centered = false
+metadata/kind = "return"
+metadata/slot = 3
+visible = false
+
+[node name="Front6" type="Sprite2D" parent="Front"]
+position = Vector2(63, -14)
+texture = ExtResource("t_empty")
+centered = false
+metadata/kind = "return"
+metadata/slot = 6
+visible = false
+
+[node name="Front4" type="Sprite2D" parent="Front"]
+position = Vector2(30, -9)
+texture = ExtResource("t_empty")
+centered = false
+metadata/kind = "return"
+metadata/slot = 4
+visible = false
+
+[node name="Front7" type="Sprite2D" parent="Front"]
+position = Vector2(52, -9)
+texture = ExtResource("t_empty")
+centered = false
+metadata/kind = "return"
+metadata/slot = 7
+visible = false
+
+[node name="Front8" type="Sprite2D" parent="Front"]
+position = Vector2(41, -4)
+texture = ExtResource("t_empty")
+centered = false
+metadata/kind = "return"
+metadata/slot = 8
+visible = false
+
+[node name="FrontWall" type="Sprite2D" parent="Front"]
+position = Vector2(22, -10)
+texture = ExtResource("t_FrontWall")
+centered = false
+metadata/kind = "front"
+metadata/slot = 0

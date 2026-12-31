@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://两个母版/电脑母版.tscn" id="1_base"]
+
+[node name="第1天_晚上电脑" instance=ExtResource("1_base")]
+night_number = 1
+date_label = "8月2日 晚上"
+qq_friend_name = "火星文小孩"
+qq_messages = "伱總算仩線啦！\n\n今天你居然看懂了我的字。我们班还没人能看懂呢！\n咱俩也定个暗号，怎么样？"
+reply_option_1 = "就叫「姥姥的辣条」怎么样？"
+reply_option_2 = "先教我怎么打你的网名吧"
+reply_echo_1 = "行！暗號就是「姥姥的辣條」！"
+reply_echo_2 = "哈哈，先把「我」打成「莪」！"
+night_note = "姥姥：头回进货先拿 4 元试试。有人在门边等，敲 chou 给他抽奖。"
+enable_restock_shop = true
+next_scene_path = "res://scripts/母版回归/第2天/第2天_白天.tscn"
+standalone_cash_jiao = 80
+standalone_stars = 0

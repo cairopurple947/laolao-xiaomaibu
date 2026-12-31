@@ -1,0 +1,357 @@
+{
+  "id": "rack/2/4",
+  "anchor": [
+    283,
+    117
+  ],
+  "height": 47.8,
+  "price_jiao": 15,
+  "old_price_xy": [
+    276,
+    122
+  ],
+  "parts": [
+    {
+      "key": "BaseShadow",
+      "xy": [
+        246,
+        109
+      ],
+      "size": [
+        53,
+        22
+      ],
+      "role": "carton",
+      "take": 0,
+      "origin": null
+    },
+    {
+      "key": "CartonLiner",
+      "xy": [
+        248,
+        100
+      ],
+      "size": [
+        49,
+        31
+      ],
+      "role": "carton",
+      "take": 0,
+      "origin": null
+    },
+    {
+      "key": "Shadow6",
+      "xy": [
+        249,
+        109
+      ],
+      "size": [
+        12,
+        18
+      ],
+      "role": "shadow",
+      "take": 6,
+      "origin": [
+        256,
+        123
+      ]
+    },
+    {
+      "key": "Packet6",
+      "xy": [
+        250,
+        108
+      ],
+      "size": [
+        11,
+        18
+      ],
+      "role": "bag",
+      "take": 6,
+      "origin": [
+        256,
+        123
+      ]
+    },
+    {
+      "key": "Shadow7",
+      "xy": [
+        261,
+        103
+      ],
+      "size": [
+        12,
+        19
+      ],
+      "role": "shadow",
+      "take": 7,
+      "origin": [
+        267,
+        118
+      ]
+    },
+    {
+      "key": "Packet7",
+      "xy": [
+        262,
+        102
+      ],
+      "size": [
+        11,
+        19
+      ],
+      "role": "bag",
+      "take": 7,
+      "origin": [
+        267,
+        118
+      ]
+    },
+    {
+      "key": "Shadow8",
+      "xy": [
+        273,
+        97
+      ],
+      "size": [
+        12,
+        20
+      ],
+      "role": "shadow",
+      "take": 8,
+      "origin": [
+        279,
+        113
+      ]
+    },
+    {
+      "key": "Packet8",
+      "xy": [
+        274,
+        96
+      ],
+      "size": [
+        12,
+        20
+      ],
+      "role": "bag",
+      "take": 8,
+      "origin": [
+        279,
+        113
+      ]
+    },
+    {
+      "key": "Shadow3",
+      "xy": [
+        254,
+        108
+      ],
+      "size": [
+        14,
+        22
+      ],
+      "role": "shadow",
+      "take": 3,
+      "origin": [
+        262,
+        125
+      ]
+    },
+    {
+      "key": "Packet3",
+      "xy": [
+        255,
+        107
+      ],
+      "size": [
+        13,
+        22
+      ],
+      "role": "bag",
+      "take": 3,
+      "origin": [
+        262,
+        125
+      ]
+    },
+    {
+      "key": "Shadow2",
+      "xy": [
+        280,
+        96
+      ],
+      "size": [
+        13,
+        23
+      ],
+      "role": "shadow",
+      "take": 2,
+      "origin": [
+        287,
+        115
+      ]
+    },
+    {
+      "key": "Packet2",
+      "xy": [
+        281,
+        95
+      ],
+      "size": [
+        13,
+        23
+      ],
+      "role": "bag",
+      "take": 2,
+      "origin": [
+        287,
+        115
+      ]
+    },
+    {
+      "key": "Shadow1",
+      "xy": [
+        267,
+        100
+      ],
+      "size": [
+        14,
+        25
+      ],
+      "role": "shadow",
+      "take": 1,
+      "origin": [
+        274,
+        120
+      ]
+    },
+    {
+      "key": "Packet1",
+      "xy": [
+        268,
+        99
+      ],
+      "size": [
+        14,
+        25
+      ],
+      "role": "bag",
+      "take": 1,
+      "origin": [
+        274,
+        120
+      ]
+    },
+    {
+      "key": "Shadow4",
+      "xy": [
+        294,
+        90
+      ],
+      "size": [
+        14,
+        23
+      ],
+      "role": "shadow",
+      "take": 4,
+      "origin": [
+        302,
+        108
+      ]
+    },
+    {
+      "key": "Packet4",
+      "xy": [
+        295,
+        89
+      ],
+      "size": [
+        13,
+        23
+      ],
+      "role": "bag",
+      "take": 4,
+      "origin": [
+        302,
+        108
+      ]
+    },
+    {
+      "key": "Shadow5",
+      "xy": [
+        309,
+        83
+      ],
+      "size": [
+        13,
+        25
+      ],
+      "role": "shadow",
+      "take": 5,
+      "origin": [
+        316,
+        103
+      ]
+    },
+    {
+      "key": "Packet5",
+      "xy": [
+        310,
+        82
+      ],
+      "size": [
+        13,
+        25
+      ],
+      "role": "bag",
+      "take": 5,
+      "origin": [
+        316,
+        103
+      ]
+    },
+    {
+      "key": "CartonCheek",
+      "xy": [
+        248,
+        116
+      ],
+      "size": [
+        11,
+        15
+      ],
+      "role": "carton",
+      "take": 0,
+      "origin": null
+    },
+    {
+      "key": "TornEdge",
+      "xy": [
+        258,
+        107
+      ],
+      "size": [
+        39,
+        23
+      ],
+      "role": "carton",
+      "take": 0,
+      "origin": null
+    },
+    {
+      "key": "Ticket",
+      "xy": [
+        266,
+        119
+      ],
+      "size": [
+        18,
+        17
+      ],
+      "role": "label",
+      "take": 0,
+      "origin": null
+    }
+  ]
+}

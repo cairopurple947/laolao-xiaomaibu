@@ -1,0 +1,32 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://素材和底层/脚本/剧情空幕.gd" id="1_script"]
+
+[node name="第7天_开幕式" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+chapter_title = "8月8日 晚上 · 店门口的开幕式"
+lines = PackedStringArray("天黑了，姥姥把电视机搬到小卖部门口。", "阿勇搬了两张小板凳过来。最后一个跑来的，手里还攥着那张武松。", "大家搬着小板凳，一人手里一瓶汽水。", "八点整——鸟巢的焰火亮起来，胡同里一片「哇——」！", "姥姥把最后一瓶冰汽水塞到我手里。「这瓶算姥姥请的。」")
+next_scene_path = "res://scripts/母版回归/99_结尾剧情_留空可编辑.tscn"
+
+[node name="对话框" type="Control" parent="."]
+layout_mode = 0
+offset_top = 230.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="按钮_继续" type="Button" parent="对话框"]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 130.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[connection signal="pressed" from="对话框/按钮_继续" to="." method="_on_next_pressed"]

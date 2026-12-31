@@ -1,0 +1,271 @@
+[gd_scene load_steps=32 format=3]
+
+[ext_resource type="Script" path="res://noodles/table.gd" id="1"]
+[ext_resource type="Texture2D" path="res://noodles/assets/Contact.png" id="t_Contact"]
+[ext_resource type="Texture2D" path="res://noodles/assets/Leg1.png" id="t_Leg1"]
+[ext_resource type="Texture2D" path="res://noodles/assets/LowerShelf.png" id="t_LowerShelf"]
+[ext_resource type="Texture2D" path="res://noodles/assets/StockShade0.png" id="t_StockShade0"]
+[ext_resource type="Texture2D" path="res://noodles/assets/Spare0.png" id="t_Spare0"]
+[ext_resource type="Texture2D" path="res://noodles/assets/StockShade1.png" id="t_StockShade1"]
+[ext_resource type="Texture2D" path="res://noodles/assets/Spare1.png" id="t_Spare1"]
+[ext_resource type="Texture2D" path="res://noodles/assets/Leg2.png" id="t_Leg2"]
+[ext_resource type="Texture2D" path="res://noodles/assets/Leg3.png" id="t_Leg3"]
+[ext_resource type="Texture2D" path="res://noodles/assets/Leg4.png" id="t_Leg4"]
+[ext_resource type="Texture2D" path="res://noodles/assets/Apron.png" id="t_Apron"]
+[ext_resource type="Texture2D" path="res://noodles/assets/Drawer.png" id="t_Drawer"]
+[ext_resource type="Texture2D" path="res://noodles/assets/Countertop.png" id="t_Countertop"]
+[ext_resource type="Texture2D" path="res://noodles/assets/Towel.png" id="t_Towel"]
+[ext_resource type="Texture2D" path="res://noodles/assets/FlaskShadow.png" id="t_FlaskShadow"]
+[ext_resource type="Texture2D" path="res://noodles/assets/Thermos.png" id="t_Thermos"]
+[ext_resource type="Texture2D" path="res://noodles/assets/Bowl1Shadow.png" id="t_Bowl1Shadow"]
+[ext_resource type="Texture2D" path="res://noodles/assets/Bowl1.png" id="t_Bowl1"]
+[ext_resource type="Texture2D" path="res://noodles/assets/Bowl1Sealed.png" id="t_Bowl1Sealed"]
+[ext_resource type="Texture2D" path="res://noodles/assets/Bowl1Steep.png" id="t_Bowl1Steep"]
+[ext_resource type="Texture2D" path="res://noodles/assets/Bowl1Ready.png" id="t_Bowl1Ready"]
+[ext_resource type="Texture2D" path="res://noodles/assets/Bowl1Soggy.png" id="t_Bowl1Soggy"]
+[ext_resource type="Texture2D" path="res://noodles/assets/Chopsticks.png" id="t_Chopsticks"]
+[ext_resource type="Texture2D" path="res://noodles/assets/Steam.png" id="t_Steam"]
+[ext_resource type="Texture2D" path="res://noodles/assets/Bowl2Shadow.png" id="t_Bowl2Shadow"]
+[ext_resource type="Texture2D" path="res://noodles/assets/Bowl2.png" id="t_Bowl2"]
+[ext_resource type="Texture2D" path="res://noodles/assets/Bowl2Sealed.png" id="t_Bowl2Sealed"]
+[ext_resource type="Texture2D" path="res://noodles/assets/Bowl2Steep.png" id="t_Bowl2Steep"]
+[ext_resource type="Texture2D" path="res://noodles/assets/Bowl2Ready.png" id="t_Bowl2Ready"]
+[ext_resource type="Texture2D" path="res://noodles/assets/Bowl2Soggy.png" id="t_Bowl2Soggy"]
+
+[node name="NoodleTable" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1")
+
+[node name="Contact" type="Sprite2D" parent="."]
+position = Vector2(-59, -43)
+texture = ExtResource("t_Contact")
+centered = false
+metadata/kind = "ground"
+metadata/slot = -1
+
+[node name="Leg1" type="Sprite2D" parent="."]
+position = Vector2(-16, -66)
+texture = ExtResource("t_Leg1")
+centered = false
+metadata/kind = "fixed"
+metadata/slot = -1
+
+[node name="LowerShelf" type="Sprite2D" parent="."]
+position = Vector2(-40, -39)
+texture = ExtResource("t_LowerShelf")
+centered = false
+metadata/kind = "fixed"
+metadata/slot = -1
+
+[node name="StockShade0" type="Sprite2D" parent="."]
+position = Vector2(-37, -33)
+texture = ExtResource("t_StockShade0")
+centered = false
+metadata/kind = "spare"
+metadata/slot = -1
+
+[node name="Spare0" type="Sprite2D" parent="."]
+position = Vector2(-26, -38)
+texture = ExtResource("t_Spare0")
+centered = false
+metadata/kind = "spare"
+metadata/slot = -1
+
+[node name="StockShade1" type="Sprite2D" parent="."]
+position = Vector2(-7, -26)
+texture = ExtResource("t_StockShade1")
+centered = false
+metadata/kind = "spare"
+metadata/slot = -1
+
+[node name="Spare1" type="Sprite2D" parent="."]
+position = Vector2(4, -32)
+texture = ExtResource("t_Spare1")
+centered = false
+metadata/kind = "spare"
+metadata/slot = -1
+
+[node name="Leg2" type="Sprite2D" parent="."]
+position = Vector2(-42, -55)
+texture = ExtResource("t_Leg2")
+centered = false
+metadata/kind = "fixed"
+metadata/slot = -1
+
+[node name="Leg3" type="Sprite2D" parent="."]
+position = Vector2(22, -50)
+texture = ExtResource("t_Leg3")
+centered = false
+metadata/kind = "fixed"
+metadata/slot = -1
+
+[node name="Leg4" type="Sprite2D" parent="."]
+position = Vector2(-4, -39)
+texture = ExtResource("t_Leg4")
+centered = false
+metadata/kind = "fixed"
+metadata/slot = -1
+
+[node name="Apron" type="Sprite2D" parent="."]
+position = Vector2(-40, -65)
+texture = ExtResource("t_Apron")
+centered = false
+metadata/kind = "fixed"
+metadata/slot = -1
+
+[node name="Drawer" type="Sprite2D" parent="."]
+position = Vector2(-35, -50)
+texture = ExtResource("t_Drawer")
+centered = false
+metadata/kind = "fixed"
+metadata/slot = -1
+
+[node name="Countertop" type="Sprite2D" parent="."]
+position = Vector2(-46, -71)
+texture = ExtResource("t_Countertop")
+centered = false
+metadata/kind = "fixed"
+metadata/slot = -1
+
+[node name="Towel" type="Sprite2D" parent="."]
+position = Vector2(-44, -68)
+texture = ExtResource("t_Towel")
+centered = false
+metadata/kind = "towel"
+metadata/slot = -1
+
+[node name="FlaskShadow" type="Sprite2D" parent="."]
+position = Vector2(-47, -63)
+texture = ExtResource("t_FlaskShadow")
+centered = false
+metadata/kind = "flask"
+metadata/slot = -1
+
+[node name="Thermos" type="Sprite2D" parent="."]
+position = Vector2(-34, -87)
+texture = ExtResource("t_Thermos")
+centered = false
+metadata/kind = "flask"
+metadata/slot = -1
+
+[node name="Bowl1Shadow" type="Sprite2D" parent="."]
+position = Vector2(-27, -63)
+texture = ExtResource("t_Bowl1Shadow")
+centered = false
+metadata/kind = "bowl"
+metadata/slot = 0
+
+[node name="Bowl1" type="Sprite2D" parent="."]
+position = Vector2(-17, -70)
+texture = ExtResource("t_Bowl1")
+centered = false
+metadata/kind = "bowl"
+metadata/slot = 0
+
+[node name="Bowl1Sealed" type="Sprite2D" parent="."]
+position = Vector2(-17, -70)
+texture = ExtResource("t_Bowl1Sealed")
+centered = false
+metadata/kind = "sealed"
+metadata/slot = 0
+
+[node name="Bowl1Steep" type="Sprite2D" parent="."]
+position = Vector2(-17, -70)
+texture = ExtResource("t_Bowl1Steep")
+centered = false
+metadata/kind = "steep"
+metadata/slot = 0
+visible = false
+
+[node name="Bowl1Ready" type="Sprite2D" parent="."]
+position = Vector2(-17, -70)
+texture = ExtResource("t_Bowl1Ready")
+centered = false
+metadata/kind = "ready"
+metadata/slot = 0
+visible = false
+
+[node name="Bowl1Soggy" type="Sprite2D" parent="."]
+position = Vector2(-17, -70)
+texture = ExtResource("t_Bowl1Soggy")
+centered = false
+metadata/kind = "soggy"
+metadata/slot = 0
+visible = false
+
+[node name="Bowl1Sticks" type="Sprite2D" parent="."]
+position = Vector2(-19, -72)
+texture = ExtResource("t_Chopsticks")
+centered = false
+metadata/kind = "sticks"
+metadata/slot = 0
+visible = false
+
+[node name="Bowl1Vapor" type="Sprite2D" parent="."]
+position = Vector2(-14, -83)
+texture = ExtResource("t_Steam")
+centered = false
+metadata/kind = "steam"
+metadata/slot = 0
+visible = false
+
+[node name="Bowl2Shadow" type="Sprite2D" parent="."]
+position = Vector2(-9, -55)
+texture = ExtResource("t_Bowl2Shadow")
+centered = false
+metadata/kind = "bowl"
+metadata/slot = 1
+
+[node name="Bowl2" type="Sprite2D" parent="."]
+position = Vector2(2, -62)
+texture = ExtResource("t_Bowl2")
+centered = false
+metadata/kind = "bowl"
+metadata/slot = 1
+
+[node name="Bowl2Sealed" type="Sprite2D" parent="."]
+position = Vector2(2, -62)
+texture = ExtResource("t_Bowl2Sealed")
+centered = false
+metadata/kind = "sealed"
+metadata/slot = 1
+
+[node name="Bowl2Steep" type="Sprite2D" parent="."]
+position = Vector2(2, -62)
+texture = ExtResource("t_Bowl2Steep")
+centered = false
+metadata/kind = "steep"
+metadata/slot = 1
+visible = false
+
+[node name="Bowl2Ready" type="Sprite2D" parent="."]
+position = Vector2(2, -62)
+texture = ExtResource("t_Bowl2Ready")
+centered = false
+metadata/kind = "ready"
+metadata/slot = 1
+visible = false
+
+[node name="Bowl2Soggy" type="Sprite2D" parent="."]
+position = Vector2(2, -62)
+texture = ExtResource("t_Bowl2Soggy")
+centered = false
+metadata/kind = "soggy"
+metadata/slot = 1
+visible = false
+
+[node name="Bowl2Sticks" type="Sprite2D" parent="."]
+position = Vector2(0, -64)
+texture = ExtResource("t_Chopsticks")
+centered = false
+metadata/kind = "sticks"
+metadata/slot = 1
+visible = false
+
+[node name="Bowl2Vapor" type="Sprite2D" parent="."]
+position = Vector2(5, -75)
+texture = ExtResource("t_Steam")
+centered = false
+metadata/kind = "steam"
+metadata/slot = 1
+visible = false

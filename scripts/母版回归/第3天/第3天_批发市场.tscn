@@ -1,0 +1,47 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://素材和底层/脚本/批发市场.gd" id="1_script"]
+
+[node name="第3天_批发市场" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="背景" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.24, 0.22, 0.16, 1)
+
+[node name="状态" type="Label" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 616.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+text = "批发市场装车中"
+
+[node name="当前货箱" type="Label" parent="."]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 110.0
+offset_right = 540.0
+offset_bottom = 240.0
+text = "摊位货箱"
+horizontal_alignment = 1
+
+[node name="按钮_回小卖部" type="Button" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 230.0
+offset_top = 264.0
+offset_right = 410.0
+offset_bottom = 304.0
+text = "坐三轮回小卖部 ▶"
+
+[connection signal="pressed" from="按钮_回小卖部" to="." method="_on_next_pressed"]

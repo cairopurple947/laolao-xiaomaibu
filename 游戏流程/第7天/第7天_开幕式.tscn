@@ -1,0 +1,6 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://summer/late/main.tscn" id="1"]
+[node name="第7天_开幕式" instance=ExtResource("1")]
+date = 7
+part = "cinema"
+game = ""

@@ -1,0 +1,154 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Script" path="res://noodle_bay/display.gd" id="logic"]
+[ext_resource type="Texture2D" path="res://noodle_bay/assets/BaseShadow.png" id="t_BaseShadow"]
+[ext_resource type="Texture2D" path="res://noodle_bay/assets/CartonLiner.png" id="t_CartonLiner"]
+[ext_resource type="Texture2D" path="res://noodle_bay/assets/Shadow6.png" id="t_Shadow6"]
+[ext_resource type="Texture2D" path="res://noodle_bay/assets/Packet6.png" id="t_Packet6"]
+[ext_resource type="Texture2D" path="res://noodle_bay/assets/Shadow7.png" id="t_Shadow7"]
+[ext_resource type="Texture2D" path="res://noodle_bay/assets/Packet7.png" id="t_Packet7"]
+[ext_resource type="Texture2D" path="res://noodle_bay/assets/Shadow8.png" id="t_Shadow8"]
+[ext_resource type="Texture2D" path="res://noodle_bay/assets/Packet8.png" id="t_Packet8"]
+[ext_resource type="Texture2D" path="res://noodle_bay/assets/Shadow3.png" id="t_Shadow3"]
+[ext_resource type="Texture2D" path="res://noodle_bay/assets/Packet3.png" id="t_Packet3"]
+[ext_resource type="Texture2D" path="res://noodle_bay/assets/Shadow2.png" id="t_Shadow2"]
+[ext_resource type="Texture2D" path="res://noodle_bay/assets/Packet2.png" id="t_Packet2"]
+[ext_resource type="Texture2D" path="res://noodle_bay/assets/Shadow1.png" id="t_Shadow1"]
+[ext_resource type="Texture2D" path="res://noodle_bay/assets/Packet1.png" id="t_Packet1"]
+[ext_resource type="Texture2D" path="res://noodle_bay/assets/Shadow4.png" id="t_Shadow4"]
+[ext_resource type="Texture2D" path="res://noodle_bay/assets/Packet4.png" id="t_Packet4"]
+[ext_resource type="Texture2D" path="res://noodle_bay/assets/Shadow5.png" id="t_Shadow5"]
+[ext_resource type="Texture2D" path="res://noodle_bay/assets/Packet5.png" id="t_Packet5"]
+[ext_resource type="Texture2D" path="res://noodle_bay/assets/CartonCheek.png" id="t_CartonCheek"]
+[ext_resource type="Texture2D" path="res://noodle_bay/assets/TornEdge.png" id="t_TornEdge"]
+[ext_resource type="Texture2D" path="res://noodle_bay/assets/Ticket.png" id="t_Ticket"]
+
+[node name="LooseNoodles" type="Node2D"]
+texture_filter = 1
+script = ExtResource("logic")
+
+[node name="BaseShadow" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(-37, -8)
+texture = ExtResource("t_BaseShadow")
+metadata/take = 0
+
+[node name="CartonLiner" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(-35, -17)
+texture = ExtResource("t_CartonLiner")
+metadata/take = 0
+
+[node name="Shadow6" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(-34, -8)
+texture = ExtResource("t_Shadow6")
+metadata/take = 6
+
+[node name="Packet6" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(-33, -9)
+texture = ExtResource("t_Packet6")
+metadata/take = 6
+
+[node name="Shadow7" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(-22, -14)
+texture = ExtResource("t_Shadow7")
+metadata/take = 7
+
+[node name="Packet7" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(-21, -15)
+texture = ExtResource("t_Packet7")
+metadata/take = 7
+
+[node name="Shadow8" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(-10, -20)
+texture = ExtResource("t_Shadow8")
+metadata/take = 8
+
+[node name="Packet8" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(-9, -21)
+texture = ExtResource("t_Packet8")
+metadata/take = 8
+
+[node name="Shadow3" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(-29, -9)
+texture = ExtResource("t_Shadow3")
+metadata/take = 3
+
+[node name="Packet3" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(-28, -10)
+texture = ExtResource("t_Packet3")
+metadata/take = 3
+
+[node name="Shadow2" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(-3, -21)
+texture = ExtResource("t_Shadow2")
+metadata/take = 2
+
+[node name="Packet2" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(-2, -22)
+texture = ExtResource("t_Packet2")
+metadata/take = 2
+
+[node name="Shadow1" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(-16, -17)
+texture = ExtResource("t_Shadow1")
+metadata/take = 1
+
+[node name="Packet1" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(-15, -18)
+texture = ExtResource("t_Packet1")
+metadata/take = 1
+
+[node name="Shadow4" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(11, -27)
+texture = ExtResource("t_Shadow4")
+metadata/take = 4
+
+[node name="Packet4" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(12, -28)
+texture = ExtResource("t_Packet4")
+metadata/take = 4
+
+[node name="Shadow5" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(26, -34)
+texture = ExtResource("t_Shadow5")
+metadata/take = 5
+
+[node name="Packet5" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(27, -35)
+texture = ExtResource("t_Packet5")
+metadata/take = 5
+
+[node name="CartonCheek" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(-35, -1)
+texture = ExtResource("t_CartonCheek")
+metadata/take = 0
+
+[node name="TornEdge" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(-25, -10)
+texture = ExtResource("t_TornEdge")
+metadata/take = 0
+
+[node name="Ticket" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(-17, 2)
+texture = ExtResource("t_Ticket")
+metadata/take = 0

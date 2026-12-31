@@ -1,0 +1,252 @@
+[gd_scene load_steps=31 format=3]
+
+[ext_resource type="PackedScene" path="res://tea07/preview.tscn" id="1_base"]
+[ext_resource type="Script" path="res://tea08/desserts.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://tea08/art/milk_shadow.png" id="tx_milk_shadow"]
+[ext_resource type="Texture2D" path="res://tea08/art/milk_back.png" id="tx_milk_back"]
+[ext_resource type="Texture2D" path="res://tea08/art/milk_rack0.png" id="tx_milk_rack0"]
+[ext_resource type="Texture2D" path="res://tea08/art/milk_serve2.png" id="tx_milk_serve2"]
+[ext_resource type="Texture2D" path="res://tea08/art/milk_serve1.png" id="tx_milk_serve1"]
+[ext_resource type="Texture2D" path="res://tea08/art/milk_serve0.png" id="tx_milk_serve0"]
+[ext_resource type="Texture2D" path="res://tea08/art/milk_rack1.png" id="tx_milk_rack1"]
+[ext_resource type="Texture2D" path="res://tea08/art/milk_serve5.png" id="tx_milk_serve5"]
+[ext_resource type="Texture2D" path="res://tea08/art/milk_serve4.png" id="tx_milk_serve4"]
+[ext_resource type="Texture2D" path="res://tea08/art/milk_serve3.png" id="tx_milk_serve3"]
+[ext_resource type="Texture2D" path="res://tea08/art/milk_hood.png" id="tx_milk_hood"]
+[ext_resource type="Texture2D" path="res://tea08/art/milk_glass.png" id="tx_milk_glass"]
+[ext_resource type="Texture2D" path="res://tea08/art/milk_posts.png" id="tx_milk_posts"]
+[ext_resource type="Texture2D" path="res://tea08/art/milk_glints.png" id="tx_milk_glints"]
+[ext_resource type="Texture2D" path="res://tea08/art/tart_shadow.png" id="tx_tart_shadow"]
+[ext_resource type="Texture2D" path="res://tea08/art/tart_back.png" id="tx_tart_back"]
+[ext_resource type="Texture2D" path="res://tea08/art/tart_rack0.png" id="tx_tart_rack0"]
+[ext_resource type="Texture2D" path="res://tea08/art/tart_serve2.png" id="tx_tart_serve2"]
+[ext_resource type="Texture2D" path="res://tea08/art/tart_serve1.png" id="tx_tart_serve1"]
+[ext_resource type="Texture2D" path="res://tea08/art/tart_serve0.png" id="tx_tart_serve0"]
+[ext_resource type="Texture2D" path="res://tea08/art/tart_rack1.png" id="tx_tart_rack1"]
+[ext_resource type="Texture2D" path="res://tea08/art/tart_serve5.png" id="tx_tart_serve5"]
+[ext_resource type="Texture2D" path="res://tea08/art/tart_serve4.png" id="tx_tart_serve4"]
+[ext_resource type="Texture2D" path="res://tea08/art/tart_serve3.png" id="tx_tart_serve3"]
+[ext_resource type="Texture2D" path="res://tea08/art/tart_hood.png" id="tx_tart_hood"]
+[ext_resource type="Texture2D" path="res://tea08/art/tart_glass.png" id="tx_tart_glass"]
+[ext_resource type="Texture2D" path="res://tea08/art/tart_posts.png" id="tx_tart_posts"]
+[ext_resource type="Texture2D" path="res://tea08/art/tart_glints.png" id="tx_tart_glints"]
+
+[node name="TeaShop08" type="Node2D"]
+texture_filter = 1
+script = ExtResource("2_script")
+
+[node name="TeaShop07" parent="." instance=ExtResource("1_base")]
+
+[node name="Pudding" type="Node2D" parent="."]
+
+[node name="milk_shadow" type="Sprite2D" parent="Pudding"]
+position = Vector2(178.0, 223.0)
+centered = false
+texture = ExtResource("tx_milk_shadow")
+metadata/part = "shadow"
+metadata/anchor_world = Vector2(202, 245)
+
+[node name="milk_back" type="Sprite2D" parent="Pudding"]
+position = Vector2(185.0, 192.0)
+centered = false
+texture = ExtResource("tx_milk_back")
+metadata/part = "back"
+metadata/anchor_world = Vector2(202, 245)
+
+[node name="milk_rack0" type="Sprite2D" parent="Pudding"]
+position = Vector2(186.0, 219.0)
+centered = false
+texture = ExtResource("tx_milk_rack0")
+metadata/part = "rack0"
+metadata/anchor_world = Vector2(202, 245)
+
+[node name="milk_serve2" type="Sprite2D" parent="Pudding"]
+position = Vector2(221.0, 220.0)
+centered = false
+texture = ExtResource("tx_milk_serve2")
+metadata/part = "serve2"
+metadata/anchor_world = Vector2(228, 227)
+metadata/serving = 2
+visible = false
+
+[node name="milk_serve1" type="Sprite2D" parent="Pudding"]
+position = Vector2(210.0, 225.0)
+centered = false
+texture = ExtResource("tx_milk_serve1")
+metadata/part = "serve1"
+metadata/anchor_world = Vector2(217, 232)
+metadata/serving = 1
+
+[node name="milk_serve0" type="Sprite2D" parent="Pudding"]
+position = Vector2(199.0, 230.0)
+centered = false
+texture = ExtResource("tx_milk_serve0")
+metadata/part = "serve0"
+metadata/anchor_world = Vector2(206, 237)
+metadata/serving = 0
+
+[node name="milk_rack1" type="Sprite2D" parent="Pudding"]
+position = Vector2(186.0, 207.0)
+centered = false
+texture = ExtResource("tx_milk_rack1")
+metadata/part = "rack1"
+metadata/anchor_world = Vector2(202, 245)
+
+[node name="milk_serve5" type="Sprite2D" parent="Pudding"]
+position = Vector2(221.0, 209.0)
+centered = false
+texture = ExtResource("tx_milk_serve5")
+metadata/part = "serve5"
+metadata/anchor_world = Vector2(228, 216)
+metadata/serving = 5
+
+[node name="milk_serve4" type="Sprite2D" parent="Pudding"]
+position = Vector2(210.0, 213.0)
+centered = false
+texture = ExtResource("tx_milk_serve4")
+metadata/part = "serve4"
+metadata/anchor_world = Vector2(217, 220)
+metadata/serving = 4
+
+[node name="milk_serve3" type="Sprite2D" parent="Pudding"]
+position = Vector2(199.0, 218.0)
+centered = false
+texture = ExtResource("tx_milk_serve3")
+metadata/part = "serve3"
+metadata/anchor_world = Vector2(206, 225)
+metadata/serving = 3
+
+[node name="milk_hood" type="Sprite2D" parent="Pudding"]
+position = Vector2(185.0, 192.0)
+centered = false
+texture = ExtResource("tx_milk_hood")
+metadata/part = "hood"
+metadata/anchor_world = Vector2(202, 245)
+
+[node name="milk_glass" type="Sprite2D" parent="Pudding"]
+position = Vector2(185.0, 204.0)
+centered = false
+texture = ExtResource("tx_milk_glass")
+metadata/part = "glass"
+metadata/anchor_world = Vector2(202, 245)
+
+[node name="milk_posts" type="Sprite2D" parent="Pudding"]
+position = Vector2(186.0, 205.0)
+centered = false
+texture = ExtResource("tx_milk_posts")
+metadata/part = "posts"
+metadata/anchor_world = Vector2(202, 245)
+
+[node name="milk_glints" type="Sprite2D" parent="Pudding"]
+position = Vector2(188.0, 208.0)
+centered = false
+texture = ExtResource("tx_milk_glints")
+metadata/part = "glints"
+metadata/anchor_world = Vector2(202, 245)
+
+[node name="Tarts" type="Node2D" parent="."]
+
+[node name="tart_shadow" type="Sprite2D" parent="Tarts"]
+position = Vector2(396.0, 142.0)
+centered = false
+texture = ExtResource("tx_tart_shadow")
+metadata/part = "shadow"
+metadata/anchor_world = Vector2(429, 164)
+
+[node name="tart_back" type="Sprite2D" parent="Tarts"]
+position = Vector2(403.0, 114.0)
+centered = false
+texture = ExtResource("tx_tart_back")
+metadata/part = "back"
+metadata/anchor_world = Vector2(429, 164)
+
+[node name="tart_rack0" type="Sprite2D" parent="Tarts"]
+position = Vector2(403.0, 139.0)
+centered = false
+texture = ExtResource("tx_tart_rack0")
+metadata/part = "rack0"
+metadata/anchor_world = Vector2(429, 164)
+
+[node name="tart_serve2" type="Sprite2D" parent="Tarts"]
+position = Vector2(441.0, 146.0)
+centered = false
+texture = ExtResource("tx_tart_serve2")
+metadata/part = "serve2"
+metadata/anchor_world = Vector2(447, 151)
+metadata/serving = 2
+
+[node name="tart_serve1" type="Sprite2D" parent="Tarts"]
+position = Vector2(433.0, 149.0)
+centered = false
+texture = ExtResource("tx_tart_serve1")
+metadata/part = "serve1"
+metadata/anchor_world = Vector2(439, 154)
+metadata/serving = 1
+
+[node name="tart_serve0" type="Sprite2D" parent="Tarts"]
+position = Vector2(426.0, 152.0)
+centered = false
+texture = ExtResource("tx_tart_serve0")
+metadata/part = "serve0"
+metadata/anchor_world = Vector2(432, 157)
+metadata/serving = 0
+
+[node name="tart_rack1" type="Sprite2D" parent="Tarts"]
+position = Vector2(403.0, 129.0)
+centered = false
+texture = ExtResource("tx_tart_rack1")
+metadata/part = "rack1"
+metadata/anchor_world = Vector2(429, 164)
+
+[node name="tart_serve5" type="Sprite2D" parent="Tarts"]
+position = Vector2(441.0, 136.0)
+centered = false
+texture = ExtResource("tx_tart_serve5")
+metadata/part = "serve5"
+metadata/anchor_world = Vector2(447, 141)
+metadata/serving = 5
+
+[node name="tart_serve4" type="Sprite2D" parent="Tarts"]
+position = Vector2(433.0, 139.0)
+centered = false
+texture = ExtResource("tx_tart_serve4")
+metadata/part = "serve4"
+metadata/anchor_world = Vector2(439, 144)
+metadata/serving = 4
+
+[node name="tart_serve3" type="Sprite2D" parent="Tarts"]
+position = Vector2(426.0, 142.0)
+centered = false
+texture = ExtResource("tx_tart_serve3")
+metadata/part = "serve3"
+metadata/anchor_world = Vector2(432, 147)
+metadata/serving = 3
+visible = false
+
+[node name="tart_hood" type="Sprite2D" parent="Tarts"]
+position = Vector2(403.0, 114.0)
+centered = false
+texture = ExtResource("tx_tart_hood")
+metadata/part = "hood"
+metadata/anchor_world = Vector2(429, 164)
+
+[node name="tart_glass" type="Sprite2D" parent="Tarts"]
+position = Vector2(403.0, 128.0)
+centered = false
+texture = ExtResource("tx_tart_glass")
+metadata/part = "glass"
+metadata/anchor_world = Vector2(429, 164)
+
+[node name="tart_posts" type="Sprite2D" parent="Tarts"]
+position = Vector2(404.0, 125.0)
+centered = false
+texture = ExtResource("tx_tart_posts")
+metadata/part = "posts"
+metadata/anchor_world = Vector2(429, 164)
+
+[node name="tart_glints" type="Sprite2D" parent="Tarts"]
+position = Vector2(407.0, 133.0)
+centered = false
+texture = ExtResource("tx_tart_glints")
+metadata/part = "glints"
+metadata/anchor_world = Vector2(429, 164)

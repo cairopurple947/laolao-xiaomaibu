@@ -1,0 +1,356 @@
+{
+ "parts": [
+  {
+   "name": "Pin",
+   "xy": [
+    439,
+    0
+   ],
+   "group": "decor"
+  },
+  {
+   "name": "CalendarDrop",
+   "xy": [
+    425,
+    3
+   ],
+   "group": "decor"
+  },
+  {
+   "name": "Calendar",
+   "xy": [
+    430,
+    4
+   ],
+   "group": "decor"
+  },
+  {
+   "name": "PhoneWire",
+   "xy": [
+    474,
+    0
+   ],
+   "group": "decor"
+  },
+  {
+   "name": "TelephoneDrop",
+   "xy": [
+    474,
+    34
+   ],
+   "group": "decor"
+  },
+  {
+   "name": "Telephone",
+   "xy": [
+    479,
+    35
+   ],
+   "group": "decor"
+  },
+  {
+   "name": "WoodDrop",
+   "xy": [
+    64,
+    34
+   ],
+   "group": "decor"
+  },
+  {
+   "name": "Wood",
+   "xy": [
+    69,
+    35
+   ],
+   "group": "decor"
+  },
+  {
+   "name": "Dial",
+   "xy": [
+    69,
+    35
+   ],
+   "group": "decor"
+  },
+  {
+   "name": "FanDrop",
+   "xy": [
+    3,
+    37
+   ],
+   "group": "decor"
+  },
+  {
+   "name": "FanMount",
+   "xy": [
+    0,
+    0
+   ],
+   "group": "decor"
+  },
+  {
+   "name": "Motor",
+   "xy": [
+    10,
+    37
+   ],
+   "group": "decor"
+  },
+  {
+   "name": "Grille",
+   "xy": [
+    10,
+    37
+   ],
+   "group": "decor"
+  },
+  {
+   "name": "Badge",
+   "xy": [
+    10,
+    37
+   ],
+   "group": "decor"
+  },
+  {
+   "name": "HighWallShade",
+   "xy": [
+    0,
+    0
+   ],
+   "group": "board"
+  },
+  {
+   "name": "Board0Drop",
+   "xy": [
+    -4,
+    46
+   ],
+   "group": "board"
+  },
+  {
+   "name": "Board0",
+   "xy": [
+    0,
+    48
+   ],
+   "group": "board"
+  },
+  {
+   "name": "Board1Drop",
+   "xy": [
+    154,
+    -2
+   ],
+   "group": "board"
+  },
+  {
+   "name": "Board1",
+   "xy": [
+    158,
+    0
+   ],
+   "group": "board"
+  },
+  {
+   "name": "Flyer00Drop",
+   "xy": [
+    0,
+    113
+   ],
+   "group": "board"
+  },
+  {
+   "name": "Flyer00",
+   "xy": [
+    4,
+    115
+   ],
+   "group": "board"
+  },
+  {
+   "name": "Flyer01Drop",
+   "xy": [
+    22,
+    102
+   ],
+   "group": "board"
+  },
+  {
+   "name": "Flyer01",
+   "xy": [
+    26,
+    104
+   ],
+   "group": "board"
+  },
+  {
+   "name": "Flyer02Drop",
+   "xy": [
+    48,
+    86
+   ],
+   "group": "board"
+  },
+  {
+   "name": "Flyer02",
+   "xy": [
+    52,
+    88
+   ],
+   "group": "board"
+  },
+  {
+   "name": "Flyer03Drop",
+   "xy": [
+    74,
+    80
+   ],
+   "group": "board"
+  },
+  {
+   "name": "Flyer03",
+   "xy": [
+    78,
+    82
+   ],
+   "group": "board"
+  },
+  {
+   "name": "Flyer04Drop",
+   "xy": [
+    103,
+    66
+   ],
+   "group": "board"
+  },
+  {
+   "name": "Flyer04",
+   "xy": [
+    107,
+    68
+   ],
+   "group": "board"
+  },
+  {
+   "name": "Flyer05Drop",
+   "xy": [
+    128,
+    54
+   ],
+   "group": "board"
+  },
+  {
+   "name": "Flyer05",
+   "xy": [
+    132,
+    56
+   ],
+   "group": "board"
+  },
+  {
+   "name": "Flyer06Drop",
+   "xy": [
+    162,
+    54
+   ],
+   "group": "board"
+  },
+  {
+   "name": "Flyer06",
+   "xy": [
+    166,
+    56
+   ],
+   "group": "board"
+  },
+  {
+   "name": "Flyer07Drop",
+   "xy": [
+    188,
+    42
+   ],
+   "group": "board"
+  },
+  {
+   "name": "Flyer07",
+   "xy": [
+    192,
+    44
+   ],
+   "group": "board"
+  },
+  {
+   "name": "Flyer08Drop",
+   "xy": [
+    210,
+    35
+   ],
+   "group": "board"
+  },
+  {
+   "name": "Flyer08",
+   "xy": [
+    214,
+    37
+   ],
+   "group": "board"
+  },
+  {
+   "name": "Flyer09Drop",
+   "xy": [
+    237,
+    23
+   ],
+   "group": "board"
+  },
+  {
+   "name": "Flyer09",
+   "xy": [
+    241,
+    25
+   ],
+   "group": "board"
+  },
+  {
+   "name": "Flyer11Drop",
+   "xy": [
+    294,
+    -1
+   ],
+   "group": "board"
+  },
+  {
+   "name": "Flyer11",
+   "xy": [
+    298,
+    1
+   ],
+   "group": "board"
+  },
+  {
+   "name": "Flyer12Drop",
+   "xy": [
+    320,
+    -12
+   ],
+   "group": "board"
+  },
+  {
+   "name": "Flyer12",
+   "xy": [
+    324,
+    -10
+   ],
+   "group": "board"
+  }
+ ],
+ "pivot": [
+  89,
+  54
+ ],
+ "motor_xy": [
+  10,
+  37
+ ]
+}

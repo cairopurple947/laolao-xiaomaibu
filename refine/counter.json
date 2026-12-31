@@ -1,0 +1,701 @@
+[
+ {
+  "stage": 3,
+  "group": "counter1",
+  "texture": "refine/assets/Inside1_1_0.png",
+  "name": "Inside1_1_0",
+  "xy": [
+   208,
+   260
+  ],
+  "kind": "counter/1/1",
+  "take": 1,
+  "shadow": "refine/assets/Inside1_1_0_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "roll",
+  "bottom": 359.34999999999997,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter1",
+  "texture": "refine/assets/Inside1_1_1.png",
+  "name": "Inside1_1_1",
+  "xy": [
+   219,
+   255
+  ],
+  "kind": "counter/1/1",
+  "take": 2,
+  "shadow": "refine/assets/Inside1_1_1_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "roll",
+  "bottom": 359.34999999999997,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter1",
+  "texture": "refine/assets/Inside1_1_2.png",
+  "name": "Inside1_1_2",
+  "xy": [
+   231,
+   250
+  ],
+  "kind": "counter/1/1",
+  "take": 3,
+  "shadow": "refine/assets/Inside1_1_2_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "roll",
+  "bottom": 359.34999999999997,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter1",
+  "texture": "refine/assets/Inside1_1_3.png",
+  "name": "Inside1_1_3",
+  "xy": [
+   242,
+   242
+  ],
+  "kind": "counter/1/1",
+  "take": 4,
+  "shadow": "refine/assets/Inside1_1_3_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "b3",
+  "bottom": 361.2,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter1",
+  "texture": "refine/assets/Inside1_2_0.png",
+  "name": "Inside1_2_0",
+  "xy": [
+   265,
+   235
+  ],
+  "kind": "counter/1/2",
+  "take": 1,
+  "shadow": "refine/assets/Inside1_2_0_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "p0",
+  "bottom": 361.2,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter1",
+  "texture": "refine/assets/Inside1_2_1.png",
+  "name": "Inside1_2_1",
+  "xy": [
+   275,
+   230
+  ],
+  "kind": "counter/1/2",
+  "take": 2,
+  "shadow": "refine/assets/Inside1_2_1_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "p0",
+  "bottom": 361.2,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter1",
+  "texture": "refine/assets/Inside1_2_2.png",
+  "name": "Inside1_2_2",
+  "xy": [
+   286,
+   225
+  ],
+  "kind": "counter/1/2",
+  "take": 3,
+  "shadow": "refine/assets/Inside1_2_2_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "p1",
+  "bottom": 361.2,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter1",
+  "texture": "refine/assets/Inside1_2_3.png",
+  "name": "Inside1_2_3",
+  "xy": [
+   298,
+   219
+  ],
+  "kind": "counter/1/2",
+  "take": 4,
+  "shadow": "refine/assets/Inside1_2_3_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "b1",
+  "bottom": 361.2,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter1",
+  "texture": "refine/assets/Inside1_3_0.png",
+  "name": "Inside1_3_0",
+  "xy": [
+   324,
+   210
+  ],
+  "kind": "counter/1/3",
+  "take": 1,
+  "shadow": "refine/assets/Inside1_3_0_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "j0",
+  "bottom": 359.09999999999997,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter1",
+  "texture": "refine/assets/Inside1_3_1.png",
+  "name": "Inside1_3_1",
+  "xy": [
+   339,
+   203
+  ],
+  "kind": "counter/1/3",
+  "take": 2,
+  "shadow": "refine/assets/Inside1_3_1_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "j1",
+  "bottom": 359.09999999999997,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter1",
+  "texture": "refine/assets/Inside1_3_2.png",
+  "name": "Inside1_3_2",
+  "xy": [
+   353,
+   195
+  ],
+  "kind": "counter/1/3",
+  "take": 3,
+  "shadow": "refine/assets/Inside1_3_2_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "b3",
+  "bottom": 361.2,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter1",
+  "texture": "refine/assets/Inside1_4_0.png",
+  "name": "Inside1_4_0",
+  "xy": [
+   381,
+   187
+  ],
+  "kind": "counter/1/4",
+  "take": 1,
+  "shadow": "refine/assets/Inside1_4_0_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "c1",
+  "bottom": 359.34999999999997,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter1",
+  "texture": "refine/assets/Inside1_4_1.png",
+  "name": "Inside1_4_1",
+  "xy": [
+   389,
+   183
+  ],
+  "kind": "counter/1/4",
+  "take": 2,
+  "shadow": "refine/assets/Inside1_4_1_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "c0",
+  "bottom": 359.34999999999997,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter1",
+  "texture": "refine/assets/Inside1_4_2.png",
+  "name": "Inside1_4_2",
+  "xy": [
+   398,
+   180
+  ],
+  "kind": "counter/1/4",
+  "take": 3,
+  "shadow": "refine/assets/Inside1_4_2_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "c0",
+  "bottom": 359.34999999999997,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter1",
+  "texture": "refine/assets/Inside1_4_3.png",
+  "name": "Inside1_4_3",
+  "xy": [
+   409,
+   175
+  ],
+  "kind": "counter/1/4",
+  "take": 4,
+  "shadow": "refine/assets/Inside1_4_3_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "c3",
+  "bottom": 359.34999999999997,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter1",
+  "texture": "refine/assets/Inside1_4_4.png",
+  "name": "Inside1_4_4",
+  "xy": [
+   418,
+   171
+  ],
+  "kind": "counter/1/4",
+  "take": 5,
+  "shadow": "refine/assets/Inside1_4_4_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "c3",
+  "bottom": 359.34999999999997,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter2",
+  "texture": "refine/assets/Inside2_1_stack0.png",
+  "name": "Inside2_1_stack0",
+  "xy": [
+   209,
+   244
+  ],
+  "kind": "counter/2/1",
+  "take": 5,
+  "shadow": "refine/assets/Inside2_1_stack0_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "bar",
+  "bottom": 344.15,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter2",
+  "texture": "refine/assets/Inside2_1_0.png",
+  "name": "Inside2_1_0",
+  "xy": [
+   207,
+   248
+  ],
+  "kind": "counter/2/1",
+  "take": 1,
+  "shadow": "refine/assets/Inside2_1_0_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "bar",
+  "bottom": 348.15,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter2",
+  "texture": "refine/assets/Inside2_1_stack1.png",
+  "name": "Inside2_1_stack1",
+  "xy": [
+   227,
+   236
+  ],
+  "kind": "counter/2/1",
+  "take": 6,
+  "shadow": "refine/assets/Inside2_1_stack1_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "bar",
+  "bottom": 344.15,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter2",
+  "texture": "refine/assets/Inside2_1_1.png",
+  "name": "Inside2_1_1",
+  "xy": [
+   226,
+   240
+  ],
+  "kind": "counter/2/1",
+  "take": 2,
+  "shadow": "refine/assets/Inside2_1_1_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "bar",
+  "bottom": 348.15,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter2",
+  "texture": "refine/assets/Inside2_1_2.png",
+  "name": "Inside2_1_2",
+  "xy": [
+   244,
+   229
+  ],
+  "kind": "counter/2/1",
+  "take": 3,
+  "shadow": "refine/assets/Inside2_1_2_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "b4",
+  "bottom": 348.15,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter2",
+  "texture": "refine/assets/Inside2_2_0.png",
+  "name": "Inside2_2_0",
+  "xy": [
+   264,
+   219
+  ],
+  "kind": "counter/2/2",
+  "take": 1,
+  "shadow": "refine/assets/Inside2_2_0_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "b0",
+  "bottom": 348.15,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter2",
+  "texture": "refine/assets/Inside2_2_1.png",
+  "name": "Inside2_2_1",
+  "xy": [
+   277,
+   214
+  ],
+  "kind": "counter/2/2",
+  "take": 2,
+  "shadow": "refine/assets/Inside2_2_1_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "b0",
+  "bottom": 348.15,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter2",
+  "texture": "refine/assets/Inside2_2_2.png",
+  "name": "Inside2_2_2",
+  "xy": [
+   292,
+   210
+  ],
+  "kind": "counter/2/2",
+  "take": 3,
+  "shadow": "refine/assets/Inside2_2_2_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "roll",
+  "bottom": 346.04999999999995,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter2",
+  "texture": "refine/assets/Inside2_2_3.png",
+  "name": "Inside2_2_3",
+  "xy": [
+   304,
+   205
+  ],
+  "kind": "counter/2/2",
+  "take": 4,
+  "shadow": "refine/assets/Inside2_2_3_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "roll",
+  "bottom": 346.29999999999995,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter2",
+  "texture": "refine/assets/Inside2_3_0.png",
+  "name": "Inside2_3_0",
+  "xy": [
+   324,
+   196
+  ],
+  "kind": "counter/2/3",
+  "take": 1,
+  "shadow": "refine/assets/Inside2_3_0_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "p3",
+  "bottom": 348.15,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter2",
+  "texture": "refine/assets/Inside2_3_1.png",
+  "name": "Inside2_3_1",
+  "xy": [
+   335,
+   191
+  ],
+  "kind": "counter/2/3",
+  "take": 2,
+  "shadow": "refine/assets/Inside2_3_1_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "p1",
+  "bottom": 348.15,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter2",
+  "texture": "refine/assets/Inside2_3_2.png",
+  "name": "Inside2_3_2",
+  "xy": [
+   346,
+   186
+  ],
+  "kind": "counter/2/3",
+  "take": 3,
+  "shadow": "refine/assets/Inside2_3_2_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "p0",
+  "bottom": 348.15,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter2",
+  "texture": "refine/assets/Inside2_3_3.png",
+  "name": "Inside2_3_3",
+  "xy": [
+   357,
+   179
+  ],
+  "kind": "counter/2/3",
+  "take": 4,
+  "shadow": "refine/assets/Inside2_3_3_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "b2",
+  "bottom": 348.15,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter2",
+  "texture": "refine/assets/Inside2_4_0.png",
+  "name": "Inside2_4_0",
+  "xy": [
+   380,
+   170
+  ],
+  "kind": "counter/2/4",
+  "take": 1,
+  "shadow": "refine/assets/Inside2_4_0_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "b1",
+  "bottom": 348.15,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter2",
+  "texture": "refine/assets/Inside2_4_1.png",
+  "name": "Inside2_4_1",
+  "xy": [
+   394,
+   164
+  ],
+  "kind": "counter/2/4",
+  "take": 2,
+  "shadow": "refine/assets/Inside2_4_1_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "b2",
+  "bottom": 348.15,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter2",
+  "texture": "refine/assets/Inside2_4_2.png",
+  "name": "Inside2_4_2",
+  "xy": [
+   410,
+   160
+  ],
+  "kind": "counter/2/4",
+  "take": 3,
+  "shadow": "refine/assets/Inside2_4_2_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "c0",
+  "bottom": 346.29999999999995,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "counter2",
+  "texture": "refine/assets/Inside2_4_3.png",
+  "name": "Inside2_4_3",
+  "xy": [
+   419,
+   156
+  ],
+  "kind": "counter/2/4",
+  "take": 4,
+  "shadow": "refine/assets/Inside2_4_3_contact.png",
+  "mode": "all",
+  "z": 0,
+  "code": "c1",
+  "bottom": 346.29999999999995,
+  "depth": 0
+ },
+ {
+  "stage": 3,
+  "group": "paper",
+  "texture": "refine/assets/CounterSlip.png",
+  "name": "CounterSlip",
+  "xy": [
+   213,
+   217
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 3,
+  "group": "paper",
+  "texture": "refine/assets/PhotoCorner.png",
+  "name": "PhotoCorner",
+  "xy": [
+   341,
+   164
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 3,
+  "group": "coins",
+  "texture": "refine/assets/Fen0.png",
+  "name": "Fen0",
+  "xy": [
+   371,
+   157
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 3,
+  "group": "coins",
+  "texture": "refine/assets/Fen1.png",
+  "name": "Fen1",
+  "xy": [
+   375,
+   156
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 3,
+  "group": "coins",
+  "texture": "refine/assets/Fen2.png",
+  "name": "Fen2",
+  "xy": [
+   371,
+   154
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 3,
+  "group": "coins",
+  "texture": "refine/assets/Fen3.png",
+  "name": "Fen3",
+  "xy": [
+   379,
+   153
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 3,
+  "group": "pane",
+  "texture": "refine/assets/WindowEcho.png",
+  "name": "WindowEcho",
+  "xy": [
+   218,
+   162
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "",
+  "mode": "all",
+  "z": 0
+ }
+]

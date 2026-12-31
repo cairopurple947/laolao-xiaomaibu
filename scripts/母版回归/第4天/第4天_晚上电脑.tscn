@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://两个母版/电脑母版.tscn" id="1_base"]
+
+[node name="第4天_晚上电脑" instance=ExtResource("1_base")]
+night_number = 4
+date_label = "8月5日 晚上"
+qq_friend_name = "老外小孩"
+qq_messages = "Thank you for the milk tea today!
+明天我还去你店里买东西。"
+reply_option_1 = "See you tomorrow"
+reply_option_2 = "Come earlier tomorrow"
+night_note = "表哥寄来一张《云岭三关》的光盘。明天的货先存着，回小卖部再卖。"
+enable_restock_shop = true
+must_play_game = 2
+next_scene_path = "res://scripts/母版回归/第5天/第5天_白天.tscn"
+standalone_cash_jiao = 420
+standalone_stars = 6

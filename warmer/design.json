@@ -1,0 +1,577 @@
+{
+  "bounds": [
+    4.81,
+    2.266,
+    5.797,
+    2.868
+  ],
+  "z": 47.0,
+  "anchor": [
+    293,
+    205
+  ],
+  "positions": [
+    5.654999999999999,
+    5.478999999999999,
+    5.302999999999999,
+    5.126999999999999,
+    4.951
+  ],
+  "centres": [
+    [
+      286,
+      183
+    ],
+    [
+      294,
+      180
+    ],
+    [
+      301,
+      177
+    ],
+    [
+      308,
+      174
+    ],
+    [
+      316,
+      170
+    ]
+  ],
+  "serve": [
+    247,
+    220
+  ],
+  "pickup": [
+    347,
+    248
+  ],
+  "parts": [
+    {
+      "id": "Contact",
+      "key": "Contact",
+      "kind": "contact",
+      "style": "*",
+      "slot": -1,
+      "xy": [
+        259,
+        172
+      ],
+      "size": [
+        80,
+        38
+      ]
+    },
+    {
+      "id": "Feet",
+      "key": "Feet",
+      "kind": "fixed",
+      "style": "*",
+      "slot": -1,
+      "xy": [
+        271,
+        175
+      ],
+      "size": [
+        61,
+        29
+      ]
+    },
+    {
+      "id": "Shell",
+      "key": "Shell",
+      "kind": "fixed",
+      "style": "*",
+      "slot": -1,
+      "xy": [
+        268,
+        167
+      ],
+      "size": [
+        66,
+        35
+      ]
+    },
+    {
+      "id": "AFace",
+      "key": "AFace",
+      "kind": "fixed",
+      "style": "A",
+      "slot": -1,
+      "xy": [
+        268,
+        177
+      ],
+      "size": [
+        66,
+        25
+      ]
+    },
+    {
+      "id": "APilot",
+      "key": "APilot",
+      "kind": "lamp",
+      "style": "A",
+      "slot": -1,
+      "xy": [
+        319,
+        183
+      ],
+      "size": [
+        7,
+        6
+      ]
+    },
+    {
+      "id": "BFace",
+      "key": "BFace",
+      "kind": "fixed",
+      "style": "B",
+      "slot": -1,
+      "xy": [
+        268,
+        177
+      ],
+      "size": [
+        66,
+        25
+      ]
+    },
+    {
+      "id": "BPilot",
+      "key": "BPilot",
+      "kind": "lamp",
+      "style": "B",
+      "slot": -1,
+      "xy": [
+        310,
+        186
+      ],
+      "size": [
+        7,
+        7
+      ]
+    },
+    {
+      "id": "Pan",
+      "key": "Pan",
+      "kind": "fixed",
+      "style": "*",
+      "slot": -1,
+      "xy": [
+        270,
+        167
+      ],
+      "size": [
+        62,
+        27
+      ]
+    },
+    {
+      "id": "PanInside",
+      "key": "PanInside",
+      "kind": "fixed",
+      "style": "*",
+      "slot": -1,
+      "xy": [
+        272,
+        167
+      ],
+      "size": [
+        59,
+        25
+      ]
+    },
+    {
+      "id": "HoneyLight",
+      "key": "HoneyLight",
+      "kind": "lamp",
+      "style": "*",
+      "slot": -1,
+      "xy": [
+        272,
+        167
+      ],
+      "size": [
+        59,
+        25
+      ]
+    },
+    {
+      "id": "Channels3",
+      "key": "Channels3",
+      "kind": "rack",
+      "style": "*",
+      "slot": 3,
+      "xy": [
+        283,
+        171
+      ],
+      "size": [
+        36,
+        16
+      ]
+    },
+    {
+      "id": "Channels5",
+      "key": "Channels5",
+      "kind": "rack",
+      "style": "*",
+      "slot": 5,
+      "xy": [
+        279,
+        169
+      ],
+      "size": [
+        44,
+        20
+      ]
+    },
+    {
+      "id": "ALeftGlass",
+      "key": "ALeftGlass",
+      "kind": "cover",
+      "style": "A",
+      "slot": -1,
+      "xy": [
+        268,
+        171
+      ],
+      "size": [
+        25,
+        24
+      ]
+    },
+    {
+      "id": "ABack",
+      "key": "ABack",
+      "kind": "cover",
+      "style": "A",
+      "slot": -1,
+      "xy": [
+        268,
+        153
+      ],
+      "size": [
+        44,
+        20
+      ]
+    },
+    {
+      "id": "AHeat",
+      "key": "AHeat",
+      "kind": "strip",
+      "style": "A",
+      "slot": -1,
+      "xy": [
+        273,
+        157
+      ],
+      "size": [
+        36,
+        16
+      ]
+    },
+    {
+      "id": "BRear",
+      "key": "BRear",
+      "kind": "cover",
+      "style": "B",
+      "slot": -1,
+      "xy": [
+        268,
+        162
+      ],
+      "size": [
+        42,
+        22
+      ]
+    },
+    {
+      "id": "BPosts",
+      "key": "BPosts",
+      "kind": "cover",
+      "style": "B",
+      "slot": -1,
+      "xy": [
+        269,
+        141
+      ],
+      "size": [
+        41,
+        43
+      ]
+    },
+    {
+      "id": "BGlow",
+      "key": "BGlow",
+      "kind": "strip",
+      "style": "B",
+      "slot": -1,
+      "xy": [
+        270,
+        143
+      ],
+      "size": [
+        39,
+        40
+      ]
+    },
+    {
+      "id": "Shade1",
+      "key": "Shade1",
+      "kind": "shade",
+      "style": "*",
+      "slot": 0,
+      "xy": [
+        273,
+        178
+      ],
+      "size": [
+        26,
+        16
+      ]
+    },
+    {
+      "id": "Serving1",
+      "key": "Cooked",
+      "kind": "food",
+      "style": "*",
+      "slot": 0,
+      "xy": [
+        275,
+        177
+      ],
+      "size": [
+        22,
+        13
+      ]
+    },
+    {
+      "id": "Shade2",
+      "key": "Shade2",
+      "kind": "shade",
+      "style": "*",
+      "slot": 1,
+      "xy": [
+        281,
+        175
+      ],
+      "size": [
+        26,
+        16
+      ]
+    },
+    {
+      "id": "Serving2",
+      "key": "Cooked",
+      "kind": "food",
+      "style": "*",
+      "slot": 1,
+      "xy": [
+        283,
+        174
+      ],
+      "size": [
+        22,
+        13
+      ]
+    },
+    {
+      "id": "Shade3",
+      "key": "Shade3",
+      "kind": "shade",
+      "style": "*",
+      "slot": 2,
+      "xy": [
+        288,
+        171
+      ],
+      "size": [
+        26,
+        16
+      ]
+    },
+    {
+      "id": "Serving3",
+      "key": "Cooked",
+      "kind": "food",
+      "style": "*",
+      "slot": 2,
+      "xy": [
+        290,
+        171
+      ],
+      "size": [
+        22,
+        13
+      ]
+    },
+    {
+      "id": "Shade4",
+      "key": "Shade4",
+      "kind": "shade",
+      "style": "*",
+      "slot": 3,
+      "xy": [
+        295,
+        168
+      ],
+      "size": [
+        26,
+        16
+      ]
+    },
+    {
+      "id": "Serving4",
+      "key": "Cooked",
+      "kind": "food",
+      "style": "*",
+      "slot": 3,
+      "xy": [
+        297,
+        168
+      ],
+      "size": [
+        22,
+        13
+      ]
+    },
+    {
+      "id": "Shade5",
+      "key": "Shade5",
+      "kind": "shade",
+      "style": "*",
+      "slot": 4,
+      "xy": [
+        303,
+        165
+      ],
+      "size": [
+        26,
+        16
+      ]
+    },
+    {
+      "id": "Serving5",
+      "key": "Cooked",
+      "kind": "food",
+      "style": "*",
+      "slot": 4,
+      "xy": [
+        305,
+        164
+      ],
+      "size": [
+        22,
+        13
+      ]
+    },
+    {
+      "id": "ACurve",
+      "key": "ACurve",
+      "kind": "cover",
+      "style": "A",
+      "slot": -1,
+      "xy": [
+        269,
+        152
+      ],
+      "size": [
+        65,
+        38
+      ]
+    },
+    {
+      "id": "AFront",
+      "key": "AFront",
+      "kind": "cover",
+      "style": "A",
+      "slot": -1,
+      "xy": [
+        293,
+        173
+      ],
+      "size": [
+        41,
+        21
+      ]
+    },
+    {
+      "id": "AGrip",
+      "key": "AGrip",
+      "kind": "cover",
+      "style": "A",
+      "slot": -1,
+      "xy": [
+        305,
+        179
+      ],
+      "size": [
+        16,
+        8
+      ]
+    },
+    {
+      "id": "BFore",
+      "key": "BFore",
+      "kind": "cover",
+      "style": "B",
+      "slot": -1,
+      "xy": [
+        292,
+        150
+      ],
+      "size": [
+        42,
+        44
+      ]
+    },
+    {
+      "id": "BPanels",
+      "key": "BPanels",
+      "kind": "cover",
+      "style": "B",
+      "slot": -1,
+      "xy": [
+        269,
+        153
+      ],
+      "size": [
+        64,
+        41
+      ]
+    },
+    {
+      "id": "BCanopy",
+      "key": "BCanopy",
+      "kind": "cover",
+      "style": "B",
+      "slot": -1,
+      "xy": [
+        267,
+        136
+      ],
+      "size": [
+        68,
+        33
+      ]
+    },
+    {
+      "id": "BLamp",
+      "key": "BLamp",
+      "kind": "strip",
+      "style": "B",
+      "slot": -1,
+      "xy": [
+        295,
+        152
+      ],
+      "size": [
+        36,
+        16
+      ]
+    }
+  ]
+}

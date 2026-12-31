@@ -1,0 +1,507 @@
+{
+  "bounds": [
+    8.02,
+    2.58,
+    8.84,
+    3.68
+  ],
+  "height": 37,
+  "anchor": [
+    199,
+    321
+  ],
+  "soda_shift": [
+    -7,
+    -3
+  ],
+  "serve": [
+    150,
+    285
+  ],
+  "feet": [
+    [
+      8.12,
+      2.68
+    ],
+    [
+      8.74,
+      2.68
+    ],
+    [
+      8.12,
+      3.58
+    ],
+    [
+      8.74,
+      3.58
+    ]
+  ],
+  "bowls": [
+    [
+      8.405,
+      3.055
+    ],
+    [
+      8.395,
+      3.48
+    ]
+  ],
+  "flask": [
+    8.62,
+    2.77
+  ],
+  "parts": [
+    {
+      "id": "Contact",
+      "key": "Contact",
+      "kind": "ground",
+      "slot": -1,
+      "xy": [
+        140,
+        278
+      ],
+      "size": [
+        98,
+        51
+      ]
+    },
+    {
+      "id": "Leg1",
+      "key": "Leg1",
+      "kind": "fixed",
+      "slot": -1,
+      "xy": [
+        183,
+        255
+      ],
+      "size": [
+        9,
+        37
+      ]
+    },
+    {
+      "id": "LowerShelf",
+      "key": "LowerShelf",
+      "kind": "fixed",
+      "slot": -1,
+      "xy": [
+        159,
+        282
+      ],
+      "size": [
+        68,
+        32
+      ]
+    },
+    {
+      "id": "StockShade0",
+      "key": "StockShade0",
+      "kind": "spare",
+      "slot": -1,
+      "xy": [
+        162,
+        288
+      ],
+      "size": [
+        34,
+        12
+      ]
+    },
+    {
+      "id": "Spare0",
+      "key": "Spare0",
+      "kind": "spare",
+      "slot": -1,
+      "xy": [
+        173,
+        283
+      ],
+      "size": [
+        15,
+        12
+      ]
+    },
+    {
+      "id": "StockShade1",
+      "key": "StockShade1",
+      "kind": "spare",
+      "slot": -1,
+      "xy": [
+        192,
+        295
+      ],
+      "size": [
+        34,
+        11
+      ]
+    },
+    {
+      "id": "Spare1",
+      "key": "Spare1",
+      "kind": "spare",
+      "slot": -1,
+      "xy": [
+        203,
+        289
+      ],
+      "size": [
+        15,
+        12
+      ]
+    },
+    {
+      "id": "Leg2",
+      "key": "Leg2",
+      "kind": "fixed",
+      "slot": -1,
+      "xy": [
+        157,
+        266
+      ],
+      "size": [
+        9,
+        37
+      ]
+    },
+    {
+      "id": "Leg3",
+      "key": "Leg3",
+      "kind": "fixed",
+      "slot": -1,
+      "xy": [
+        221,
+        271
+      ],
+      "size": [
+        9,
+        37
+      ]
+    },
+    {
+      "id": "Leg4",
+      "key": "Leg4",
+      "kind": "fixed",
+      "slot": -1,
+      "xy": [
+        195,
+        282
+      ],
+      "size": [
+        9,
+        38
+      ]
+    },
+    {
+      "id": "Apron",
+      "key": "Apron",
+      "kind": "fixed",
+      "slot": -1,
+      "xy": [
+        159,
+        256
+      ],
+      "size": [
+        68,
+        36
+      ]
+    },
+    {
+      "id": "Drawer",
+      "key": "Drawer",
+      "kind": "fixed",
+      "slot": -1,
+      "xy": [
+        164,
+        271
+      ],
+      "size": [
+        28,
+        17
+      ]
+    },
+    {
+      "id": "Countertop",
+      "key": "Countertop",
+      "kind": "fixed",
+      "slot": -1,
+      "xy": [
+        153,
+        250
+      ],
+      "size": [
+        81,
+        38
+      ]
+    },
+    {
+      "id": "Towel",
+      "key": "Towel",
+      "kind": "towel",
+      "slot": -1,
+      "xy": [
+        155,
+        253
+      ],
+      "size": [
+        44,
+        31
+      ]
+    },
+    {
+      "id": "FlaskShadow",
+      "key": "FlaskShadow",
+      "kind": "flask",
+      "slot": -1,
+      "xy": [
+        152,
+        258
+      ],
+      "size": [
+        35,
+        13
+      ]
+    },
+    {
+      "id": "Thermos",
+      "key": "Thermos",
+      "kind": "flask",
+      "slot": -1,
+      "xy": [
+        165,
+        234
+      ],
+      "size": [
+        14,
+        31
+      ]
+    },
+    {
+      "id": "Bowl1Shadow",
+      "key": "Bowl1Shadow",
+      "kind": "bowl",
+      "slot": 0,
+      "xy": [
+        172,
+        258
+      ],
+      "size": [
+        37,
+        15
+      ]
+    },
+    {
+      "id": "Bowl1",
+      "key": "Bowl1",
+      "kind": "bowl",
+      "slot": 0,
+      "xy": [
+        182,
+        251
+      ],
+      "size": [
+        19,
+        15
+      ]
+    },
+    {
+      "id": "Bowl1Sealed",
+      "key": "Bowl1Sealed",
+      "kind": "sealed",
+      "slot": 0,
+      "xy": [
+        182,
+        251
+      ],
+      "size": [
+        19,
+        8
+      ]
+    },
+    {
+      "id": "Bowl1Steep",
+      "key": "Bowl1Steep",
+      "kind": "steep",
+      "slot": 0,
+      "xy": [
+        182,
+        251
+      ],
+      "size": [
+        19,
+        8
+      ]
+    },
+    {
+      "id": "Bowl1Ready",
+      "key": "Bowl1Ready",
+      "kind": "ready",
+      "slot": 0,
+      "xy": [
+        182,
+        251
+      ],
+      "size": [
+        19,
+        8
+      ]
+    },
+    {
+      "id": "Bowl1Soggy",
+      "key": "Bowl1Soggy",
+      "kind": "soggy",
+      "slot": 0,
+      "xy": [
+        182,
+        251
+      ],
+      "size": [
+        19,
+        8
+      ]
+    },
+    {
+      "id": "Bowl1Sticks",
+      "key": "Chopsticks",
+      "kind": "sticks",
+      "slot": 0,
+      "xy": [
+        180,
+        249
+      ],
+      "size": [
+        23,
+        11
+      ]
+    },
+    {
+      "id": "Bowl1Vapor",
+      "key": "Steam",
+      "kind": "steam",
+      "slot": 0,
+      "xy": [
+        185,
+        238
+      ],
+      "size": [
+        13,
+        14
+      ]
+    },
+    {
+      "id": "Bowl2Shadow",
+      "key": "Bowl2Shadow",
+      "kind": "bowl",
+      "slot": 1,
+      "xy": [
+        190,
+        266
+      ],
+      "size": [
+        38,
+        14
+      ]
+    },
+    {
+      "id": "Bowl2",
+      "key": "Bowl2",
+      "kind": "bowl",
+      "slot": 1,
+      "xy": [
+        201,
+        259
+      ],
+      "size": [
+        19,
+        15
+      ]
+    },
+    {
+      "id": "Bowl2Sealed",
+      "key": "Bowl2Sealed",
+      "kind": "sealed",
+      "slot": 1,
+      "xy": [
+        201,
+        259
+      ],
+      "size": [
+        19,
+        8
+      ]
+    },
+    {
+      "id": "Bowl2Steep",
+      "key": "Bowl2Steep",
+      "kind": "steep",
+      "slot": 1,
+      "xy": [
+        201,
+        259
+      ],
+      "size": [
+        19,
+        8
+      ]
+    },
+    {
+      "id": "Bowl2Ready",
+      "key": "Bowl2Ready",
+      "kind": "ready",
+      "slot": 1,
+      "xy": [
+        201,
+        259
+      ],
+      "size": [
+        19,
+        8
+      ]
+    },
+    {
+      "id": "Bowl2Soggy",
+      "key": "Bowl2Soggy",
+      "kind": "soggy",
+      "slot": 1,
+      "xy": [
+        201,
+        259
+      ],
+      "size": [
+        19,
+        8
+      ]
+    },
+    {
+      "id": "Bowl2Sticks",
+      "key": "Chopsticks",
+      "kind": "sticks",
+      "slot": 1,
+      "xy": [
+        199,
+        257
+      ],
+      "size": [
+        23,
+        11
+      ]
+    },
+    {
+      "id": "Bowl2Vapor",
+      "key": "Steam",
+      "kind": "steam",
+      "slot": 1,
+      "xy": [
+        204,
+        246
+      ],
+      "size": [
+        13,
+        14
+      ]
+    }
+  ],
+  "water": 3,
+  "steep": 7,
+  "serve_window": 8,
+  "boil": 6
+}

@@ -52,7 +52,7 @@ Godot_v4.7.2-stable_win64.exe --path . "res://游戏流程/第1天/第1天_切�
 Godot_v4.7.2-stable_win64.exe --path . "res://游戏流程/第1天/第1天_切片.tscn" -- --shot
 ```
 
-截图输出：`C:/Users/youziye/AppData/Local/Temp/d1_*.png`
+旧切片截图输出：`user://d1_*.png`。七天版正式入口及测试方法见 `STATUS.md` 和 `使用说明.md`。
 
 ## 美术
 
