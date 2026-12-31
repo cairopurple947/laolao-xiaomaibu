@@ -1615,6 +1615,10 @@ func draw_screen29() -> void:
 			draw_shift()
 			if guide_open:draw_guidebook()
 		"dialog":
+			if not sim.second:
+				draw_shift()
+				sim.pacing.draw_scene_dialog(self,DIALOG[dialogue])
+				return
 			rect(0,0,640,360,Color(0.08,.04,.02,.19));var data=DIALOG[dialogue];box(69,211,502,131);box(81,222,81,105,Color("e7c278"),MUTED,false)
 			if dialogue.begins_with("card") or dialogue in ["late2","late3"]:icon(8,82,231,79)
 			elif sim.second:
@@ -1753,6 +1757,7 @@ func footer45(focus:Dictionary) -> void:
 		box(473,313,40,17,Color("723b34"),AMBER,false);center(493,326,"傍晚",12,PAPER)
 	stamp(asset("hud45_sun"),475+roundi(135*ratio),315-roundi(3*sin(PI*ratio)))
 	rect(474,334,156,2,Color("153127"));rect(474,334,roundi(156*ratio),2,Color("ffcb62"))
+	sim.pacing.draw_flags(self,474,334,156)
 	txt(482,349,"%02d:%02d"%[floori(mins/60.),mins%60],13,PAPER);rect(535,339,1,10,Color("659481"))
 	center(579,349,"剩余 %d 秒"%left,12,AMBER if left>15 else Color("ffae89"))
 
@@ -1829,6 +1834,7 @@ func draw_shift() -> void:
 	elif sim.opening:
 		box(209,7,214,25,COAL,AMBER,false);center(316,24,INTRO,12,PAPER)
 	draw_bottles56()
+	sim.pacing.draw_banner(self)
 	footer45(focus)
 	if sim.second and sim.raffle.open:sim.raffle.draw(self,sim)
 	if sim.third and sim.quiz:sim.draw_quiz(self)

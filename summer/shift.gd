@@ -15,7 +15,7 @@ const SPECIAL={"noodle":["泡面",""],"signal":["手势",""],"english":["糖","c
 const LENGTH=150.
 # Only a completed path can start the short pause. Waypoints never open an order.
 const SETTLE50=0.16
-const STORY=[[7,"bing","ice",4],[28,"soda","bottle",3],[44,"gan","card",1],[66,"latiao","qq",8],[89,"soda","",7],[124,"soda","",5]]
+const STORY=[[7,"bing","ice",4],[24,"soda","bottle",3],[44,"gan","card",1],[96,"soda","",7],[124,"soda","",5]]
 var schedule=STORY
 var second:=false
 func lesson_active() -> bool:return false
@@ -80,6 +80,7 @@ var pending_dialog:Array=[]
 var rng=RandomNumberGenerator.new()
 var stock=preload("res://summer/stock.gd").new()
 var checkout=preload("res://summer/checkout.gd").new()
+var pacing=preload("res://summer/pacing.gd").new()
 var peak:=0
 
 var last_chime:=-1
@@ -89,6 +90,7 @@ func setup(owner,seed_value:int) -> void:
 	host=owner
 	rng.seed=seed_value
 	checkout.reset()
+	pacing.reset()
 	stock.setup(WORDS.data,seed_value,not second)
 	spawn(1,"latiao","first",2)
 
@@ -126,6 +128,7 @@ func spawn(slot:int,cat:String,story:String,sprite:int) -> void:
 # patience, closing time and number of places at the counter are unchanged.
 var paired41:=false
 func next_gap41() -> float:
+	if not second:return pacing.regular_gap(self)
 	var normal=4.15 if t<59. else 5.4 if t<100. else 3.35
 	if not host.fast41 or t<34. or (t>=59. and t<80.) or host.lesson36.step!="":
 		paired41=false
@@ -170,10 +173,11 @@ func announce() -> void:
 		elif task[1]!="soda" and not free.is_empty():
 			spawn(free[0],task[1],task[2],task[3]);next_story+=1
 		return
+	if not second and pacing.in_intermission(self):return
 	if t<next_spawn or t>140.:return
 	var free=free_lanes()
-	var limit=2 if t<33. or (t>59. and t<80.) else (4 if t>103. else 3)
-	if 4-free.size()>=limit or (t>58. and t<65.):return
+	var limit=pacing.regular_limit(self) if not second else (2 if t<33. or (t>59. and t<80.) else (4 if t>103. else 3))
+	if 4-free.size()>=limit or (second and t>58. and t<65.):return
 	var available=cast41()
 	if available.is_empty():return
 	var category=CATS[rng.randi_range(0,5)]
@@ -522,11 +526,13 @@ func tick(dt:float) -> void:
 	if closed:return
 	if not opening and not (final_pickup and has_basket()):t+=dt
 	if t<LENGTH:
+		pacing.tick(self,dt)
 		announce()
-		var wave=0 if t<12 else (1 if t<59 else (2 if t<100 else 3))
-		if wave!=last_chime:
-			last_chime=wave;host.snd.set_mood("rush" if wave in [1,3] else "class")
-			if wave==3:host.snd.play("bell")
+		if second:
+			var wave=0 if t<12 else (1 if t<59 else (2 if t<100 else 3))
+			if wave!=last_chime:
+				last_chime=wave;host.snd.set_mood("rush" if wave in [1,3] else "class")
+				if wave==3:host.snd.play("bell")
 	elif not soft_stop:
 		soft_stop=true
 		host.toast("打烊啦，把店里客人都送完再收摊。",2.2)
