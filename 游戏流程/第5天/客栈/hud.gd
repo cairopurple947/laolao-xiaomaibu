@@ -160,8 +160,8 @@ func stats():
   panel(27,130,508,78,Color('48271ff5'));text('拆卡啦！又是李逵，武松呢？',48,168,26,IVORY)
  elif not s.started:
   panel(26,126,510,85,INK,BRONZE)
-  text('先煮面底  ·  8 键查图鉴',46,149,26,GOLD)
-  text('捞面后对照气泡，逐样选浇头。',46,184,24,IVORY)
+  text('敲汤锅煮面  ·  也可以先备货',46,149,26,GOLD)
+  text('连续敲词，不用等店员走完。',46,184,24,IVORY)
  elif s.tip_time>0:
   panel(26,139,522,65,Color('112529f4'));text(s.tip,43,170,23,MINT if s.used_notice>0 else IVORY)
  if s.face_time>0 and s.face_id>=0 and s.card_t<=0 and s.announce_time<=0 and s.bloom_t<=0:
@@ -174,7 +174,7 @@ func stats():
 
 # Order bubbles are image-only. A finished item leaves the bubble immediately.
 func order_bubble(t):
- if t.state!='order':return
+ if t.state!='order' or t.get('serve_queued',false) or s.can_reserve_serve(t):return
  var shown_items=t.need.duplicate()
  if t.bowl>=0 and t.phase!='':shown_items.push_front(t.bowl)
  if shown_items.is_empty():return
@@ -206,29 +206,31 @@ func pinyin(py,x,y,typed,n=31):
 
 func bottom(opts):
  box(0,888,1728,84,Color('2d1f1c'));box(0,888,1728,4,Color('ffc574'));box(0,892,1728,3,BRONZE)
- if s.chase!=null:
-  text('已追回，马上继续营业。' if s.chase.held>0 else '敲红牌拼音抓人，火候已暂停。',40,931,27,GOLD)
+ if s.chasing():
+  text('敲逃客头上的字，火候已暂停。',40,931,27,GOLD)
  elif not opts.is_empty() and (s.prefix!='' or opts[0].id>=10 or not s.started):
   var c=opts[0]
   var action='备货' if c.prep or c.t.i<0 else ('配料' if c.id<4 else ('接单' if c.id<10 else s.label(c.id)))
-  box(20,905,112,52,JADE);rim(20,905,112,52,BRONZE);text(action,76,930,27,IVORY,1)
+  if c.id==s.SERVE:action=s.NUM[c.t.i]+'桌上菜'
+  box(20,905,112,52,JADE);rim(20,905,112,52,BRONZE);text(action,76,930,24 if c.id==s.SERVE else 27,IVORY,1)
   if c.id<4:icon('portion'+str(c.id),168,930,42)
   elif c.id<10:icon('item'+str(c.id),168,930,48)
   text(s.words.shown[c.id],210,930,31,GOLD)
   pinyin(s.words.spoken[c.id],478,929,s.prefix,29)
   if s.wrong>0:rim(346,904,269,54,CORAL,3)
  else:
-  var info='等客人落座…' if not s.started else '暗签可备货，亮签有客人点单'
-  if s.tickets.size()>=4:info='手上满啦，先完成在做的菜'
-  elif not opts.is_empty() and not opts[0].prep:info='看气泡，找相同的食物图标'
+  var info='等客人落座…' if not s.started else '金边是客单，暗边可备货'
+  if not opts.is_empty() and not opts[0].prep:info='看气泡，敲食物旁的字'
   elif s.closed:info='不再迎客，忙完就打烊'
-  elif s.pots.any(func(t):return t!=null and t.phase=='boiling'):info='正在煮面，等铃响再捞'
+  elif s.pots.any(func(t):return t!=null and t.phase=='boiling'):info='煮面时可备货，最后一秒可敲捞面词'
   elif not s.shelf.has(null):info='备货已满，客人点到自动取用'
+  if opts.is_empty() and not s.jobs.is_empty():info='已记下，店员正在按顺序做菜'
   if s.current_bowl()!=null:info='对照金框气泡，逐样选料  ·  8 图鉴'
   text(info,28,929,26,IVORY)
  for i in 4:
   var x=650+51*i;box(x,909,44,44,Color('462c26'));rim(x,909,44,44,BRONZE)
-  if i<s.tickets.size():icon('broth' if s.tickets[i].id<4 else 'item'+str(s.tickets[i].id),x+22,930,39)
+  if i==3 and s.tickets.size()>4:text('+%d'%(s.tickets.size()-3),x+22,930,23,GOLD,1)
+  elif i<s.tickets.size():icon('broth' if s.tickets[i].id<4 else 'item'+str(s.tickets[i].id),x+22,930,39)
  for k in 3:
   var x=[879,988,1135][k];var w=[36,65,49][k]
   box(x+2,911,w,43,Color('b6744a'));box(x,907,w,43,IVORY)
@@ -237,7 +239,7 @@ func bottom(opts):
 
 func guide():
  box(0,0,1728,972,Color('0e0e19bb'));panel(324,83,1080,799,INK,GOLD,true)
- text('雨中客栈  ·  酒食图鉴',864,149,46,GOLD,1);text('面底通用，按碗里的浇头选料。出餐台敲词才上菜。',864,208,25,FADE,1)
+ text('雨中客栈  ·  酒食图鉴',864,149,46,GOLD,1);text('捞面、配料、桌边上菜可以连着打，不用等动作结束。',864,208,25,FADE,1)
  for i in 10:
   var id=[0,1,2,3,9,4,5,6,7,8][i];var x=380+502*int(i/5);var y=266+100*(i%5)
   box(x,y-38,451,85,JADE);icon('item'+str(id),x+62,y,91 if id<4 else 70)
@@ -250,7 +252,9 @@ func guide():
 func chase_panel():
  var e=s.chase;var g=e.guest;var center=g.pos-Vector2(0,58)
  draw_arc(center,77,0,TAU,48,GOLD if e.held>0 else CORAL,4)
- diamond(center.x,center.y-88,10,GOLD)
+ if e.held<=0:
+  var tag=stations.bounds(center-Vector2(0,85),e.text.length(),false)
+  stations.badge(self,tag,e.text,e.py.split(' '),e.typed,4)
  panel(503,11,704,114,Color('722521') if e.flash<=0 else RUST,GOLD,true)
  if e.held>0:
   text('抓住了！追回饭钱  %.1f 元'%(g.amount*.1),855,67,35,GOLD,1)
@@ -264,7 +268,7 @@ func overlay():
  box(0,0,1728,972,Color('080e1bb0'));panel(464,133,800,700,Color('12292d'),GOLD,true)
  if s.mode=='pause':
   text('歇 会 儿',864,226,58,GOLD,1);line(553,293,622)
-  var rows=['共用面底，熟后敲锅边字。超八秒面半价。','看金框气泡逐碟配料，可按 Tab 切换熟面。','做成别的口味就转桌或留作备货。','配齐后敲出餐台的词上菜。逃单敲红牌。','8 图鉴   F2 声音   F3 特写   F11 全屏   R 主菜单']
+  var rows=['煮面最后一秒可敲捞面词。超八秒面半价。','看金框气泡逐碟配料，可按 Tab 切换熟面。','做成别的口味就转桌或留作备货。','可连打配料和桌边上菜词，菜做好再送。','8 图鉴   F2 声音   F3 特写   F11 全屏   R 主菜单']
   for k in rows.size():text(rows[k],864,353+k*66,27,IVORY if k<3 else FADE,1)
   panel(636,689,456,76,RUST,GOLD);text('空格   继续营业',864,725,32,IVORY,1)
  else:
@@ -281,19 +285,16 @@ func _draw():
  if s.mode=='story':story();return
  var opts=s.options();stats()
  if inset:
-  rim(474,444,314,158,BRONZE,2)
+  rim(434,718,314,158,BRONZE,2)
  for t in s.seats:
   if t!=null:order_bubble(t)
- stations.timers(self)
- stations.paint(self,stations.layout(self,opts))
  for e in s.events:
   var dt=s.now-e[2]
   if dt<1.3:
    var p=e[0]-Vector2(0,104+42*dt);var hw=width(e[1],27)*.5+18;panel(p.x-hw,p.y-24,hw*2,48,JADE);text(e[1],p.x,p.y,27,MINT,1)
+ stations.timers(self)
+ stations.paint(self,stations.layout(self,opts))
  bottom(opts)
  if s.chase!=null:chase_panel()
  if s.mode=='guide':guide()
  if s.mode in ['pause','result']:overlay()
-
-
-

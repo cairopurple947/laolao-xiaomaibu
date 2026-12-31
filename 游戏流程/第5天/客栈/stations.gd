@@ -1,138 +1,124 @@
 extends RefCounted
-# Four continuous rails: a cell never changes its position, even while typing.
-const RAILS=[
- [Rect2(23,222,552,92),[11,9,12,13]],
- [Rect2(605,128,440,96),[4,5,6,7]],
- [Rect2(493,636,288,92),[8,14]],
- [Rect2(23,774,745,99),[-1,0,1,2,3]]]
-const RED=Color('ff9376')
-const MILK=Color('fff3cd')
-const GOLD=Color('ffdf70')
-const INK=Color('121e25')
-const MUTED=Color('baa58a')
-const ICON=['portion0','portion1','portion2','portion3','item4','item5','item6','item7','item8','item9','','broth','portion3','item11','item10']
-const IDLE=['葱花','青菜','香菇','牛肉','女儿红','竹叶青','杏花酿','梨花白','桂花糕','酱牛肉','','面底','切肉','装碟','上菜']
+# Each point is the tip of a sign, in the room's 1728 x 972 art coordinates.
+# The four saucers and the four bottles are only 44–48 px apart.
+const TIPS=[
+ Vector2(201,627),Vector2(248,650),Vector2(296,674),Vector2(344,696),
+ Vector2(830,388),Vector2(874,368),Vector2(920,346),Vector2(965,322),
+ Vector2(681,542),Vector2(321,431),Vector2.ZERO,Vector2(229,513),
+ Vector2(420,439),Vector2(507,401),Vector2.ZERO]
+const GOLD=Color('ffda72')
+const MILK=Color('fff8e7')
+const RED=Color('ff8865')
+const INK=Color('23161bf5')
+const MINT=Color('8bffda')
+const GLYPH=28
+const STEP=28
+const STYLES=[['51241b','ffcd78'],['382326','a47654'],['81351f','ffe27f'],['126059','a4ffde'],['932920','ff9770']]
+var signs=[]
+
+func _init():
+ for pair in STYLES:
+  var style=StyleBoxFlat.new()
+  style.bg_color=Color(pair[0]);style.border_color=Color(pair[1])
+  style.set_border_width_all(2);style.set_corner_radius_all(8)
+  style.shadow_color=Color('1a0b13bd');style.shadow_offset=Vector2(1,3);style.shadow_size=3
+  signs.append(style)
+
+func bounds(tip,count,vertical):
+ var size=Vector2(40,STEP*count+12) if vertical else Vector2(STEP*count+16,42)
+ return Rect2(tip-Vector2(size.x*.5,size.y+7),size)
+
+func pot_y(slot):return 319-86*slot
+
+# Keep the pointer above the near-left edge, clear of the seated guest.
+func serve_tip(room,seat):return room.CENTRE[seat]+Vector2(-32,-25)
 
 func layout(h,opts):
- var s=h.s;var cards=[];var live={}
- for c in s.choices():live[c.id]=c
- for row in RAILS:
-  var area=row[0];var stride=area.size.x/row[1].size()
-  for j in row[1].size():
-   var id=row[1][j]
-   if id==-1 or not live.has(id):continue
-   var c=live[id];var r=Rect2(area.position+Vector2(stride*j,0),Vector2(stride,area.size.y))
-   var hot=c.enabled and not opts.is_empty() and opts.front().id==id and id>=10
-   var typing=c.enabled and not s.prefix.is_empty()
-   cards.append({'c':c,'parts':s.words.spoken[id].split(' '),'rect':r,'hot':hot,'typing':typing})
+ var s=h.s;var cards=[]
+ if s.chasing():return cards
+ # Keep the next words readable even while another one is being typed.
+ var visible=opts if s.prefix=='' else s.choices(true).filter(func(c):return c.enabled)
+ for c in visible:
+  var id=c.id;var vertical=id<8;var tip=TIPS[id]
+  if id==s.SCOOP:tip=Vector2(90,pot_y(c.t.slot_in_pot)+25)
+  elif id==s.SERVE:tip=serve_tip(h.room,c.t.i)
+  var rect=bounds(tip,s.words.shown[id].length(),vertical)
+  var typing=s.prefix!='' and opts.any(func(o):return o.id==id)
+  var hot=not opts.is_empty() and opts.front().id==id and id>=10
+  cards.append({'c':c,'parts':s.words.spoken[id].split(' '),'rect':rect,'hot':hot,'typing':typing})
  return cards
 
-func surface(h,r):
- var x=r.position.x;var y=r.position.y;var w=r.size.x;var height=r.size.y
- h.box(x+3,y+6,w,height,Color('170f1db5'));h.box(x,y,w,height,Color('2d1919f9'))
- h.box(x,y+height-11,w,9,Color('693219'));h.box(x,y+height-13,w,3,Color('d89146'))
- h.box(x,y+height-7,w,2,Color('a75022'));h.rim(x,y,w,height,Color('904f2f'))
+# A pin points to the object. Completed syllables light up without moving the sign.
+func badge(h,r,label,parts,typed,style,vertical=false):
+ var p=Vector2(r.get_center().x,r.end.y-1)
+ h.draw_colored_polygon(PackedVector2Array([p-Vector2(8,0),p+Vector2(8,0),p+Vector2(0,9)]),signs[style].border_color)
+ h.draw_style_box(signs[style],r)
+ var axis=Vector2.DOWN if vertical else Vector2.RIGHT
+ var left=typed.length()
+ for i in label.length():
+  var at=r.get_center()+axis*STEP*(i-(label.length()-1)*.5)
+  var color=Color('e5c8a2') if style==1 else MILK
+  if left>=parts[i].length():color=MINT
+  elif left>0:color=GOLD
+  left-=parts[i].length()
+  h.text(label[i],at.x+1,at.y,GLYPH,color,1)
+  h.text(label[i],at.x,at.y,GLYPH,color,1)
 
 func paint(h,cards):
- var s=h.s;var by_id={}
- for q in cards:by_id[q.c.id]=q
- var bowl=s.current_bowl();var bowls=s.bases()
- for row in RAILS:
-  var area=row[0];var stride=area.size.x/row[1].size();var y=area.position.y
-  surface(h,area)
-  for j in row[1].size():
-   var id=row[1][j];var x=area.position.x+stride*j;var mid=x+stride*.5
-   if j>0:h.box(x,y+6,2,area.size.y-23,Color('744630'))
-   if id==-1:
-    h.text('熟面  ×%d'%bowls.size(),mid,y+19,22,GOLD,1)
-    var pos=Vector2(mid-20,y+58);h.icon('broth',pos.x,pos.y,63)
-    if bowl!=null:
-     for n in bowl.added:h.icon('add'+str(n),pos.x,pos.y,63)
-    h.text('＋',mid+37,y+59,29,h.MINT,1)
-    continue
-   var q=by_id.get(id);var live=q!=null;var active=live and q.c.enabled
-   var prep=live and q.c.prep;var typed=active and q.typing
-   var selected=(active and q.hot) or typed
-   var target=live and not prep and active
-   var cap=Color('14514a') if target else Color('48312a')
-   if selected:cap=Color('84311f')
-   var fg=GOLD if typed else (MILK if target else MUTED)
-   var title=s.words.shown[id] if live else IDLE[id]
-   h.box(x+5,y+4,stride-10,25 if typed else 32,cap)
-   h.text(title,mid,y+(15 if typed else 19),22 if typed else 25,fg,1)
-   var base=y+area.size.y-(26 if typed else 34);var size=30 if typed else (46 if id!=s.BASE else 56)
-   if id<4:
-    h.icon('item11',mid,base+3,48 if typed else 64);h.icon(ICON[id],mid,base-1,32 if typed else 40)
-   elif id==s.SERVE and live:
-    var items=q.c.t.items;var scale_by=30 if typed else (35 if items.size()>1 else 44)
-    for z in items.size():h.icon('item'+str(items[z]),mid+(z-(items.size()-1)*.5)*34,base,scale_by)
-   elif id==s.CUT:
-    h.icon('item11',mid,base+3,46 if typed else 56);h.icon('portion3',mid,base-1,30 if typed else 38)
-   else:h.icon(ICON[id],mid,base,size)
-   if not active:h.box(x+2,y+3,stride-4,area.size.y-18,Color('1a101965'))
-   if selected:h.rim(x+3,y+2,stride-6,area.size.y-5,RED if s.wrong>0 else GOLD,3)
-   if id<4 and bowl!=null and id in bowl.chosen:
-    h.box(x+8,y+area.size.y-10,stride-16,5,h.MINT if id in bowl.added else GOLD)
- # Syllables appear in place; no extra floating prompts or reflow.
+ var s=h.s;var bowl=s.current_bowl();var bowls=s.bases()
+ if s.chasing():return
  for q in cards:
-  if not q.typing:continue
-  var c=q.c;var rect=q.rect;var mid=rect.get_center().x;var y=rect.position.y
-  var py=s.words.spoken[c.id];var size=19
-  while size>13 and h.width(py,size)>rect.size.x-9:size-=1
-  h.box(rect.position.x+4,y+29,rect.size.x-8,21,INK)
-  h.pinyin(py,mid,y+38,s.prefix,size)
- var t=s.dispatch_target()
- if t!=null:
-  h.box(637,728,144,30,Color('823221'));h.text(s.NUM[t.i]+'桌 · 上菜',709,742,21,GOLD,1)
+  var c=q.c;var id=c.id
+  # The restaurant has a chopping block, but no permanent finished-beef sprite.
+  if id==9:h.icon('item9',321,449,58)
+  if id==s.SERVE and c.t.state=='dispatch':
+   var items=c.t.items
+   h.icon('item10',571,696,114)
+   for z in items.size():h.icon('item'+str(items[z]),571+(z-(items.size()-1)*.5)*40,688,44)
+   h.panel(641,670,86,41,INK,GOLD);h.text(s.NUM[c.t.i]+'桌',684,689,25,GOLD,1)
+  var style=1 if c.prep else (2 if q.hot else 0)
+  if q.typing:style=4 if s.wrong>0 else 3
+  badge(h,q.rect,s.words.shown[id],q.parts,s.prefix if q.typing else '',style,id<8)
  if bowl!=null:
-  var title=s.NUM[bowl.i]+'桌'
-  if bowls.size()>1:title+='  Tab 换碗'
-  h.box(23,738,193,36,INK);h.text(title,119,755,22,GOLD,1)
-  h.icon('item'+str(bowl.bowl),256,746,69)
+  h.panel(24,766,392,100,INK,h.BRONZE)
+  h.icon('broth',82,814,88)
+  for n in bowl.chosen:h.icon('add'+str(n),82,814,88)
+  h.text('配面 ×%d'%bowls.size(),192,792,23,MILK,1)
+  h.text('Tab 换碗' if bowls.size()>1 else '对照配料',192,833,22,h.MINT,1)
+  h.box(254,776,2,80,h.BRONZE);h.text(s.NUM[bowl.i]+'桌',292,816,24,GOLD,1)
+  h.icon('item'+str(bowl.bowl),364,814,84)
  if s.rack.any(func(a):return not a.is_empty()):
-  surface(h,Rect2(788,819,451,54));h.text('备面',836,843,22,GOLD,1)
+  h.panel(788,819,451,54,INK,h.BRONZE);h.text('备面',836,843,22,GOLD,1)
   for n in 4:
    var xx=895+86*n;h.icon('item'+str(n),xx,842,48);h.text('×%d'%s.rack[n].size(),xx+28,842,21,MILK)
 
-# Timers are fixed to the two portions at the stove, never to a guest or the HUD.
 func meter(h,x,y,w,fraction,color):
- h.box(x,y,w,11,Color('090f18'));h.box(x+1,y+1,(w-2)*clampf(fraction,0,1),9,color)
- for j in range(1,5):h.box(x+w*j/5.0,y,2,11,Color('1c2027aa'))
+ h.box(x,y,w,10,Color('090f18'));h.box(x+1,y+1,(w-2)*clampf(fraction,0,1),8,color)
 
 func timers(h):
  var s=h.s;var first=s.action_target(s.SCOOP)
  for k in 2:
   var t=s.pots[k]
   if t==null:continue
-  var x=26;var y=410-86*k
-  var hot=t==first;var done=t.phase in ['ready','late']
+  var y=pot_y(k);var hot=t==first;var done=t.phase in ['ready','late']
   var tone=h.MINT if not done else (GOLD if t.fresh>3 else RED)
-  h.panel(x,y,322,78,INK,tone if hot else h.BRONZE)
-  h.icon('broth',x+25,y+27,40)
-  h.text(s.NUM[t.i]+'桌 · 面底',x+49,y+19,21,MILK)
+  h.panel(27,y-27,270,81,INK,tone if hot else h.BRONZE)
+  h.icon('broth',90,y+35,44)
   var ratio=0.0;var clock='等待下锅';var desc='准备中'
-  match t.phase:
+  var phase=t.phase if t.phase in ['waiting','boiling','ready','late'] else 'lifting'
+  match phase:
    'boiling':
     ratio=1.0-t.cooking/s.cfg.cook[t.bowl];clock='%.1f 秒'%(ceilf(t.cooking*10)/10);desc='正在煮面'
    'ready','late':
     ratio=t.fresh/s.cfg.fresh
     clock='%.1f 秒后坨'%(ceilf(t.fresh*10)/10) if t.phase=='ready' else '面坨半价'
-    desc=s.words.shown[s.SCOOP] if hot else '下一碗待捞'
-   'lifting':ratio=1.0;clock='已接手';desc='准备捞面'
-  h.text(clock,x+310,y+19,20,tone,2)
-  h.text(desc,x+48,y+45,23,tone)
-  if hot:
-   var active=s.prefix!='' and s.words.code[s.SCOOP].begins_with(s.prefix) and s.typed_for.get(s.SCOOP)==t.token
-   var n=s.prefix.length() if active else 0
-   var py=s.words.spoken[s.SCOOP];var pos=n+(1 if n>=py.find(' ') else 0)
-   h.text(py.left(pos),x+158,y+45,23,GOLD)
-   var px=x+158+h.width(py.left(pos),23)
-   h.text(py.substr(pos),px,y+45,23,MILK)
-   h.box(px,y+58,h.width(py.substr(pos,1),23),2,GOLD)
-  meter(h,x+10,y+63,302,ratio,tone)
+    desc='快捞面' if hot else '待捞'
+   'lifting':ratio=1.0;clock='可先配料' if t.chosen.is_empty() else '已记下';desc='捞面中'
+  if not hot:h.text('面底',90,y,22,MILK,1)
+  h.text(s.NUM[t.i]+'桌  '+desc,140,y-3,20,MILK)
+  h.text(clock,140,y+20,21,tone)
+  meter(h,140,y+37,141,ratio,tone)
  if s.slice_clock>0:
-  h.panel(367,343,222,65,INK,h.BRONZE)
-  h.text('切牛肉',380,365,24,MILK);h.text('%.1f 秒'%(ceilf(s.slice_clock*10)/10),578,365,23,GOLD,2)
-  meter(h,380,386,196,1-s.slice_clock/s.slice_length,GOLD)
-
-
+  h.panel(363,241,222,65,INK,h.BRONZE)
+  h.text('切牛肉',376,263,24,MILK);h.text('%.1f 秒'%(ceilf(s.slice_clock*10)/10),574,263,23,GOLD,2)
+  meter(h,376,284,196,1-s.slice_clock/s.slice_length,GOLD)
