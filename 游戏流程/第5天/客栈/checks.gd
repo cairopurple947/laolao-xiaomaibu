@@ -98,7 +98,7 @@ func stress():
  wait_sim(1);var before=t.cooking;key(KEY_SPACE);wait_sim(12);key(KEY_SPACE)
  check(t.cooking==before and t.phase=='boiling','freeze heat in pause')
  send('guihuagao');wait_sim(3.5)
- check(s.prepared==1 and t.cooking>0 and s.action_target(s.SCOOP)==null,'actually prep during boil')
+ check(s.prepared==1 and t.cooking>0 and (s.action_target(s.SCOOP)==null or t.cooking<=s.SCOOP_LEAD),'actually prep during boil')
  check(until_phase(t,'ready') and s.jobs.is_empty(),'manual scoop required')
  wait_sim(6.5);check(t.phase=='ready' and t.done.is_empty(),'does not auto serve')
  send('laomian');check(t.phase=='lifting','heat locked on word')
@@ -136,6 +136,30 @@ func stress():
  raw(scoop.substr(2));check(s.seats[0].phase=='lifting','correct portion claimed')
  print('heat, parallel prep, manual stages, two portions, timeout and restart checked')
 
+func continuous_input():
+ app.reset();enter_shift();var s=app.s;var t=s.seats[2];s.cfg.orders[1][0]=90
+ check(t.state=='enter' and s.options().size()==7,'stove and prep immediately available')
+ for id in [8,4,5,9,s.PLATE,s.BASE]:type_id(id)
+ check(s.errors==0 and s.typed_count==6 and s.tickets.size()==5 and s.jobs.size()==6,'prep, plate and fifth ticket before first frame')
+ check(s.action_target(s.PLATE)==null and not s.shelf.has(null),'no duplicate plating or shelf overflow')
+ check(until_phase(t,'boiling') and s.prepared==4,'batch prep finishes in order')
+ wait_sim(4.2);check(t.cooking>0 and s.action_target(s.SCOOP)==t,'scoop lead window')
+ type_id(s.SCOOP);type_id(0);type_id(s.SERVE)
+ check(s.errors==0 and t.get('serve_queued',false) and s.serve_target()==null and s.passed==0,'immediate scoop topping serve without duplicate')
+ wait_sim(.4);check(t.noodle==-1 and t.scoop_wait>0 and s.sales==0,'honor full cooking time')
+ wait_sim(21);check(s.served==1 and s.passed==1 and s.sales==28 and s.tickets.is_empty(),'one delivery after food ready')
+ app.reset();enter_shift();s=app.s;t=s.seats[2];s.cfg.orders[1][0]=90;t.items=[3,9];t.need=[3,9];t.amount=90
+ type_id(s.BASE);check(until_phase(t,'ready'),'mixed meal ready to scoop')
+ for id in [s.SCOOP,3,s.CUT,2,1,9]:type_id(id)
+ check(s.serve_target()==null and s.action_target(s.PLATE)==t,'cannot send unplated meat')
+ type_id(s.PLATE);type_id(s.SERVE)
+ check(s.typed_count==9 and s.errors==0 and s.sales==0 and t.get('serve_queued',false),'entire mixed meal queued during lift')
+ wait_sim(35);check(s.sales==90 and s.served==1 and s.passed==1 and s.jobs.is_empty(),'mixed meal served once')
+ s=open_first();t=s.seats[2];wait_sim(9);type_id(s.SCOOP);type_id(2);type_id(1)
+ check(s.serve_target()==null,'different flavor cannot be sent to original guest')
+ wait_sim(10);check(s.rack[1].size()==1 and t.need==[0],'incorrect meal still saved')
+ print('continuous input: opening, full hands, heat, toppings, plating and reserved delivery checked')
+
 func chase_stress():
  var s=open_first();wait_sim(3.0)
  var t=s.seats[2];var cook=t.cooking;var p=s.words.code[8].left(2);raw(p)
@@ -146,9 +170,12 @@ func chase_stress():
  raw('v' if not code.begins_with('v') else 'w');check(s.chase.flash>0,'bad chase key')
  raw(code.left(2));key(KEY_BACKSPACE);check(s.chase.typed==code.left(1),'edit chase only')
  key(KEY_SPACE);var left=s.chase.left;wait_sim(8);check(s.chase.left==left,'pause chase')
- key(KEY_SPACE);raw(code.substr(1));raw(code)
+ key(KEY_SPACE);raw(code.substr(1));s.chase_key(code[0])
  check(s.caught==1 and s.sales==g.amount,'no double collection')
- wait_sim(1.36);check(s.chase==null and s.prefix==p and t.cooking==cook,'restore previous input and heat')
+ check(s.prefix==p and not s.chasing(),'recover previous word the instant the fugitive is caught')
+ raw(s.words.code[8].substr(p.length()))
+ check(s.tickets.size()==2 and s.prefix=='','accept rest of prep during caught animation')
+ wait_sim(1.36);check(s.chase==null and t.cooking==cook,'restore heat after chase')
  key(KEY_8);wait_sim(4);check(s.mode=='guide' and t.cooking==cook,'guide pauses heat');key(KEY_8)
  check(s.wall_minutes()>480,'clock advances')
  for id in 15:
@@ -189,7 +216,7 @@ func day(role,scenario):
    var missing=s.recipe(t.bowl).filter(func(n):return n not in t.chosen)
    var candidates=opts.filter(func(x):return x.id==missing[0])
    if not candidates.is_empty():c=candidates[0]
-  if c!=null and c.prep and s.prefix=='' and stock_mode and not plan.is_empty():
+  if c!=null and c.prep and s.started and s.prefix=='' and stock_mode and not plan.is_empty():
    var id=plan[0];var ready=opts.filter(func(x):return x.id==id)
    if not ready.is_empty() and s.shelf.count(null)>1:c=ready[0];plan.pop_front()
    else:c=null
@@ -200,6 +227,15 @@ func day(role,scenario):
    raw(c.code.substr(s.prefix.length(),1));delay=.2 if scenario=='render' else .16
   if k%10==0:
    var layout=app.hud.stations.layout(app.hud,s.options());var ids=layout.map(func(q):return str(q.c.id)+str(q.typing))
+   check(layout.size()==s.choices(true).filter(func(x):return x.enabled).size(),'all station signs stay visible')
+   if s.prefix!='':check(layout.filter(func(x):return x.typing).size()==s.options().size(),'only matching signs highlighted')
+   for card in layout:
+    if card.c.id!=s.SERVE:continue
+    var target=s.serve_target()
+    check(target==card.c.t and s.can_reserve_serve(target),'serve sign belongs to fully entered order')
+    var delta=card.rect.get_center()-app.room.CENTRE[target.i]
+    check(absf(delta.x)<55 and delta.y<0 and delta.y>=-75,'serve sign above correct table')
+    if shots:await shot('table_'+str(target.i+1))
    if not layouts.has(str(ids)):
     layouts[str(ids)]=true;var used=[]
     for q in layout:
@@ -265,12 +301,21 @@ func day(role,scenario):
  if not GameLedger.qa:key(KEY_SPACE);check(app.s.mode=='title' and app.s.sales==0,'replay')
 func run(game,render):
  app=game;shots=render
- var used_rects=[];var cells=[]
- for rail in app.hud.stations.RAILS:
-  for r in used_rects:check(not rail[0].intersects(r),'rails separated')
-  used_rects.append(rail[0]);cells.append_array(rail[1])
+ var pins=app.hud.stations
+ var used_rects=[]
  for id in 15:
-  if id!=app.s.SCOOP:check(cells.count(id)==1,'each action has a unique fixed cell')
+  var count=0
+  for row in app.s.words.data.sets[id]:count=maxi(count,row.find(' '))
+  var tips=[pins.TIPS[id]]
+  if id==app.s.SCOOP:tips=[Vector2(90,pins.pot_y(0)+25),Vector2(90,pins.pot_y(1)+25)]
+  if id==app.s.SERVE:
+   tips=[]
+   for seat in 4:tips.append(pins.serve_tip(app.room,seat))
+  for tip in tips:
+   var r=pins.bounds(tip,count,id<8)
+   check(Rect2(0,0,1728,888).encloses(r),'longest sign fits screen')
+   for prev in used_rects:check(not prev.intersects(r),'longest signs separated')
+   used_rects.append(r)
  if shots:
   await press(KEY_1);await press(KEY_SPACE)
   for i in 3:
@@ -308,13 +353,9 @@ func run(game,render):
     for prev in codes:
      if code.begins_with(prev) or prev.begins_with(code):check(false,'prefix collision')
     codes.append(code)
-  stress();chase_stress();await kitchen_test()
+  continuous_input();stress();chase_stress();await kitchen_test()
   await day('M1','escape')
   await day('M1','normal');await day('F4','stock');await day('M1','some');await day('F4','skip')
  for player in app.sound.get_children():player.stop()
  app.rain.stop();await app.get_tree().create_timer(.23).timeout
  print('CHECKS ',tests,' failures=',failures);app.get_tree().quit(1 if failures else 0)
-
-
-
-

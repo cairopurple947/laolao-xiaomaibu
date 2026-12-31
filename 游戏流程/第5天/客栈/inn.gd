@@ -13,7 +13,7 @@ var closeup=false
 func _ready():
  get_window().content_scale_size=Vector2i(1728,972)
  hud.room=room;add_child(room);add_child(hud);add_child(sound);add_child(rain)
- detail.position=Vector2(475,445);detail.size=Vector2(312,156);detail.clip_contents=true;detail.mouse_filter=Control.MOUSE_FILTER_IGNORE
+ detail.position=Vector2(435,719);detail.size=Vector2(312,156);detail.clip_contents=true;detail.mouse_filter=Control.MOUSE_FILTER_IGNORE
  room.add_child(detail);detail.add_child(zoom);zoom.scale=Vector2(1.10,1.10);detail.hide()
  rain.stream=preload('res://游戏流程/第5天/客栈/art/rain.wav');rain.stream.loop_mode=AudioStreamWAV.LOOP_FORWARD;rain.volume_db=-14;rain.play()
  reset()
@@ -115,11 +115,10 @@ func _unhandled_input(e):
   'play':
    if k in [KEY_SPACE,KEY_F1]:s.mode='pause';sound.set_music(false)
    elif k==KEY_8 and s.chase==null:s.mode='guide';sound.set_music(false)
-   elif s.chase!=null:
+   elif s.chasing():
     if k==KEY_BACKSPACE:s.chase.typed=s.chase.typed.left(maxi(0,s.chase.typed.length()-1))
     elif k==KEY_ESCAPE:s.chase.typed=''
     elif k>=KEY_A and k<=KEY_Z:s.letter(char(k+32))
-   elif k==KEY_TAB:s.switch_bowl()
    elif k==KEY_TAB:s.switch_bowl()
    elif k==KEY_BACKSPACE:
     s.prefix=s.prefix.left(maxi(0,s.prefix.length()-1))

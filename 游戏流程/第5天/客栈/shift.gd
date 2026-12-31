@@ -9,7 +9,7 @@ const PASS = Vector2(650,555)
 const NUM = ['一','二','三','四']
 
 const DISH = ['葱花','青菜','香菇','酱牛肉']
-const LIMIT = 4
+const SCOOP_LEAD = 1.0  # The last second accepts the word; cooking still takes its full time.
 var cfg = JSON.parse_string(FileAccess.get_file_as_string('res://游戏流程/第5天/客栈/day.json'))
 var atlas = JSON.parse_string(FileAccess.get_file_as_string('res://游戏流程/第5天/客栈/art/index.json'))
 var role = 'M1'
@@ -101,6 +101,8 @@ func flee(t):
  var row=words.data.shouts.pick_random();var pos=row.find(' ');var py=row.substr(pos+1)
  chase={'guest':t,'left':words.data.escape_seconds,'text':row.left(pos),'py':py,'code':py.replace(' ',''),'typed':'','path':path,'dist':dist,'flash':0.0,'held':0.0}
  change(t,'flee');fx.emit('bell')
+
+func chasing():return chase!=null and chase.held<=0
 
 func chase_key(ch):
  if chase.held>0:return
@@ -263,7 +265,7 @@ func can_add(t,item):
  return false
 
 func bases():
- var a=seats.filter(func(t):return t!=null and t.state=='order' and t.phase in ['season','needs_cut'])
+ var a=seats.filter(func(t):return t!=null and t.state=='order' and t.phase in ['lifting','season','needs_cut'])
  a.sort_custom(func(x,y):return x.scooped_at<y.scooped_at)
  return a
 
@@ -282,6 +284,9 @@ func switch_bowl():
 
 func waiting_base():
  if not pots.has(null):return null
+ # The first bowl is known at opening. No need to wait for the walk-in.
+ for guest in seats:
+  if guest!=null and guest.id==0 and guest.state in ['enter','sit'] and guest.need.any(func(n):return n<4):return guest
  var target=null
  for id in 4:
   var t=wanted(id)
@@ -343,12 +348,38 @@ func dispatch_target():
   if first==null or first.ready_no>t.ready_no:first=t
  return first
 
+# A table can take the serve word when all its manual inputs are in.
+# Only settle() is allowed to release a reserved delivery to the runner.
+func needs_plate_input(t):
+ if t in sliced or (t.linked>0 and awaiting_plate(t)):return true
+ for j in jobs:
+  if j.c.kind!='carve' or j.t.get('plating',false):continue
+  if j.t==t or (j.t.i<0 and shelf[j.t.slot].owner==t):return true
+ return false
+
+func can_reserve_serve(t):
+ if t.state=='dispatch':return true
+ if t.state!='order' or t.get('serve_queued',false) or not t.need.is_empty():return false
+ if t.phase!='' and (t.phase!='garnishing' or finished_as(t)!=t.bowl):return false
+ return not needs_plate_input(t)
+
+func serve_target():
+ var first=dispatch_target()
+ for t in seats:
+  if t==null or not can_reserve_serve(t):continue
+  if prefix!='' and typed_for.get(SERVE)==t.token:return t
+  if first==null or (first.state!='dispatch' and t.id<first.id):first=t
+ return first
+
 func dispatch(t):
  assert(t.state=='dispatch' and t.items.size()==t.done.size())
  t.state='delivery';passed+=1
  enqueue(t,[step('取餐','take'),step('送餐','serve')])
 
 func heat_tick(t,dt):
+ if t.get('scoop_wait',0.0)>0:
+  t.scoop_wait=maxf(0,t.scoop_wait-dt)
+  if t.scoop_wait==0:fx.emit('bell')
  if t.phase=='boiling':
   t.cooking=maxf(0,t.cooking-dt)
   if t.cooking<=0:
@@ -362,21 +393,25 @@ func heat_tick(t,dt):
    say(NUM[t.i]+'桌的面坨了，面半价，还能捞。',2.8)
 
 func action_target(verb):
- if verb==SERVE:return dispatch_target()
+ if verb==SERVE:return serve_target()
  if verb==BASE:return waiting_base()
  if verb==CUT:
   var t=current_bowl()
   return t if t!=null and t.phase=='needs_cut' else null
- if verb==PLATE:return null if sliced.is_empty() else sliced.front()
+ if verb==PLATE:
+  if not sliced.is_empty():return sliced.front()
+  for j in jobs:
+   if j.c.kind=='carve' and not j.t.get('plating',false):return j.t
+  return null
  var best_t=null
  for t in seats:
   if t==null or t.state!='order':continue
-  if verb==SCOOP and t.phase not in ['ready','late']:continue
+  if verb==SCOOP and t.phase not in ['ready','late'] and not (t.phase=='boiling' and t.cooking<=SCOOP_LEAD):continue
   # A portion with time left can still be saved. Never switch mid-word.
   if prefix!='' and typed_for.get(verb)==t.token:return t
   if best_t==null:best_t=t;continue
   if verb==SCOOP and t.phase!=best_t.phase:
-   if t.phase=='ready':best_t=t
+   if ['ready','late','boiling'].find(t.phase)<['ready','late','boiling'].find(best_t.phase):best_t=t
   elif t.ready_at<best_t.ready_at:best_t=t
  return best_t
 
@@ -385,12 +420,19 @@ func work(c):
  match c.id:
   SCOOP:
    # Accepting the keystroke claims this portion: walking time cannot overcook it.
+   t.scoop_wait=t.cooking;t.cooking=0;t.scooped_at=now
    t.phase='lifting';enqueue(t,[step('捞面','scoop','scoop',t.bowl)])
   CUT:
    enqueue(t,[step('切肉','cut','cut0')]);portion(t,3)
-  SERVE:dispatch(t)
+  SERVE:
+   if t.state=='dispatch':dispatch(t)
+   else:
+    t.serve_queued=true
+    note(NUM[t.i]+'桌已记下，菜齐就送。')
   PLATE:
-   sliced.pop_front();enqueue(t,[step('装碟','dish','cut0',9)])
+   if t in sliced:sliced.erase(t)
+   else:t.plating=true
+   enqueue(t,[step('装碟','dish','cut0',9)])
 
 func remove_ticket(t,id):
  for k in tickets.size():
@@ -428,7 +470,9 @@ func enqueue(t,steps,front=false):
 func settle(t):
  if t.state=='order' and t.pending==0 and t.need.is_empty() and t.linked==0 and t.phase=='' and t not in sliced:
   assert(t.done.size()==t.items.size())
-  ready_serial+=1;t.ready_no=ready_serial;change(t,'dispatch');fx.emit('bell')
+  ready_serial+=1;t.ready_no=ready_serial;change(t,'dispatch')
+  if t.get('serve_queued',false):dispatch(t)
+  else:fx.emit('bell')
 
 func use_slot(k,t):
  var entry=shelf[k];var id=entry.item
@@ -454,21 +498,22 @@ func wanted(id):
  var best_t=null
  for t in seats:
   if t==null or t.state!='order' or id not in t.need:continue
+  if prefix!='' and typed_for.get(id)==t.token:return t
   if best_t==null or t.left<best_t.left:best_t=t
  return best_t
 
-func choices():
+func choices(visible=false):
  var result=[]
  var bowl=current_bowl()
  for id in 15:
   var t=bowl if id<4 else (action_target(id) if id>=10 else wanted(id))
-  if id<4 and (t==null or t.phase!='season' or not can_add(t,id)):continue
+  if id<4 and (t==null or t.phase not in ['lifting','season'] or not can_add(t,id)):continue
   if id>=10 and t==null:continue
-  if t==null and (closed or not started):continue
+  if t==null and closed and not (prefix!='' and typed_for.get(id)==-1):continue
   var code=words.code[id]
-  var enabled=id<4 or (id>=10 and id!=BASE) or (tickets.size()<LIMIT and (t!=null or shelf.has(null)))
+  var enabled=t!=null or shelf.has(null)
   var target=-1 if t==null else t.token
-  if prefix!='':
+  if prefix!='' and not visible:
    enabled=enabled and code.begins_with(prefix) and typed_for.has(id) and (typed_for[id]==-1 or typed_for[id]==target)
   result.append({'id':id,'code':code,'target':target,'t':t,'enabled':enabled,'prep':t==null})
  return result
@@ -508,7 +553,7 @@ func order_item(option):
   if id<4:
    t.chosen.clear();t.added.clear();t.late=false
    t.bowl=id;t.phase='waiting';t.slot_in_pot=pots.find(null);pots[t.slot_in_pot]=t
-  if not started:say('等面下锅，锅边会出现倒计时。',3)
+  if not started:say('可以接着打字，店员会按顺序做。',3)
   started=true
  tickets.append({'i':t.i,'id':id,'owner':t.token})
  last_item=id;last_table=t.i;pop=.3
@@ -516,7 +561,7 @@ func order_item(option):
 
 func letter(ch):
  if mode!='play':return
- if chase!=null:chase_key(ch);return
+ if chasing():chase_key(ch);return
  var a=options()
  if a.is_empty():return
  var cand=prefix+ch
@@ -563,8 +608,8 @@ func tick(dt):
   if t!=null:tick_guest(t,dt)
   if chase!=null:return
  pulse=maxf(0,pulse-dt);pop=maxf(0,pop-dt)
- if prefix!='' and options().is_empty():clear_text()
  tick_runner(dt)
+ if prefix!='' and options().is_empty():clear_text()
  if closed and seats.count(null)==4 and jobs.is_empty() and card_t<=0:
   # Unclaimed sliced prep at closing is never counted as a sale.
   for spare in sliced:
@@ -592,7 +637,7 @@ func tick_guest(t,dt):
   'order':
    var needs_plate=t.linked>0 and awaiting_plate(t)
    var needs_input=not t.need.is_empty() or t.phase!='' or t in sliced or needs_plate
-   if started and t.pending==0 and (t.linked==0 or needs_plate) and t.phase not in ['waiting','boiling'] and needs_input:
+   if started and not t.get('serve_queued',false) and t.pending==0 and (t.linked==0 or needs_plate) and t.phase not in ['waiting','boiling'] and needs_input:
     t.left-=dt
     if t.left<=0:
      missed+=1;combo=0;release_kitchen(t);change(t,'leave');t.need.clear();t.noodle=-1
@@ -629,6 +674,7 @@ func tick_runner(dt):
  if jobs.is_empty():return
  var j=jobs[0];var t=j.t;var c=j.c
 
+ if c.kind=='scoop' and t.scoop_wait>0:return
  if j.stage=='new':begin(j)
  if j.stage=='walk' or j.stage=='pass':
   if j.stage=='pass':plate=[j.food] if c.has('finish') and j.food!=t.bowl else t.done+[j.food]
@@ -677,9 +723,12 @@ func complete(j):
     say('等水开时，敲暗签可以提前备货。',4);first_boil=false
   'scoop':
    pots[t.slot_in_pot]=null;t.slot_in_pot=-1;t.noodle=c.item;fx.emit('clink')
-   t.phase='season';t.scooped_at=now
-   if t.id==0:say('看客人碗里的浇头，自己选料。',3.5)
-  'carve':slice_clock=0;sliced.append(t);fx.emit('clink')
+   # An already typed topping or cut must not be reset by this animation.
+   if t.phase=='lifting':t.phase='season'
+   if t.id==0 and t.chosen.is_empty():say('看客人碗里的浇头，自己选料。',3.5)
+  'carve':
+   slice_clock=0;fx.emit('clink')
+   if not t.get('plating',false):sliced.append(t)
   'cut':slice_clock=0;fx.emit('clink')
   'top':
    t.added.append(c.item)
