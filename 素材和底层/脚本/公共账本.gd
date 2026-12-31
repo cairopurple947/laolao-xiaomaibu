@@ -231,11 +231,11 @@ var folder:="user://week_" if not qa else "user://qa_week_"
 
 func _ready():
 	get_tree().scene_changed.connect(func():transitioning=false)
-	var guard=load("res://素材和底层/脚本/键盘提示.gd").new()
-	add_child(guard)
 	if qa:
 		var bot=load("res://scripts/week_qa.gd").new()
 		add_child(bot)
+	var guard=load("res://素材和底层/脚本/键盘提示.gd").new()
+	add_child(guard)
 
 func make_book(day:int,phase:String,actor:int):
 	book={"day":day,"phase":phase,"cast23":actor,"wish":goal_name,"goal":goal_cash_jiao,"cash":cash_jiao,

@@ -9,7 +9,7 @@ const CRATE=Vector2(113,282)
 # Jaw of the opener fixed just above the right lip of the red crate. The clerk stands at CRATE.
 const OPENER=Vector2(92,246)
 const STAND={"candy":124.,"latiao":179.,"peng":250.,"gan":309.,"tang":367.,"bing":411.,"soda":113.,"qizi":113.,"empty":113.}
-const PRICES={"noodle":50,"sausage":30,"candy":10,"latiao":10,"peng":15,"gan":15,"tang":15,"bing":10,"soda":20}
+const PRICES={"noodle":35,"sausage":15,"candy":5,"latiao":10,"peng":15,"gan":15,"tang":25,"bing":15,"soda":20}
 const CATS=["candy","latiao","peng","gan","tang","bing"]
 const SPECIAL={"noodle":["泡面",""],"signal":["手势",""],"english":["糖","candy"],"sausage":["烤肠",""],"soda":["汽水","qishui"],"qizi":["起子","qizi"],"empty":["回收","huishou"]}
 const LENGTH=150.
@@ -79,6 +79,7 @@ var soft_stop:=false
 var pending_dialog:Array=[]
 var rng=RandomNumberGenerator.new()
 var stock=preload("res://summer/stock.gd").new()
+var checkout=preload("res://summer/checkout.gd").new()
 var peak:=0
 
 var last_chime:=-1
@@ -87,7 +88,8 @@ var ledger:Dictionary={}
 func setup(owner,seed_value:int) -> void:
 	host=owner
 	rng.seed=seed_value
-	stock.setup(WORDS.data,seed_value)
+	checkout.reset()
+	stock.setup(WORDS.data,seed_value,not second)
 	spawn(1,"latiao","first",2)
 
 func free_lanes() -> Array:
@@ -146,9 +148,9 @@ func clerk41() -> float:
 	return base_speed55()*(1.2 if SHOES in perks else 1.)
 
 func base_speed55() -> float:
-	if not host.fast41:return 125. if backlog()>=3 else 108.
-	if backlog()>=3:return 142.
-	return 128. if backlog()>=2 else 118.
+	if not host.fast41:return 145. if backlog()>=3 else 128.
+	if backlog()>=3:return 165.
+	return 148. if backlog()>=2 else 138.
 
 # A scripted visit must never create a second copy of a child who is still
 # walking out. Never change a kid's portrait mid-order or reroll their product.
@@ -187,8 +189,9 @@ func add_bottle() -> void:
 		push_error("Bottle not open");return
 	due.append(t+WINDOW56)
 	host.snd.play("clink")
+	host.snd.play("bell")
 	if has_basket():host.toast("提篮里有 %d 只空瓶，收摊时一起退。"%due.size())
-	elif host.lesson36.finished:host.toast("空瓶保留 %d 秒，敲 huishou 退一只。"%int(WINDOW56))
+	elif host.lesson36.finished:host.toast("有空瓶！%d 秒内敲 huishou 回收。"%int(WINDOW56),2.2)
 
 func expire_bottles() -> void:
 	if has_basket():return
@@ -268,6 +271,9 @@ func customers(dt:float) -> void:
 			if k.take_left<=0:sell(k,"sausage")
 		elif k.phase=="wait" and not k.reserved and not opening:
 			if k.id!=reader and (host.lesson36.step not in ["soda","qizi","empty"] or host.lesson36.owner==k.id):k.pat-=dt
+			if k.pat<=0:leave(k,false)
+		elif k.phase=="pay" and not opening:
+			k.pat-=dt*0.75
 			if k.pat<=0:leave(k,false)
 		elif k.phase=="drink":
 			k.drink-=dt
@@ -484,7 +490,7 @@ func tasks(dt:float) -> void:
 		if k.phase=="enter":return
 		motion="pass";phase_time=.27;facing=true;host.snd.play("toss");return
 	if motion=="pass":
-		sell(k,held);finish_work()
+		checkout.begin_pay(self,k,held);finish_work()
 
 func sell(k:Dictionary,product:String) -> void:
 	if k.paid:return
@@ -523,17 +529,11 @@ func tick(dt:float) -> void:
 			if wave==3:host.snd.play("bell")
 	elif not soft_stop:
 		soft_stop=true
-		if due.is_empty() or not "huishou".begins_with(typed):typed="";selected=-1
-		host.toast("打烊啦，把手上的单子送完。")
-		for k in kids:
-			if k.phase in ["enter","settling"]:
-				# A visit that never produced an order cannot count against the player.
-				leave(k,true)
-			elif not k.reserved and k.phase not in ["drink","out"]:leave(k,false)
-	expire_bottles();customers(dt);tasks(dt)
+		host.toast("打烊啦，把店里客人都送完再收摊。",2.2)
+	expire_bottles();checkout.tick(self,dt);customers(dt);tasks(dt)
 	if second:stove.assign(self)
 	if not typed.is_empty() and choices(typed).is_empty():typed="";selected=-1
-	if soft_stop and backlog()==0 and kids.all(func(k):return k.phase=="out" and k.get("sulk",0.)<.5 and not k.has("seat63")):
+	if soft_stop and backlog()==0 and kids.all(func(k):return k.phase=="out" and k.get("sulk",0.)<.5 and k.get("smile",0.)<=0. and not k.has("seat63")):
 		if not due.is_empty():
 			final_pickup=true
 			return

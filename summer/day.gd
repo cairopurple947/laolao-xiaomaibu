@@ -232,7 +232,7 @@ func welcome(choose:=false) -> void:
 	summer_sound(false)
 	mode="wish";age=0.;dialogue="";night.hide();shop.show();show();cash.clear();popups.clear();prompt_time=0.;error_age=0.
 	for a in hidden_goods:a[0].show()
-	hidden_goods.clear();current_stock=null;taking_from_jar=false;sim=Shift.new();grip27=Vector2.ZERO;release27=Vector2.ZERO;seed_id+=1;basket.queue_redraw()
+	hidden_goods.clear();current_stock=null;taking_from_jar=false;sim=Shift.new();grip27=Vector2.ZERO;release27=Vector2.ZERO;seed_id=seed_id+1 if (testing or GameLedger.qa) else int(Time.get_ticks_usec()%1000000);basket.queue_redraw()
 	shop.soda.act("refill");shop.base.box.refill();shop.base.box.slide(0,true)
 	for node in shop.layers.fair.get_children():
 		if node.name.begins_with("Flag"):node.hide()
@@ -275,12 +275,17 @@ func draw_bottles56() -> void:
 		stamp(asset("prize56_2"),93,293,29,29)
 		box(121,300,32,19,COAL,AMBER,false);center(137,314,"×%d"%count,12,PAPER)
 	elif count>0:
+		var pulse:=0.5+0.5*sin(age*10.0)
 		for j in count:
 			var secs=ceili(maxf(0.,sim.due[j]-sim.t))
-			var tint=Color("ff8161") if secs<=5 else AMBER
+			var urgent=secs<=5
+			var tint=Color("ff5a3c").lerp(Color("ffe070"),pulse) if urgent else AMBER
 			var left=90+j*32
-			box(left,304,31,21,COAL,tint,false);center(left+15,318,"%d秒"%secs,11,tint)
-			rect(left+2,321,ceili(27*clampf((sim.due[j]-sim.t)/sim.WINDOW56,0.,1.)),2,tint)
+			var lift=roundi(2.0*sin(age*12.0+j)) if urgent else 0
+			box(left,304-lift,31,21,Color("5a2018") if urgent else COAL,tint,false);center(left+15,318-lift,"%d秒"%secs,11,tint)
+			rect(left+2,321-lift,ceili(27*clampf((sim.due[j]-sim.t)/sim.WINDOW56,0.,1.)),2,tint)
+		box(90,283,106,18,Color("5a2b1c"),Color("ffcf60").lerp(Color("ff6e4a"),pulse),false)
+		center(143,296,"空瓶! 敲 huishou",11,PAPER)
 	if sim.RADIO in sim.perks:
 		stamp(asset("prize56_3"),279,201,24,24);txt(305,209+roundi(2*sin(age*5)),"♪",13,AMBER)
 	if sim.final_pickup and count>0:
@@ -1487,7 +1492,7 @@ func input_key(code:int) -> void:
 		if code==KEY_F4:muted=not muted;AudioServer.set_bus_mute(0,muted);return
 		if code in [KEY_8,KEY_KP_8,KEY_SPACE,KEY_ESCAPE,KEY_ENTER,KEY_KP_ENTER,KEY_F3]:guide_open=false;snd.play("pop")
 		return
-	if mode=="play" and code in [KEY_8,KEY_KP_8] and not (sim.third and sim.quiz) and not (sim.second and sim.raffle.open):
+	if mode=="play" and code in [KEY_8,KEY_KP_8] and sim.checkout.payers(sim).is_empty() and not (sim.third and sim.quiz) and not (sim.second and sim.raffle.open):
 		guide_open=true;return
 	if mode=="play" and sim.second and code!=KEY_F4:
 		if sim.third and sim.quiz:sim.solve(code);return
@@ -1496,9 +1501,9 @@ func input_key(code:int) -> void:
 	if trial55>=0:
 		if code==KEY_ESCAPE or (mode=="pause" and code==KEY_R):return_from_trial55();return
 		if code==KEY_F2:return
-	if code in [KEY_9,KEY_KP_9] and mode in ["play","pause"]:
+	if code in [KEY_9,KEY_KP_9] and mode=="pause":
 		feedback.fixed44=not feedback.fixed44;notice41=0.;queue_redraw();return
-	if code in [KEY_0,KEY_KP_0] and mode in ["play","pause"]:
+	if code in [KEY_0,KEY_KP_0] and mode=="pause":
 		fast41=not fast41;sim.paired41=false;notice41=1.55;toast("忙时加快" if fast41 else "原速营业",1.55);queue_redraw();return
 	if code==KEY_F12 and mode in ["play","pause"]:
 		use38=not use38;back_enabled37=true
@@ -1555,7 +1560,8 @@ func input_key(code:int) -> void:
 		"result":
 			if code in [KEY_ENTER,KEY_SPACE]:enter_night(sim.ledger)
 		"play":
-			if sim.second and code in [KEY_LEFT,KEY_UP,KEY_RIGHT,KEY_DOWN]:sim.arrow(code)
+			if sim.checkout.input_key(sim,code):pass
+			elif sim.second and code in [KEY_LEFT,KEY_UP,KEY_RIGHT,KEY_DOWN]:sim.arrow(code)
 			elif code==KEY_F3 and sim.final_pickup:
 				var count=sim.due.size()
 				if count>0 and shop.soda.remove_empty(count,false):
@@ -1572,7 +1578,7 @@ func input_key(code:int) -> void:
 				if audio20.modern and sim.typed!="":audio20.undo()
 				feedback.clear();error_age=0.;sim.typed=sim.typed.left(-1);sim.selected=-1
 			elif code==KEY_TAB:sim.cycle()
-			elif keychar(code)!="" and (not sim.soft_stop or not sim.due.is_empty() and (not sim.has_basket() or sim.final_pickup)):
+			elif keychar(code)!="" and (not sim.soft_stop or not sim.choices().is_empty()):
 				sim.letter(keychar(code));lesson36.sync(sim)
 func _draw() -> void:
 	draw_screen29()
@@ -1715,6 +1721,16 @@ func footer45(focus:Dictionary) -> void:
 		if sim.typed!="":
 			var start=24+wide(focus.name,13)
 			txt(start,352,focus.key,13,PAPER);txt(start,352,sim.typed,13,AMBER)
+	elif not sim.checkout.payers(sim).is_empty() and sim.typed=="":
+		var pk:Dictionary=sim.checkout.payers(sim)[0]
+		var pcode:String=String(pk.get("pay_code","1.0"))
+		box(8,338,44,19,Color("9a3d1f"),Color("ffd46b"),false);center(30,352,"收钱",12,PAPER)
+		txt(60,352,"敲数字价码",12,PAPER)
+		var px=132
+		for i in pcode.length():
+			var done_p=i<sim.checkout.typed.length()
+			if done_p:rect(px+i*10,355,8,1,AMBER)
+			txt(px+i*10,352,pcode[i],14,AMBER if done_p else Color("fff2d4"))
 	elif not focus.is_empty():
 		var action="备货" if focus.get("prep",false) else ("取货" if focus.cat in ["sausage","noodle"] else ("开瓶" if focus.cat=="qizi" else ("回收" if focus.cat=="empty" else feedback.LABEL[focus.cat])))
 		var w=wide(action)+12

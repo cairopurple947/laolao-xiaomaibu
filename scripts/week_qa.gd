@@ -30,7 +30,9 @@ func key(code):
 	get_viewport().push_input(e,true)
 	e.pressed=false;get_viewport().push_input(e,true)
 func text(s):
-	for ch in s:key(ch.to_upper().unicode_at(0))
+	for ch in s:
+		if ch==".":key(KEY_PERIOD)
+		else:key(ch.to_upper().unicode_at(0))
 func show_frame(tag):
 	if scene().has_node("Day"):
 		for child in [scene().get_node("Day"),scene().get_node("Night")]:child.queue_redraw()
@@ -85,6 +87,12 @@ func shop(n):
 			else:text("chou");key(KEY_ENTER);d.advance(.35);key(KEY_ENTER)
 			continue
 		if tick%2 or s.backlog()>=3:continue
+		if s.get("checkout")!=null:
+			var waiting_pay=s.checkout.payers(s)
+			if not waiting_pay.is_empty():
+				var pcode=String(waiting_pay[0].pay_code)
+				if pcode.length()>s.checkout.typed.length():text(pcode[s.checkout.typed.length()])
+				continue
 		if s.second:
 			var guest=s.gesture()
 			if not guest.is_empty():key(guest.pattern[guest.cursor]);continue
