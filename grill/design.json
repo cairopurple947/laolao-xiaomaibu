@@ -1,0 +1,624 @@
+{
+  "anchor": [
+    216,
+    239
+  ],
+  "bounds": [
+    6.55,
+    2.25,
+    7.655,
+    2.885
+  ],
+  "z": 47.0,
+  "lanes": [
+    2.408,
+    2.568,
+    2.7279999999999998
+  ],
+  "axes": [
+    2.328,
+    2.488,
+    2.648,
+    2.808
+  ],
+  "service": [
+    202,
+    240
+  ],
+  "reserve": [
+    5.3,
+    2.3,
+    6.38,
+    2.84
+  ],
+  "parts": [
+    {
+      "id": "CounterShadow",
+      "key": "CounterShadow",
+      "xy": [
+        180,
+        204
+      ],
+      "size": [
+        85,
+        39
+      ],
+      "kind": "contact",
+      "style": "*",
+      "slot": -1
+    },
+    {
+      "id": "Trivet",
+      "key": "Trivet",
+      "xy": [
+        188,
+        206
+      ],
+      "size": [
+        75,
+        33
+      ],
+      "kind": "solid",
+      "style": "*",
+      "slot": -1
+    },
+    {
+      "id": "Feet",
+      "key": "Feet",
+      "xy": [
+        192,
+        205
+      ],
+      "size": [
+        67,
+        31
+      ],
+      "kind": "solid",
+      "style": "*",
+      "slot": -1
+    },
+    {
+      "id": "Core",
+      "key": "Core",
+      "xy": [
+        189,
+        195
+      ],
+      "size": [
+        73,
+        40
+      ],
+      "kind": "solid",
+      "style": "*",
+      "slot": -1
+    },
+    {
+      "id": "GreaseTray",
+      "key": "GreaseTray",
+      "xy": [
+        192,
+        196
+      ],
+      "size": [
+        68,
+        29
+      ],
+      "kind": "solid",
+      "style": "*",
+      "slot": -1
+    },
+    {
+      "id": "AHousing",
+      "key": "AHousing",
+      "xy": [
+        189,
+        206
+      ],
+      "size": [
+        73,
+        30
+      ],
+      "kind": "solid",
+      "style": "A",
+      "slot": -1
+    },
+    {
+      "id": "ARear",
+      "key": "ARear",
+      "xy": [
+        189,
+        192
+      ],
+      "size": [
+        73,
+        24
+      ],
+      "kind": "solid",
+      "style": "A",
+      "slot": -1
+    },
+    {
+      "id": "BHousing",
+      "key": "BHousing",
+      "xy": [
+        189,
+        206
+      ],
+      "size": [
+        73,
+        30
+      ],
+      "kind": "solid",
+      "style": "B",
+      "slot": -1
+    },
+    {
+      "id": "BRear",
+      "key": "BRear",
+      "xy": [
+        189,
+        192
+      ],
+      "size": [
+        73,
+        24
+      ],
+      "kind": "solid",
+      "style": "B",
+      "slot": -1
+    },
+    {
+      "id": "Roller1",
+      "key": "Roller1",
+      "xy": [
+        194,
+        194
+      ],
+      "size": [
+        42,
+        22
+      ],
+      "kind": "solid",
+      "style": "*",
+      "slot": -1
+    },
+    {
+      "id": "Roller2",
+      "key": "Roller2",
+      "xy": [
+        201,
+        197
+      ],
+      "size": [
+        42,
+        22
+      ],
+      "kind": "solid",
+      "style": "*",
+      "slot": -1
+    },
+    {
+      "id": "Roller3",
+      "key": "Roller3",
+      "xy": [
+        208,
+        200
+      ],
+      "size": [
+        41,
+        22
+      ],
+      "kind": "solid",
+      "style": "*",
+      "slot": -1
+    },
+    {
+      "id": "Roller4",
+      "key": "Roller4",
+      "xy": [
+        214,
+        203
+      ],
+      "size": [
+        42,
+        22
+      ],
+      "kind": "solid",
+      "style": "*",
+      "slot": -1
+    },
+    {
+      "id": "ARail",
+      "key": "ARail",
+      "xy": [
+        189,
+        204
+      ],
+      "size": [
+        73,
+        22
+      ],
+      "kind": "solid",
+      "style": "A",
+      "slot": -1
+    },
+    {
+      "id": "BRail",
+      "key": "BRail",
+      "xy": [
+        189,
+        204
+      ],
+      "size": [
+        73,
+        22
+      ],
+      "kind": "solid",
+      "style": "B",
+      "slot": -1
+    },
+    {
+      "id": "Slot1Shadow",
+      "key": "Slot1Shadow",
+      "xy": [
+        207,
+        198
+      ],
+      "size": [
+        24,
+        14
+      ],
+      "kind": "food_shadow",
+      "style": "*",
+      "slot": 0
+    },
+    {
+      "id": "Slot1Raw",
+      "key": "Slot1Raw",
+      "xy": [
+        208,
+        197
+      ],
+      "size": [
+        22,
+        13
+      ],
+      "kind": "raw",
+      "style": "*",
+      "slot": 0
+    },
+    {
+      "id": "Slot1Flip",
+      "key": "Slot1Flip",
+      "xy": [
+        208,
+        197
+      ],
+      "size": [
+        22,
+        13
+      ],
+      "kind": "flip",
+      "style": "*",
+      "slot": 0
+    },
+    {
+      "id": "Slot1Heating",
+      "key": "Slot1Heating",
+      "xy": [
+        208,
+        197
+      ],
+      "size": [
+        22,
+        13
+      ],
+      "kind": "heating",
+      "style": "*",
+      "slot": 0
+    },
+    {
+      "id": "Slot1Ready",
+      "key": "Slot1Ready",
+      "xy": [
+        208,
+        197
+      ],
+      "size": [
+        22,
+        13
+      ],
+      "kind": "ready",
+      "style": "*",
+      "slot": 0
+    },
+    {
+      "id": "Slot1Burnt",
+      "key": "Slot1Burnt",
+      "xy": [
+        208,
+        197
+      ],
+      "size": [
+        22,
+        13
+      ],
+      "kind": "burnt",
+      "style": "*",
+      "slot": 0
+    },
+    {
+      "id": "Slot2Shadow",
+      "key": "Slot2Shadow",
+      "xy": [
+        214,
+        201
+      ],
+      "size": [
+        23,
+        14
+      ],
+      "kind": "food_shadow",
+      "style": "*",
+      "slot": 1
+    },
+    {
+      "id": "Slot2Raw",
+      "key": "Slot2Raw",
+      "xy": [
+        215,
+        200
+      ],
+      "size": [
+        21,
+        12
+      ],
+      "kind": "raw",
+      "style": "*",
+      "slot": 1
+    },
+    {
+      "id": "Slot2Flip",
+      "key": "Slot2Flip",
+      "xy": [
+        215,
+        200
+      ],
+      "size": [
+        21,
+        12
+      ],
+      "kind": "flip",
+      "style": "*",
+      "slot": 1
+    },
+    {
+      "id": "Slot2Heating",
+      "key": "Slot2Heating",
+      "xy": [
+        215,
+        200
+      ],
+      "size": [
+        21,
+        12
+      ],
+      "kind": "heating",
+      "style": "*",
+      "slot": 1
+    },
+    {
+      "id": "Slot2Ready",
+      "key": "Slot2Ready",
+      "xy": [
+        215,
+        200
+      ],
+      "size": [
+        21,
+        12
+      ],
+      "kind": "ready",
+      "style": "*",
+      "slot": 1
+    },
+    {
+      "id": "Slot2Burnt",
+      "key": "Slot2Burnt",
+      "xy": [
+        215,
+        200
+      ],
+      "size": [
+        21,
+        12
+      ],
+      "kind": "burnt",
+      "style": "*",
+      "slot": 1
+    },
+    {
+      "id": "Slot3Shadow",
+      "key": "Slot3Shadow",
+      "xy": [
+        220,
+        204
+      ],
+      "size": [
+        24,
+        14
+      ],
+      "kind": "food_shadow",
+      "style": "*",
+      "slot": 2
+    },
+    {
+      "id": "Slot3Raw",
+      "key": "Slot3Raw",
+      "xy": [
+        221,
+        203
+      ],
+      "size": [
+        22,
+        12
+      ],
+      "kind": "raw",
+      "style": "*",
+      "slot": 2
+    },
+    {
+      "id": "Slot3Flip",
+      "key": "Slot3Flip",
+      "xy": [
+        221,
+        203
+      ],
+      "size": [
+        22,
+        12
+      ],
+      "kind": "flip",
+      "style": "*",
+      "slot": 2
+    },
+    {
+      "id": "Slot3Heating",
+      "key": "Slot3Heating",
+      "xy": [
+        221,
+        203
+      ],
+      "size": [
+        22,
+        12
+      ],
+      "kind": "heating",
+      "style": "*",
+      "slot": 2
+    },
+    {
+      "id": "Slot3Ready",
+      "key": "Slot3Ready",
+      "xy": [
+        221,
+        203
+      ],
+      "size": [
+        22,
+        12
+      ],
+      "kind": "ready",
+      "style": "*",
+      "slot": 2
+    },
+    {
+      "id": "Slot3Burnt",
+      "key": "Slot3Burnt",
+      "xy": [
+        221,
+        203
+      ],
+      "size": [
+        22,
+        12
+      ],
+      "kind": "burnt",
+      "style": "*",
+      "slot": 2
+    },
+    {
+      "id": "Smoke1",
+      "key": "Aroma",
+      "xy": [
+        212,
+        189
+      ],
+      "size": [
+        14,
+        13
+      ],
+      "kind": "vapor",
+      "style": "*",
+      "slot": 0
+    },
+    {
+      "id": "Smoke2",
+      "key": "Aroma",
+      "xy": [
+        219,
+        192
+      ],
+      "size": [
+        14,
+        13
+      ],
+      "kind": "vapor",
+      "style": "*",
+      "slot": 1
+    },
+    {
+      "id": "Smoke3",
+      "key": "Aroma",
+      "xy": [
+        225,
+        195
+      ],
+      "size": [
+        14,
+        13
+      ],
+      "kind": "vapor",
+      "style": "*",
+      "slot": 2
+    },
+    {
+      "id": "Glass",
+      "key": "Glass",
+      "xy": [
+        190,
+        167
+      ],
+      "size": [
+        72,
+        57
+      ],
+      "kind": "panel_glass",
+      "style": "B",
+      "slot": -1
+    },
+    {
+      "id": "GlassSupports",
+      "key": "GlassSupports",
+      "xy": [
+        189,
+        167
+      ],
+      "size": [
+        73,
+        57
+      ],
+      "kind": "panel_glass",
+      "style": "B",
+      "slot": -1
+    },
+    {
+      "id": "EnamelSign",
+      "key": "EnamelSign",
+      "xy": [
+        213,
+        163
+      ],
+      "size": [
+        49,
+        36
+      ],
+      "kind": "badge",
+      "style": "B",
+      "slot": -1
+    }
+  ],
+  "turn": 5,
+  "cook": 5,
+  "window": 9
+}

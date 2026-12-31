@@ -1,0 +1,448 @@
+[gd_scene load_steps=45 format=3]
+
+[ext_resource type="PackedScene" path="res://tea05/preview.tscn" id="1_base"]
+[ext_resource type="Script" path="res://tea06/cups.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://tea06/art/panShade.png" id="tx_panShade"]
+[ext_resource type="Texture2D" path="res://tea06/art/panFrame.png" id="tx_panFrame"]
+[ext_resource type="Texture2D" path="res://tea06/art/mix0_full.png" id="tx_mix0_full"]
+[ext_resource type="Texture2D" path="res://tea06/art/mix0_low.png" id="tx_mix0_low"]
+[ext_resource type="Texture2D" path="res://tea06/art/mix1_full.png" id="tx_mix1_full"]
+[ext_resource type="Texture2D" path="res://tea06/art/mix1_low.png" id="tx_mix1_low"]
+[ext_resource type="Texture2D" path="res://tea06/art/mix2_full.png" id="tx_mix2_full"]
+[ext_resource type="Texture2D" path="res://tea06/art/mix2_low.png" id="tx_mix2_low"]
+[ext_resource type="Texture2D" path="res://tea06/art/mix3_full.png" id="tx_mix3_full"]
+[ext_resource type="Texture2D" path="res://tea06/art/mix3_low.png" id="tx_mix3_low"]
+[ext_resource type="Texture2D" path="res://tea06/art/left_pad.png" id="tx_left_pad"]
+[ext_resource type="Texture2D" path="res://tea06/art/left_shade.png" id="tx_left_shade"]
+[ext_resource type="Texture2D" path="res://tea06/art/left_shell.png" id="tx_left_shell"]
+[ext_resource type="Texture2D" path="res://tea06/art/left_tea0.png" id="tx_left_tea0"]
+[ext_resource type="Texture2D" path="res://tea06/art/left_tea1.png" id="tx_left_tea1"]
+[ext_resource type="Texture2D" path="res://tea06/art/left_tea2.png" id="tx_left_tea2"]
+[ext_resource type="Texture2D" path="res://tea06/art/left_tea3.png" id="tx_left_tea3"]
+[ext_resource type="Texture2D" path="res://tea06/art/left_tea4.png" id="tx_left_tea4"]
+[ext_resource type="Texture2D" path="res://tea06/art/left_tea5.png" id="tx_left_tea5"]
+[ext_resource type="Texture2D" path="res://tea06/art/left_extra0.png" id="tx_left_extra0"]
+[ext_resource type="Texture2D" path="res://tea06/art/left_extra1.png" id="tx_left_extra1"]
+[ext_resource type="Texture2D" path="res://tea06/art/left_extra2.png" id="tx_left_extra2"]
+[ext_resource type="Texture2D" path="res://tea06/art/left_extra3.png" id="tx_left_extra3"]
+[ext_resource type="Texture2D" path="res://tea06/art/left_glint.png" id="tx_left_glint"]
+[ext_resource type="Texture2D" path="res://tea06/art/left_ice.png" id="tx_left_ice"]
+[ext_resource type="Texture2D" path="res://tea06/art/left_steam.png" id="tx_left_steam"]
+[ext_resource type="Texture2D" path="res://tea06/art/right_pad.png" id="tx_right_pad"]
+[ext_resource type="Texture2D" path="res://tea06/art/right_shade.png" id="tx_right_shade"]
+[ext_resource type="Texture2D" path="res://tea06/art/right_shell.png" id="tx_right_shell"]
+[ext_resource type="Texture2D" path="res://tea06/art/right_tea0.png" id="tx_right_tea0"]
+[ext_resource type="Texture2D" path="res://tea06/art/right_tea1.png" id="tx_right_tea1"]
+[ext_resource type="Texture2D" path="res://tea06/art/right_tea2.png" id="tx_right_tea2"]
+[ext_resource type="Texture2D" path="res://tea06/art/right_tea3.png" id="tx_right_tea3"]
+[ext_resource type="Texture2D" path="res://tea06/art/right_tea4.png" id="tx_right_tea4"]
+[ext_resource type="Texture2D" path="res://tea06/art/right_tea5.png" id="tx_right_tea5"]
+[ext_resource type="Texture2D" path="res://tea06/art/right_extra0.png" id="tx_right_extra0"]
+[ext_resource type="Texture2D" path="res://tea06/art/right_extra1.png" id="tx_right_extra1"]
+[ext_resource type="Texture2D" path="res://tea06/art/right_extra2.png" id="tx_right_extra2"]
+[ext_resource type="Texture2D" path="res://tea06/art/right_extra3.png" id="tx_right_extra3"]
+[ext_resource type="Texture2D" path="res://tea06/art/right_glint.png" id="tx_right_glint"]
+[ext_resource type="Texture2D" path="res://tea06/art/right_ice.png" id="tx_right_ice"]
+[ext_resource type="Texture2D" path="res://tea06/art/right_steam.png" id="tx_right_steam"]
+
+[node name="TeaShop06" type="Node2D"]
+texture_filter = 1
+script = ExtResource("2_script")
+
+[node name="TeaShop05" parent="." instance=ExtResource("1_base")]
+
+[node name="Mix" type="Node2D" parent="."]
+
+[node name="panShade" type="Sprite2D" parent="Mix"]
+position = Vector2(229.0, 190.0)
+centered = false
+texture = ExtResource("tx_panShade")
+metadata/role = "base"
+metadata/original_y = 190
+metadata/anchor_world = Vector2(274, 215)
+
+[node name="panFrame" type="Sprite2D" parent="Mix"]
+position = Vector2(236.0, 192.0)
+centered = false
+texture = ExtResource("tx_panFrame")
+metadata/role = "base"
+metadata/original_y = 192
+metadata/anchor_world = Vector2(274, 215)
+
+[node name="mix0_full" type="Sprite2D" parent="Mix"]
+position = Vector2(239.0, 211.0)
+centered = false
+texture = ExtResource("tx_mix0_full")
+metadata/role = "mix0"
+metadata/original_y = 211
+metadata/anchor_world = Vector2(253, 224)
+metadata/value = "full"
+
+[node name="mix0_low" type="Sprite2D" parent="Mix"]
+position = Vector2(244.0, 214.0)
+centered = false
+texture = ExtResource("tx_mix0_low")
+visible = false
+metadata/role = "mix0"
+metadata/original_y = 214
+metadata/anchor_world = Vector2(253, 224)
+metadata/value = "low"
+
+[node name="mix1_full" type="Sprite2D" parent="Mix"]
+position = Vector2(253.0, 205.0)
+centered = false
+texture = ExtResource("tx_mix1_full")
+metadata/role = "mix1"
+metadata/original_y = 205
+metadata/anchor_world = Vector2(267, 218)
+metadata/value = "full"
+
+[node name="mix1_low" type="Sprite2D" parent="Mix"]
+position = Vector2(256.0, 208.0)
+centered = false
+texture = ExtResource("tx_mix1_low")
+visible = false
+metadata/role = "mix1"
+metadata/original_y = 208
+metadata/anchor_world = Vector2(267, 218)
+metadata/value = "low"
+
+[node name="mix2_full" type="Sprite2D" parent="Mix"]
+position = Vector2(267.0, 199.0)
+centered = false
+texture = ExtResource("tx_mix2_full")
+metadata/role = "mix2"
+metadata/original_y = 199
+metadata/anchor_world = Vector2(281, 212)
+metadata/value = "full"
+
+[node name="mix2_low" type="Sprite2D" parent="Mix"]
+position = Vector2(271.0, 202.0)
+centered = false
+texture = ExtResource("tx_mix2_low")
+visible = false
+metadata/role = "mix2"
+metadata/original_y = 202
+metadata/anchor_world = Vector2(281, 212)
+metadata/value = "low"
+
+[node name="mix3_full" type="Sprite2D" parent="Mix"]
+position = Vector2(281.0, 193.0)
+centered = false
+texture = ExtResource("tx_mix3_full")
+metadata/role = "mix3"
+metadata/original_y = 193
+metadata/anchor_world = Vector2(295, 206)
+metadata/value = "full"
+
+[node name="mix3_low" type="Sprite2D" parent="Mix"]
+position = Vector2(285.0, 196.0)
+centered = false
+texture = ExtResource("tx_mix3_low")
+visible = false
+metadata/role = "mix3"
+metadata/original_y = 196
+metadata/anchor_world = Vector2(295, 206)
+metadata/value = "low"
+
+[node name="Left" type="Node2D" parent="."]
+
+[node name="left_pad" type="Sprite2D" parent="Left"]
+position = Vector2(307.0, 190.0)
+centered = false
+texture = ExtResource("tx_left_pad")
+metadata/role = "pad"
+metadata/original_y = 190
+metadata/anchor_world = Vector2(321, 195)
+
+[node name="left_shade" type="Sprite2D" parent="Left"]
+position = Vector2(304.0, 189.0)
+centered = false
+texture = ExtResource("tx_left_shade")
+metadata/role = "vessel"
+metadata/original_y = 189
+metadata/anchor_world = Vector2(321, 195)
+
+[node name="left_shell" type="Sprite2D" parent="Left"]
+position = Vector2(311.0, 169.0)
+centered = false
+texture = ExtResource("tx_left_shell")
+metadata/role = "vessel"
+metadata/original_y = 169
+metadata/anchor_world = Vector2(321, 195)
+
+[node name="left_tea0" type="Sprite2D" parent="Left"]
+position = Vector2(312.0, 172.0)
+centered = false
+texture = ExtResource("tx_left_tea0")
+metadata/role = "flavor"
+metadata/original_y = 172
+metadata/anchor_world = Vector2(321, 195)
+metadata/value = 0
+
+[node name="left_tea1" type="Sprite2D" parent="Left"]
+position = Vector2(312.0, 172.0)
+centered = false
+texture = ExtResource("tx_left_tea1")
+visible = false
+metadata/role = "flavor"
+metadata/original_y = 172
+metadata/anchor_world = Vector2(321, 195)
+metadata/value = 1
+
+[node name="left_tea2" type="Sprite2D" parent="Left"]
+position = Vector2(312.0, 172.0)
+centered = false
+texture = ExtResource("tx_left_tea2")
+visible = false
+metadata/role = "flavor"
+metadata/original_y = 172
+metadata/anchor_world = Vector2(321, 195)
+metadata/value = 2
+
+[node name="left_tea3" type="Sprite2D" parent="Left"]
+position = Vector2(312.0, 172.0)
+centered = false
+texture = ExtResource("tx_left_tea3")
+visible = false
+metadata/role = "flavor"
+metadata/original_y = 172
+metadata/anchor_world = Vector2(321, 195)
+metadata/value = 3
+
+[node name="left_tea4" type="Sprite2D" parent="Left"]
+position = Vector2(312.0, 172.0)
+centered = false
+texture = ExtResource("tx_left_tea4")
+visible = false
+metadata/role = "flavor"
+metadata/original_y = 172
+metadata/anchor_world = Vector2(321, 195)
+metadata/value = 4
+
+[node name="left_tea5" type="Sprite2D" parent="Left"]
+position = Vector2(312.0, 172.0)
+centered = false
+texture = ExtResource("tx_left_tea5")
+visible = false
+metadata/role = "flavor"
+metadata/original_y = 172
+metadata/anchor_world = Vector2(321, 195)
+metadata/value = 5
+
+[node name="left_extra0" type="Sprite2D" parent="Left"]
+position = Vector2(314.0, 190.0)
+centered = false
+texture = ExtResource("tx_left_extra0")
+metadata/role = "extra"
+metadata/original_y = 190
+metadata/anchor_world = Vector2(321, 195)
+metadata/value = 0
+
+[node name="left_extra1" type="Sprite2D" parent="Left"]
+position = Vector2(316.0, 189.0)
+centered = false
+texture = ExtResource("tx_left_extra1")
+visible = false
+metadata/role = "extra"
+metadata/original_y = 189
+metadata/anchor_world = Vector2(321, 195)
+metadata/value = 1
+
+[node name="left_extra2" type="Sprite2D" parent="Left"]
+position = Vector2(315.0, 190.0)
+centered = false
+texture = ExtResource("tx_left_extra2")
+visible = false
+metadata/role = "extra"
+metadata/original_y = 190
+metadata/anchor_world = Vector2(321, 195)
+metadata/value = 2
+
+[node name="left_extra3" type="Sprite2D" parent="Left"]
+position = Vector2(315.0, 189.0)
+centered = false
+texture = ExtResource("tx_left_extra3")
+visible = false
+metadata/role = "extra"
+metadata/original_y = 189
+metadata/anchor_world = Vector2(321, 195)
+metadata/value = 3
+
+[node name="left_glint" type="Sprite2D" parent="Left"]
+position = Vector2(311.0, 169.0)
+centered = false
+texture = ExtResource("tx_left_glint")
+metadata/role = "vessel"
+metadata/original_y = 169
+metadata/anchor_world = Vector2(321, 195)
+
+[node name="left_ice" type="Sprite2D" parent="Left"]
+position = Vector2(314.0, 172.0)
+centered = false
+texture = ExtResource("tx_left_ice")
+metadata/role = "temperature"
+metadata/original_y = 172
+metadata/anchor_world = Vector2(321, 195)
+metadata/value = "cold"
+
+[node name="left_steam" type="Sprite2D" parent="Left"]
+position = Vector2(315.0, 155.0)
+centered = false
+texture = ExtResource("tx_left_steam")
+visible = false
+metadata/role = "temperature"
+metadata/original_y = 155
+metadata/anchor_world = Vector2(321, 195)
+metadata/value = "hot"
+
+[node name="Right" type="Node2D" parent="."]
+
+[node name="right_pad" type="Sprite2D" parent="Right"]
+position = Vector2(333.0, 178.0)
+centered = false
+texture = ExtResource("tx_right_pad")
+metadata/role = "pad"
+metadata/original_y = 178
+metadata/anchor_world = Vector2(347, 183)
+
+[node name="right_shade" type="Sprite2D" parent="Right"]
+position = Vector2(330.0, 177.0)
+centered = false
+texture = ExtResource("tx_right_shade")
+metadata/role = "vessel"
+metadata/original_y = 177
+metadata/anchor_world = Vector2(347, 183)
+
+[node name="right_shell" type="Sprite2D" parent="Right"]
+position = Vector2(337.0, 157.0)
+centered = false
+texture = ExtResource("tx_right_shell")
+metadata/role = "vessel"
+metadata/original_y = 157
+metadata/anchor_world = Vector2(347, 183)
+
+[node name="right_tea0" type="Sprite2D" parent="Right"]
+position = Vector2(338.0, 160.0)
+centered = false
+texture = ExtResource("tx_right_tea0")
+visible = false
+metadata/role = "flavor"
+metadata/original_y = 160
+metadata/anchor_world = Vector2(347, 183)
+metadata/value = 0
+
+[node name="right_tea1" type="Sprite2D" parent="Right"]
+position = Vector2(338.0, 160.0)
+centered = false
+texture = ExtResource("tx_right_tea1")
+visible = false
+metadata/role = "flavor"
+metadata/original_y = 160
+metadata/anchor_world = Vector2(347, 183)
+metadata/value = 1
+
+[node name="right_tea2" type="Sprite2D" parent="Right"]
+position = Vector2(338.0, 160.0)
+centered = false
+texture = ExtResource("tx_right_tea2")
+visible = false
+metadata/role = "flavor"
+metadata/original_y = 160
+metadata/anchor_world = Vector2(347, 183)
+metadata/value = 2
+
+[node name="right_tea3" type="Sprite2D" parent="Right"]
+position = Vector2(338.0, 160.0)
+centered = false
+texture = ExtResource("tx_right_tea3")
+visible = false
+metadata/role = "flavor"
+metadata/original_y = 160
+metadata/anchor_world = Vector2(347, 183)
+metadata/value = 3
+
+[node name="right_tea4" type="Sprite2D" parent="Right"]
+position = Vector2(338.0, 160.0)
+centered = false
+texture = ExtResource("tx_right_tea4")
+metadata/role = "flavor"
+metadata/original_y = 160
+metadata/anchor_world = Vector2(347, 183)
+metadata/value = 4
+
+[node name="right_tea5" type="Sprite2D" parent="Right"]
+position = Vector2(338.0, 160.0)
+centered = false
+texture = ExtResource("tx_right_tea5")
+visible = false
+metadata/role = "flavor"
+metadata/original_y = 160
+metadata/anchor_world = Vector2(347, 183)
+metadata/value = 5
+
+[node name="right_extra0" type="Sprite2D" parent="Right"]
+position = Vector2(340.0, 178.0)
+centered = false
+texture = ExtResource("tx_right_extra0")
+visible = false
+metadata/role = "extra"
+metadata/original_y = 178
+metadata/anchor_world = Vector2(347, 183)
+metadata/value = 0
+
+[node name="right_extra1" type="Sprite2D" parent="Right"]
+position = Vector2(342.0, 177.0)
+centered = false
+texture = ExtResource("tx_right_extra1")
+visible = false
+metadata/role = "extra"
+metadata/original_y = 177
+metadata/anchor_world = Vector2(347, 183)
+metadata/value = 1
+
+[node name="right_extra2" type="Sprite2D" parent="Right"]
+position = Vector2(341.0, 178.0)
+centered = false
+texture = ExtResource("tx_right_extra2")
+visible = false
+metadata/role = "extra"
+metadata/original_y = 178
+metadata/anchor_world = Vector2(347, 183)
+metadata/value = 2
+
+[node name="right_extra3" type="Sprite2D" parent="Right"]
+position = Vector2(341.0, 177.0)
+centered = false
+texture = ExtResource("tx_right_extra3")
+metadata/role = "extra"
+metadata/original_y = 177
+metadata/anchor_world = Vector2(347, 183)
+metadata/value = 3
+
+[node name="right_glint" type="Sprite2D" parent="Right"]
+position = Vector2(337.0, 157.0)
+centered = false
+texture = ExtResource("tx_right_glint")
+metadata/role = "vessel"
+metadata/original_y = 157
+metadata/anchor_world = Vector2(347, 183)
+
+[node name="right_ice" type="Sprite2D" parent="Right"]
+position = Vector2(340.0, 160.0)
+centered = false
+texture = ExtResource("tx_right_ice")
+visible = false
+metadata/role = "temperature"
+metadata/original_y = 160
+metadata/anchor_world = Vector2(347, 183)
+metadata/value = "cold"
+
+[node name="right_steam" type="Sprite2D" parent="Right"]
+position = Vector2(341.0, 143.0)
+centered = false
+texture = ExtResource("tx_right_steam")
+metadata/role = "temperature"
+metadata/original_y = 143
+metadata/anchor_world = Vector2(347, 183)
+metadata/value = "hot"

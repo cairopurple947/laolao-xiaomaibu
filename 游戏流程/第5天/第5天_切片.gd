@@ -12,8 +12,8 @@ const FUSION := "res://素材和底层/字体/fusion.woff2"
 const SndScript := preload("res://游戏流程/第1天/第1天_声音.gd")
 
 const DAY_LEN := 150.0
-const HANDS := 4
-const SPEED := 150.0
+var hand_limit := 4
+var walk_speed := 150.0
 const KID_SPEED := 95.0
 const STRIDE := 30.0          # 我一步走多远（像素）
 const KID_STRIDE := 24.0
@@ -48,7 +48,7 @@ const NOODLE_STAND := Vector2(276.0, 181.1)  # 我在柜台后泡面的位置
 const CAT_AT := Vector2(210.0, 314.0)
 # 泡面的规矩（照网页版 shift.js 的 RULE）
 const BOWL_N := 2                            # 能同时泡 2 碗
-const R_WATER := 3                           # 一壶水冲 3 碗
+var water_limit := 3                           # 一壶水冲 3 碗
 const R_STEEP := 7.0                         # 泡 7 秒好
 const R_SOGGY := 8.0                         # 泡好后 8 秒不端就坨
 const R_BOIL := 6.0                          # 烧一壶 6 秒
@@ -176,7 +176,7 @@ var cat_next := 34.0         # 下一只花猫几秒后溜进来
 var cat_t := 0.0             # 花猫还要待几秒
 # 第3天：泡面（2 个碗）＋暖壶
 var bowls: Array = [null, null]       # 每个碗：{state, t, owner, item, word, claimed, what}
-var kettle := {"water": R_WATER, "boiling": 0.0, "word": {}, "claimed": false}  # 暖壶：还能冲几碗
+var kettle := {"water": water_limit, "boiling": 0.0, "word": {}, "claimed": false}  # 暖壶：还能冲几碗
 var soggy_n := 0                      # 泡坨了几碗
 
 var served := 0
@@ -219,6 +219,13 @@ var shots_done := {}
 func _ready() -> void:
 	GameLedger.ensure_standalone_mock(5, 480, 7)
 	pos = Vector2(HOME_X, foot_y(HOME_X))
+	if GameLedger.has_upgrade("shoes"):
+		walk_speed *= 1.2
+	if GameLedger.has_upgrade("notebook"):
+		hand_limit += 1
+	if GameLedger.has_upgrade("flask"):
+		water_limit += 1
+		kettle.water = water_limit
 	if GameLedger.has_upgrade("watch"):
 		flip_window += 3.0
 		ready_window += 3.0
@@ -505,7 +512,8 @@ func _timeline(dt: float) -> void:
 		_spawn({"cats": ["noodle"], "pat": 70.0, "story": "noodle", "spr": 4})
 	if _once("grill", t >= 18.0) and _free_slot() >= 0:
 		_spawn({"cats": ["sausage"], "pat": 65.0, "story": "grill", "spr": 4})
-	if _once("card_kid", t >= 30.0) and _free_slot() >= 0:
+	if t >= 30.0 and not ev.has("card_kid") and _free_slot() >= 0:
+		ev["card_kid"] = true
 		_spawn({"cats": ["gan"], "pat": 50.0, "story": "card", "spr": 2})
 	if _once("math", t >= 46.0) and _free_slot() >= 0:
 		_spawn({"cats": ["latiao"], "pat": 80.0, "story": "math", "spr": 3})
@@ -682,6 +690,12 @@ func _kids_tick(dt: float) -> void:
 					snd.play("huff")
 				if k.pat <= 0.0:
 					missed += 1
+					if k.story == "card":
+						# 漏单不算营业额，但小孩会拆自己带的面，不让剧情跟着漏掉。
+						k.phase = "linger"
+						k.goal = LINGER
+						_float("书包里还有一包！", k.pos + Vector2(0, -110), "small")
+						continue
 					_float("等不及，走了", Vector2(k.pos.x, kid_top(k) - 8), "bad")
 					snd.play("leave")
 					_leave(k, false)
@@ -916,7 +930,7 @@ func _tasks_tick(dt: float) -> void:
 		else:
 			if absf(d.x) > 0.5:
 				facing = 1 if d.x < 0.0 else -1
-			var mv := minf(dist, SPEED * dt)
+			var mv := minf(dist, walk_speed * dt)
 			pos += d / dist * mv
 			step_phase += mv / STRIDE
 	else:
@@ -946,7 +960,7 @@ func _complete(id: String) -> void:
 	elif id.begins_with("grill:"):
 		_grill_step(int(id.substr(6)))
 	elif id.begins_with("bowl:"):
-		_serve_bowl(int(id.substr(6)))
+		_serve_bowl(id.trim_prefix("bowl:").to_int())
 	elif id == "kettle":
 		_boil()
 	elif id == "ganmao":
@@ -1203,7 +1217,7 @@ func _cook_tick(dt: float) -> void:
 		kettle.boiling = maxf(0.0, float(kettle.boiling) - dt)
 		if float(kettle.boiling) <= 0.0:
 			kettle.boiling = 0.0
-			kettle.water = R_WATER
+			kettle.water = water_limit
 			snd.play("pop")
 			_float("水开了", NOODLE_AT + Vector2(0, -30), "small")
 	_adopt()
@@ -1270,7 +1284,7 @@ func _adopt() -> void:
 
 # ---------- 挂在东西上的字 ----------
 func _sync() -> void:
-	var full := tasks.size() >= HANDS
+	var full := tasks.size() >= hand_limit
 	var live := {}
 	# 货架、烤肠机上的字：有人要，或者还能备货，才挂着；没人要了摘下来收着（下回还是这句）
 	var shelves: Array[String] = CATS.duplicate()
@@ -1528,7 +1542,7 @@ func _math_key(digit: int) -> void:
 		if digit == k.math_a + k.math_b:
 			k.understood = true
 			snd.word_done(0)
-			_float("算对啦！明天来奶茶店看店！", Vector2(k.pos.x, kid_top(k) - 10), "gold")
+			_float("算对啦，小掌柜！", Vector2(k.pos.x, kid_top(k) - 10), "gold")
 			_sync()
 		else:
 			k.math_a = randi_range(2, 4)
@@ -1639,7 +1653,7 @@ func _finish() -> void:
 			stars += 1
 	var share := int(round(sales * 0.2))
 	var total := 30 + share + bottles_collected
-	var acc := 1.0 if hits + misses == 0 else float(hits) / float(hits + misses)
+	var acc := 0.0 if hits + misses == 0 else float(hits) / float(hits + misses)
 	result = {"money": money, "stars": stars, "share": share, "total": total, "acc": acc,
 		"stocked": stocked, "lit": 0, "sounded": false}
 	GameLedger.cash_jiao += total
@@ -2073,9 +2087,9 @@ func _draw_noodle_station(c: Node2D) -> void:
 	c.draw_rect(Rect2(b.x - 14, b.y - 33, 10, 6), Color("#e0b880"))
 	c.draw_rect(Rect2(b.x - 16, b.y - 28, 14, 28), Color("#5a1a10"), false, 1.0)
 	# 水位：3 格小窗（烧水中三格都亮，冒白汽）
-	for i in R_WATER:
-		var on := i < int(kettle.water) or float(kettle.boiling) > 0.0 or int(kettle.water) <= 0
-		c.draw_rect(Rect2(b.x - 14 + i * 4, b.y - 20, 3, 5), Color("#f0d8a0") if on else Color(0.3, 0.12, 0.08, 0.8))
+	for i in water_limit:
+		var on := i < int(kettle.water) or float(kettle.boiling) > 0.0
+		c.draw_rect(Rect2(b.x - 14 + i * 3, b.y - 20, 2, 5), Color("#f0d8a0") if on else Color(0.3, 0.12, 0.08, 0.8))
 	if float(kettle.boiling) > 0.0:
 		for i in 3:
 			var bb := fmod(real_t * 9.0 + i * 1.7, 2.0)
@@ -2367,10 +2381,10 @@ func _draw_hud() -> void:
 	c.draw_line(Vector2(11, y + 27), Vector2(11 + 134 * clampf(t / DAY_LEN, 0, 1), y + 27), C_GOLD, 2.0)
 	# 中：手上的事
 	c.draw_string(f_hei_b, Vector2(158, y + 13), "手上", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color("#e8c890"))
-	for i in HANDS:
+	for i in hand_limit:
 		var r := Rect2(182 + i * 62, y + 2, 58, 14)
 		var bg := Color(0, 0, 0, 0.35)
-		if full_flash > 0.0 and tasks.size() >= HANDS:
+		if full_flash > 0.0 and tasks.size() >= hand_limit:
 			bg = Color(0.75, 0.12, 0.1, 0.8)
 		elif i == 0 and not tasks.is_empty():
 			bg = Color("#8a3a1a")
@@ -2695,4 +2709,4 @@ func _shot_check() -> void:
 func _snap(name: String) -> void:
 	await RenderingServer.frame_post_draw
 	var img := get_viewport().get_texture().get_image()
-	img.save_png("C:/Users/youziye/AppData/Local/Temp/d5_%s.png" % name)
+	img.save_png("user://d5_%s.png" % name)

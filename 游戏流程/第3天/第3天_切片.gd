@@ -14,8 +14,9 @@ const FUSION := "res://素材和底层/字体/fusion.woff2"
 const SndScript := preload("res://游戏流程/第1天/第1天_声音.gd")
 
 const DAY_LEN := 150.0
-const HANDS := 4
-const SPEED := 150.0
+var stall := preload("res://素材和底层/脚本/自营摊.gd").new()
+var hand_limit := 4
+var walk_speed := 150.0
 const KID_SPEED := 95.0
 const STRIDE := 30.0          # 我一步走多远（像素）
 const KID_STRIDE := 24.0
@@ -50,7 +51,7 @@ const NOODLE_STAND := Vector2(276.0, 181.1)  # 我在柜台后泡面的位置
 const CAT_AT := Vector2(210.0, 314.0)
 # 泡面的规矩（照网页版 shift.js 的 RULE）
 const BOWL_N := 2                            # 能同时泡 2 碗
-const R_WATER := 3                           # 一壶水冲 3 碗
+var water_limit := 3                           # 一壶水冲 3 碗
 const R_STEEP := 7.0                         # 泡 7 秒好
 const R_SOGGY := 8.0                         # 泡好后 8 秒不端就坨
 const R_BOIL := 6.0                          # 烧一壶 6 秒
@@ -178,7 +179,7 @@ var cat_next := 34.0         # 下一只花猫几秒后溜进来
 var cat_t := 0.0             # 花猫还要待几秒
 # 第3天：泡面（2 个碗）＋暖壶
 var bowls: Array = [null, null]       # 每个碗：{state, t, owner, item, word, claimed, what}
-var kettle := {"water": R_WATER, "boiling": 0.0, "word": {}, "claimed": false}  # 暖壶：还能冲几碗
+var kettle := {"water": water_limit, "boiling": 0.0, "word": {}, "claimed": false}  # 暖壶：还能冲几碗
 var soggy_n := 0                      # 泡坨了几碗
 
 var served := 0
@@ -221,6 +222,13 @@ var shots_done := {}
 func _ready() -> void:
 	GameLedger.ensure_standalone_mock(3, 160, 2)
 	pos = Vector2(HOME_X, foot_y(HOME_X))
+	if GameLedger.has_upgrade("shoes"):
+		walk_speed *= 1.2
+	if GameLedger.has_upgrade("notebook"):
+		hand_limit += 1
+	if GameLedger.has_upgrade("flask"):
+		water_limit += 1
+		kettle.water = water_limit
 	if GameLedger.has_upgrade("watch"):
 		flip_window += 3.0
 		ready_window += 3.0
@@ -505,7 +513,8 @@ func _timeline(dt: float) -> void:
 		_spawn({"cats": ["noodle"], "pat": 70.0, "story": "noodle", "spr": 4})
 	if _once("grill", t >= 18.0) and _free_slot() >= 0:
 		_spawn({"cats": ["sausage"], "pat": 65.0, "story": "grill", "spr": 4})
-	if _once("card_kid", t >= 30.0) and _free_slot() >= 0:
+	if t >= 30.0 and not ev.has("card_kid") and _free_slot() >= 0:
+		ev["card_kid"] = true
 		_spawn({"cats": ["gan"], "pat": 50.0, "story": "card", "spr": 2})
 	if _once("math", t >= 46.0) and _free_slot() >= 0:
 		_spawn({"cats": ["latiao"], "pat": 80.0, "story": "math", "spr": 3})
@@ -682,6 +691,12 @@ func _kids_tick(dt: float) -> void:
 					snd.play("huff")
 				if k.pat <= 0.0:
 					missed += 1
+					if k.story == "card":
+						# 漏单不算营业额，但小孩会拆自己带的面，不让剧情跟着漏掉。
+						k.phase = "linger"
+						k.goal = LINGER
+						_float("书包里还有一包！", k.pos + Vector2(0, -110), "small")
+						continue
 					_float("等不及，走了", Vector2(k.pos.x, kid_top(k) - 8), "bad")
 					snd.play("leave")
 					_leave(k, false)
@@ -697,6 +712,9 @@ func _kids_tick(dt: float) -> void:
 					if not bottle_taught:
 						bottle_taught = true
 						_say("bottle", "姥姥", "喝完的空瓶搁筐上了，敲「回收」就地收进空瓶筐，一个退一毛。", tex_grandma, "好嘞", "hao lei")
+			"stall":
+				if _walk_kid(k, dt) and stall.tick(dt):
+					_leave(k, true)
 			"linger":
 				if k.pos.distance_to(k.goal) > 1.0:
 					_walk_kid(k, dt)
@@ -784,7 +802,7 @@ func _self_serve(k: Dictionary) -> void:
 
 
 func _kid_moving(k: Dictionary) -> bool:
-	return k.phase in ["in", "out", "linger"] and k.pos.distance_to(k.goal) > 0.5
+	return k.phase in ["in", "out", "linger", "stall"] and k.pos.distance_to(k.goal) > 0.5
 
 
 # 停下来时把这一步走完，脚落了地再站住
@@ -849,7 +867,7 @@ func _paid_check(k: Dictionary) -> void:
 	elif k.story == "deaf":
 		_float("他竖起大拇指", Vector2(k.pos.x, kid_top(k) - 26), "gold")
 		_leave(k, true)
-	else:
+	elif k.story != "" or not stall.invite(k, t):
 		_leave(k, true)
 
 
@@ -916,7 +934,7 @@ func _tasks_tick(dt: float) -> void:
 		else:
 			if absf(d.x) > 0.5:
 				facing = 1 if d.x < 0.0 else -1
-			var mv := minf(dist, SPEED * dt)
+			var mv := minf(dist, walk_speed * dt)
 			pos += d / dist * mv
 			step_phase += mv / STRIDE
 	else:
@@ -941,12 +959,18 @@ func _complete(id: String) -> void:
 	ghosts.append({"t": tg.t, "pos": _tag_anchor(id), "age": 0.0})
 	buffer = ""
 	snd.word_done(combo)
-	if id.begins_with("shelf:"):
+	if id == "stall":
+		var buyer := stall.customer
+		var msg := stall.sell()
+		_leave(buyer, true)
+		_float(msg, Vector2(517, 172), "gold", false)
+		snd.play("coin")
+	elif id.begins_with("shelf:"):
 		_fetch(id.substr(6))
 	elif id.begins_with("grill:"):
 		_grill_step(int(id.substr(6)))
 	elif id.begins_with("bowl:"):
-		_serve_bowl(int(id.substr(6)))
+		_serve_bowl(id.trim_prefix("bowl:").to_int())
 	elif id == "kettle":
 		_boil()
 	elif id == "ganmao":
@@ -1203,7 +1227,7 @@ func _cook_tick(dt: float) -> void:
 		kettle.boiling = maxf(0.0, float(kettle.boiling) - dt)
 		if float(kettle.boiling) <= 0.0:
 			kettle.boiling = 0.0
-			kettle.water = R_WATER
+			kettle.water = water_limit
 			snd.play("pop")
 			_float("水开了", NOODLE_AT + Vector2(0, -30), "small")
 	_adopt()
@@ -1270,7 +1294,7 @@ func _adopt() -> void:
 
 # ---------- 挂在东西上的字 ----------
 func _sync() -> void:
-	var full := tasks.size() >= HANDS
+	var full := tasks.size() >= hand_limit
 	var live := {}
 	# 货架、烤肠机上的字：有人要，或者还能备货，才挂着；没人要了摘下来收着（下回还是这句）
 	var shelves: Array[String] = CATS.duplicate()
@@ -1354,6 +1378,7 @@ func _sync() -> void:
 		live["kettle"] = _target(wk.t, wk.p, "暖壶没水了", full, "手上满了")
 	if cat_active:
 		live["ganmao"] = _target("赶猫", "gan mao", "花猫进店", full, "手上满了")
+	stall.offer(live)
 	targets = live
 	_row_layout()
 	if buffer != "":
@@ -1372,7 +1397,7 @@ func _target(text: String, pinyin: String, what: String, disabled: bool, why: St
 
 # 现在挂着的所有字（挑新词时避开跟它们撞开头）
 func _live_codes() -> Array[String]:
-	var out: Array[String] = ["qishui", "qizi", "huishou", "ganmao"]
+	var out: Array[String] = ["chou", "xiaoqi", "qishui", "qizi", "huishou", "ganmao"]
 	for c in station:
 		out.append(WordData.strip_spaces(station[c].p))
 	for s in grill:
@@ -1461,6 +1486,8 @@ func _row_layout() -> void:
 
 
 func _tag_anchor(id: String) -> Vector2:
+	if id == "stall":
+		return stall.PIN
 	if id == "qizi":
 		return scr(feet() + Vector2(0, -big(tex_me).y - 6))
 	if tag_at.has(id):
@@ -1630,21 +1657,22 @@ func _finish() -> void:
 	talk = {}
 	snd.set_music(false)
 	snd.play("timeout")
-	var money := sales + bottles_collected
+	var money := sales + bottles_collected + stall.earned
 	var stars := 0
 	for s in STARS:
 		if money >= s:
 			stars += 1
 	var share := int(round(sales * 0.2))
-	var total := 30 + share + bottles_collected
-	var acc := 1.0 if hits + misses == 0 else float(hits) / float(hits + misses)
+	var wages := 30 + share + bottles_collected
+	var total := wages + stall.earned
+	var acc := 0.0 if hits + misses == 0 else float(hits) / float(hits + misses)
 	result = {"money": money, "stars": stars, "share": share, "total": total, "acc": acc,
 		"stocked": stocked, "lit": 0, "sounded": false}
-	GameLedger.cash_jiao += total
+	GameLedger.cash_jiao += wages  # 自营收入在成交时已经入账
 	GameLedger.current_day = 3
 	GameLedger.last_day_summary = {
 		"day": 3, "served": served, "missed": missed, "sales_jiao": sales, "wage_jiao": 30,
-		"share_jiao": share, "stocked": stocked, "total_jiao": total,
+		"share_jiao": share, "self_jiao": stall.earned, "stocked": stocked, "total_jiao": total,
 		"accuracy": acc, "max_combo": max_combo, "stars": stars,
 	}
 	result_t = 0.0
@@ -1720,7 +1748,7 @@ func _fx_tick(dt: float) -> void:
 	err_t = maxf(0.0, err_t - dt)
 	full_flash = maxf(0.0, full_flash - dt)
 	why_cd -= dt
-	var money := sales + bottles_collected
+	var money := sales + bottles_collected + stall.earned
 	if money_shown < money:
 		money_shown = minf(money, money_shown + ceilf((money - money_shown) / 6.0))
 
@@ -2066,9 +2094,9 @@ func _draw_noodle_station(c: Node2D) -> void:
 	c.draw_rect(Rect2(b.x - 14, b.y - 33, 10, 6), Color("#e0b880"))
 	c.draw_rect(Rect2(b.x - 16, b.y - 28, 14, 28), Color("#5a1a10"), false, 1.0)
 	# 水位：3 格小窗（烧水中三格都亮，冒白汽）
-	for i in R_WATER:
-		var on := i < int(kettle.water) or float(kettle.boiling) > 0.0 or int(kettle.water) <= 0
-		c.draw_rect(Rect2(b.x - 14 + i * 4, b.y - 20, 3, 5), Color("#f0d8a0") if on else Color(0.3, 0.12, 0.08, 0.8))
+	for i in water_limit:
+		var on := i < int(kettle.water) or float(kettle.boiling) > 0.0
+		c.draw_rect(Rect2(b.x - 14 + i * 3, b.y - 20, 2, 5), Color("#f0d8a0") if on else Color(0.3, 0.12, 0.08, 0.8))
 	if float(kettle.boiling) > 0.0:
 		for i in 3:
 			var bb := fmod(real_t * 9.0 + i * 1.7, 2.0)
@@ -2360,10 +2388,10 @@ func _draw_hud() -> void:
 	c.draw_line(Vector2(11, y + 27), Vector2(11 + 134 * clampf(t / DAY_LEN, 0, 1), y + 27), C_GOLD, 2.0)
 	# 中：手上的事
 	c.draw_string(f_hei_b, Vector2(158, y + 13), "手上", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color("#e8c890"))
-	for i in HANDS:
+	for i in hand_limit:
 		var r := Rect2(182 + i * 62, y + 2, 58, 14)
 		var bg := Color(0, 0, 0, 0.35)
-		if full_flash > 0.0 and tasks.size() >= HANDS:
+		if full_flash > 0.0 and tasks.size() >= hand_limit:
 			bg = Color(0.75, 0.12, 0.1, 0.8)
 		elif i == 0 and not tasks.is_empty():
 			bg = Color("#8a3a1a")
@@ -2563,7 +2591,7 @@ func _draw_result(c: Node2D) -> void:
 		c.draw_string(f_hei, Vector2(sx, sy), stats[i][0], HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#8a6a4a"))
 		c.draw_string(f_hei_b, Vector2(sx, sy + 17), stats[i][1], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color("#3a2414"))
 	c.draw_line(Vector2(r.position.x + 24, r.position.y + 226), Vector2(r.end.x - 24, r.position.y + 226), Color("#c8a878"), 1.0)
-	c.draw_string(f_hei_b, Vector2(r.position.x, r.position.y + 246), "存钱罐 +%s（工钱 3元 + 卖的两成）" % yuan(result.total), HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 12, C_INK)
+	c.draw_string(f_hei_b, Vector2(r.position.x, r.position.y + 246), "存钱罐 +%s（工钱 3元 + 两成 %s + 自营 %s）" % [yuan(result.total), yuan(result.share), yuan(stall.earned)], HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 12, C_INK)
 	if result_t > 2.4 and fmod(real_t, 1.0) < 0.65:
 		c.draw_string(f_hei_b, Vector2(r.position.x, r.end.y - 12), "按 空格 收摊回家", HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 13, C_RED)
 
@@ -2625,6 +2653,8 @@ func _bot_tick(dt: float) -> void:
 			if String(id).begins_with("bowl:") and not targets[id].disabled:
 				goal = id
 				break
+	if goal == "" and targets.has("stall"):
+		goal = "stall"
 	if goal == "":
 		var best := -1.0
 		for id in targets:
@@ -2688,4 +2718,4 @@ func _shot_check() -> void:
 func _snap(name: String) -> void:
 	await RenderingServer.frame_post_draw
 	var img := get_viewport().get_texture().get_image()
-	img.save_png("C:/Users/youziye/AppData/Local/Temp/d3_%s.png" % name)
+	img.save_png("user://d3_%s.png" % name)

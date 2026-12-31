@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scripts/母版回归/第4天/第4天_奶茶店代班.tscn" id="1_tea"]
+
+[node name="第4天_白天" instance=ExtResource("1_tea")]

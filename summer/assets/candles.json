@@ -1,0 +1,41 @@
+[
+  {
+    "anchor": [
+      182,
+      38
+    ],
+    "wick": 15,
+    "supported": 47,
+    "glass": [
+      355,
+      171
+    ],
+    "free": true
+  },
+  {
+    "anchor": [
+      96,
+      75
+    ],
+    "wick": 12,
+    "supported": 47,
+    "glass": [
+      269,
+      208
+    ],
+    "free": true
+  },
+  {
+    "anchor": [
+      239,
+      14
+    ],
+    "wick": 14,
+    "supported": 47,
+    "glass": [
+      412,
+      147
+    ],
+    "free": true
+  }
+]

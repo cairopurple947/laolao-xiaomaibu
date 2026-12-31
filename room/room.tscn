@@ -1,0 +1,123 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Script" path="res://room/room.gd" id="1_root"]
+[ext_resource type="Shader" path="res://room/daylight.gdshader" id="2_sun"]
+[ext_resource type="Texture2D" path="res://room/assets/street.png" id="t_street"]
+[ext_resource type="Texture2D" path="res://room/assets/canopy.png" id="t_canopy"]
+[ext_resource type="Texture2D" path="res://room/assets/door_open.png" id="t_door_open"]
+[ext_resource type="Texture2D" path="res://room/assets/door_light.png" id="t_door_light"]
+[ext_resource type="Texture2D" path="res://room/assets/door_closed.png" id="t_door_closed"]
+[ext_resource type="Texture2D" path="res://room/assets/tiles.png" id="t_tiles"]
+[ext_resource type="Texture2D" path="res://room/assets/west_wall.png" id="t_west_wall"]
+[ext_resource type="Texture2D" path="res://room/assets/east_wall.png" id="t_east_wall"]
+[ext_resource type="Texture2D" path="res://room/assets/blue_dado.png" id="t_blue_dado"]
+[ext_resource type="Texture2D" path="res://room/assets/kick.png" id="t_kick"]
+[ext_resource type="Texture2D" path="res://room/assets/occlusion.png" id="t_occlusion"]
+[ext_resource type="Texture2D" path="res://room/assets/bounce.png" id="t_bounce"]
+[ext_resource type="Texture2D" path="res://room/assets/beam.png" id="t_beam"]
+[ext_resource type="Texture2D" path="res://room/assets/leaves.png" id="t_leaves"]
+[ext_resource type="Texture2D" path="res://room/assets/sill.png" id="t_sill"]
+[ext_resource type="Texture2D" path="res://room/assets/casing.png" id="t_casing"]
+[ext_resource type="Texture2D" path="res://room/assets/casing_glow.png" id="t_casing_glow"]
+[ext_resource type="Texture2D" path="res://room/assets/layout.png" id="t_layout"]
+
+[sub_resource type="CanvasItemMaterial" id="Add"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="ShaderMaterial" id="Light"]
+shader = ExtResource("2_sun")
+shader_parameter/leaf_mask = ExtResource("t_leaves")
+shader_parameter/show_leaf_shadow = true
+
+[node name="EmptyShop" type="Node2D"]
+script = ExtResource("1_root")
+texture_filter = 1
+
+[node name="Street" type="Node2D" parent="."]
+
+[node name="门外街道" type="Sprite2D" parent="Street"]
+texture = ExtResource("t_street")
+centered = false
+
+[node name="门外树冠" type="Sprite2D" parent="Street"]
+texture = ExtResource("t_canopy")
+centered = false
+
+[node name="Door" type="Node2D" parent="."]
+
+[node name="外开木门" type="Sprite2D" parent="Door"]
+texture = ExtResource("t_door_open")
+centered = false
+
+[node name="木门受光" type="Sprite2D" parent="Door"]
+texture = ExtResource("t_door_light")
+centered = false
+material = SubResource("Add")
+
+[node name="合拢木门" type="Sprite2D" parent="Door"]
+texture = ExtResource("t_door_closed")
+centered = false
+visible = false
+
+[node name="Floor" type="Node2D" parent="."]
+
+[node name="陶土地砖" type="Sprite2D" parent="Floor"]
+texture = ExtResource("t_tiles")
+centered = false
+
+[node name="Plaster" type="Node2D" parent="."]
+
+[node name="后墙" type="Sprite2D" parent="Plaster"]
+texture = ExtResource("t_west_wall")
+centered = false
+
+[node name="门侧墙" type="Sprite2D" parent="Plaster"]
+texture = ExtResource("t_east_wall")
+centered = false
+
+[node name="蓝灰墙裙" type="Sprite2D" parent="Plaster"]
+texture = ExtResource("t_blue_dado")
+centered = false
+
+[node name="踢脚线" type="Sprite2D" parent="Plaster"]
+texture = ExtResource("t_kick")
+centered = false
+
+[node name="Lighting" type="Node2D" parent="."]
+
+[node name="墙角遮光" type="Sprite2D" parent="Lighting"]
+texture = ExtResource("t_occlusion")
+centered = false
+
+[node name="室内反光" type="Sprite2D" parent="Lighting"]
+texture = ExtResource("t_bounce")
+centered = false
+material = SubResource("Add")
+
+[node name="门口阳光" type="Sprite2D" parent="Lighting"]
+texture = ExtResource("t_beam")
+centered = false
+material = SubResource("Light")
+
+[node name="Joinery" type="Node2D" parent="."]
+
+[node name="石门槛" type="Sprite2D" parent="Joinery"]
+texture = ExtResource("t_sill")
+centered = false
+
+[node name="木门框" type="Sprite2D" parent="Joinery"]
+texture = ExtResource("t_casing")
+centered = false
+
+[node name="门框受光" type="Sprite2D" parent="Joinery"]
+texture = ExtResource("t_casing_glow")
+centered = false
+material = SubResource("Add")
+
+[node name="Plan" type="Node2D" parent="."]
+visible = false
+
+[node name="家具占地" type="Sprite2D" parent="Plan"]
+texture = ExtResource("t_layout")
+centered = false

@@ -17,7 +17,10 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 config/name="姥姥的小卖部"
 config/description="2008年暑假千禧怀旧打字经营游戏（Godot 4 分天场景版）"
 run/main_scene="res://游戏流程/00_开场剧情_留空可编辑.tscn"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="SummerShop_SevenDays"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://summer/assets/ui5.png"
 
 [autoload]
 
@@ -41,3 +44,4 @@ theme/default_font_size=12
 textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true

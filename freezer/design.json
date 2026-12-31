@@ -1,0 +1,571 @@
+{
+  "origin": [
+    458.84000000000003,
+    153.96
+  ],
+  "bounds": [
+    0.12,
+    0.7,
+    1.1,
+    2.12
+  ],
+  "extent_z": 46,
+  "slide": [
+    28,
+    12
+  ],
+  "pieces": [
+    {
+      "key": "contact",
+      "kind": "shadow",
+      "style": "*",
+      "side": "",
+      "xy": [
+        377,
+        105
+      ],
+      "size": [
+        124,
+        56
+      ]
+    },
+    {
+      "key": "feet",
+      "kind": "feet",
+      "style": "*",
+      "side": "",
+      "xy": [
+        400,
+        105
+      ],
+      "size": [
+        99,
+        47
+      ]
+    },
+    {
+      "key": "A_shell",
+      "kind": "shell",
+      "style": "A",
+      "side": "",
+      "xy": [
+        399,
+        86
+      ],
+      "size": [
+        101,
+        65
+      ]
+    },
+    {
+      "key": "A_lip",
+      "kind": "lip",
+      "style": "A",
+      "side": "",
+      "xy": [
+        399,
+        66
+      ],
+      "size": [
+        101,
+        48
+      ]
+    },
+    {
+      "key": "A_label",
+      "kind": "label",
+      "style": "A",
+      "side": "",
+      "xy": [
+        403,
+        94
+      ],
+      "size": [
+        16,
+        13
+      ]
+    },
+    {
+      "key": "B_shell",
+      "kind": "shell",
+      "style": "B",
+      "side": "",
+      "xy": [
+        399,
+        86
+      ],
+      "size": [
+        101,
+        65
+      ]
+    },
+    {
+      "key": "B_lip",
+      "kind": "lip",
+      "style": "B",
+      "side": "",
+      "xy": [
+        399,
+        66
+      ],
+      "size": [
+        101,
+        48
+      ]
+    },
+    {
+      "key": "B_label",
+      "kind": "label",
+      "style": "B",
+      "side": "",
+      "xy": [
+        401,
+        90
+      ],
+      "size": [
+        56,
+        56
+      ]
+    },
+    {
+      "key": "C_shell",
+      "kind": "shell",
+      "style": "C",
+      "side": "",
+      "xy": [
+        399,
+        86
+      ],
+      "size": [
+        101,
+        65
+      ]
+    },
+    {
+      "key": "C_lip",
+      "kind": "lip",
+      "style": "C",
+      "side": "",
+      "xy": [
+        399,
+        66
+      ],
+      "size": [
+        101,
+        48
+      ]
+    },
+    {
+      "key": "C_label",
+      "kind": "label",
+      "style": "C",
+      "side": "",
+      "xy": [
+        406,
+        96
+      ],
+      "size": [
+        42,
+        39
+      ]
+    },
+    {
+      "key": "power",
+      "kind": "control",
+      "style": "*",
+      "side": "",
+      "xy": [
+        464,
+        122
+      ],
+      "size": [
+        31,
+        22
+      ]
+    },
+    {
+      "key": "liner",
+      "kind": "liner",
+      "style": "*",
+      "side": "",
+      "xy": [
+        407,
+        69
+      ],
+      "size": [
+        85,
+        37
+      ]
+    },
+    {
+      "key": "ice_left1",
+      "kind": "pack",
+      "style": "*",
+      "side": "left",
+      "xy": [
+        426,
+        71
+      ],
+      "size": [
+        21,
+        11
+      ],
+      "anchor": [
+        435.63,
+        76.24
+      ]
+    },
+    {
+      "key": "ice_left2",
+      "kind": "pack",
+      "style": "*",
+      "side": "left",
+      "xy": [
+        435,
+        75
+      ],
+      "size": [
+        21,
+        10
+      ],
+      "anchor": [
+        444.58,
+        80.07
+      ]
+    },
+    {
+      "key": "ice_left3",
+      "kind": "pack",
+      "style": "*",
+      "side": "left",
+      "xy": [
+        444,
+        79
+      ],
+      "size": [
+        21,
+        10
+      ],
+      "anchor": [
+        453.52,
+        83.91
+      ]
+    },
+    {
+      "key": "ice_left4",
+      "kind": "pack",
+      "style": "*",
+      "side": "left",
+      "xy": [
+        413,
+        77
+      ],
+      "size": [
+        20,
+        10
+      ],
+      "anchor": [
+        422.42,
+        81.9
+      ]
+    },
+    {
+      "key": "ice_left5",
+      "kind": "pack",
+      "style": "*",
+      "side": "left",
+      "xy": [
+        422,
+        81
+      ],
+      "size": [
+        20,
+        10
+      ],
+      "anchor": [
+        431.37,
+        85.73
+      ]
+    },
+    {
+      "key": "ice_left6",
+      "kind": "pack",
+      "style": "*",
+      "side": "left",
+      "xy": [
+        431,
+        84
+      ],
+      "size": [
+        20,
+        11
+      ],
+      "anchor": [
+        440.31,
+        89.57
+      ]
+    },
+    {
+      "key": "ice_right1",
+      "kind": "pack",
+      "style": "*",
+      "side": "right",
+      "xy": [
+        454,
+        83
+      ],
+      "size": [
+        20,
+        10
+      ],
+      "anchor": [
+        463.07,
+        88.0
+      ]
+    },
+    {
+      "key": "ice_right2",
+      "kind": "pack",
+      "style": "*",
+      "side": "right",
+      "xy": [
+        463,
+        87
+      ],
+      "size": [
+        20,
+        10
+      ],
+      "anchor": [
+        472.01,
+        91.83
+      ]
+    },
+    {
+      "key": "ice_right3",
+      "kind": "pack",
+      "style": "*",
+      "side": "right",
+      "xy": [
+        472,
+        91
+      ],
+      "size": [
+        16,
+        8
+      ],
+      "anchor": [
+        480.96,
+        95.66
+      ]
+    },
+    {
+      "key": "ice_right4",
+      "kind": "pack",
+      "style": "*",
+      "side": "right",
+      "xy": [
+        440,
+        88
+      ],
+      "size": [
+        21,
+        11
+      ],
+      "anchor": [
+        449.85,
+        93.66
+      ]
+    },
+    {
+      "key": "ice_right5",
+      "kind": "pack",
+      "style": "*",
+      "side": "right",
+      "xy": [
+        449,
+        92
+      ],
+      "size": [
+        21,
+        11
+      ],
+      "anchor": [
+        458.8,
+        97.49
+      ]
+    },
+    {
+      "key": "ice_right6",
+      "kind": "pack",
+      "style": "*",
+      "side": "right",
+      "xy": [
+        458,
+        96
+      ],
+      "size": [
+        17,
+        9
+      ],
+      "anchor": [
+        467.75,
+        101.33
+      ]
+    },
+    {
+      "key": "separator",
+      "kind": "separator",
+      "style": "*",
+      "side": "",
+      "xy": [
+        431,
+        79
+      ],
+      "size": [
+        37,
+        16
+      ]
+    },
+    {
+      "key": "track",
+      "kind": "track",
+      "style": "*",
+      "side": "",
+      "xy": [
+        405,
+        68
+      ],
+      "size": [
+        90,
+        39
+      ]
+    },
+    {
+      "key": "pane_left",
+      "kind": "glass",
+      "style": "*",
+      "side": "left",
+      "xy": [
+        403,
+        67
+      ],
+      "size": [
+        65,
+        28
+      ]
+    },
+    {
+      "key": "shine_left",
+      "kind": "reflection",
+      "style": "*",
+      "side": "left",
+      "xy": [
+        408,
+        70
+      ],
+      "size": [
+        52,
+        24
+      ]
+    },
+    {
+      "key": "pane_right",
+      "kind": "glass",
+      "style": "*",
+      "side": "right",
+      "xy": [
+        431,
+        78
+      ],
+      "size": [
+        65,
+        29
+      ]
+    },
+    {
+      "key": "shine_right",
+      "kind": "reflection",
+      "style": "*",
+      "side": "right",
+      "xy": [
+        436,
+        81
+      ],
+      "size": [
+        52,
+        24
+      ]
+    },
+    {
+      "key": "reflection",
+      "kind": "bounce",
+      "style": "*",
+      "side": "",
+      "xy": [
+        459,
+        97
+      ],
+      "size": [
+        41,
+        48
+      ]
+    },
+    {
+      "key": "tint",
+      "kind": "ambient",
+      "style": "*",
+      "side": "",
+      "xy": [
+        399,
+        88
+      ],
+      "size": [
+        60,
+        62
+      ]
+    }
+  ],
+  "service": [
+    [
+      356.919,
+      171.001
+    ],
+    [
+      376.52,
+      162.6
+    ],
+    [
+      410.96,
+      151.8
+    ]
+  ],
+  "customer_path": [
+    [
+      568.04,
+      161.16
+    ],
+    [
+      510.395,
+      194.775
+    ],
+    [
+      420,
+      231
+    ],
+    [
+      364,
+      255
+    ],
+    [
+      309,
+      279
+    ],
+    [
+      254,
+      303
+    ]
+  ],
+  "stock_per_side": 6,
+  "layers_version": 1
+}

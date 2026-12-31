@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3]
+[ext_resource type="PackedScene" path="res://warmer/study.tscn" id="1"]
+[ext_resource type="Script" path="res://refine/store.gd" id="2"]
+[node name="SummerStore" type="Node2D"]
+texture_filter = 1
+script = ExtResource("2")
+[node name="Base" parent="." instance=ExtResource("1")]

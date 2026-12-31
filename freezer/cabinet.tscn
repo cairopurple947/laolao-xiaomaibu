@@ -1,0 +1,310 @@
+[gd_scene load_steps=35 format=3]
+
+[ext_resource type="Script" path="res://freezer/cabinet.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://freezer/assets/contact.png" id="tex_0"]
+[ext_resource type="Texture2D" path="res://freezer/assets/feet.png" id="tex_1"]
+[ext_resource type="Texture2D" path="res://freezer/assets/A_shell.png" id="tex_2"]
+[ext_resource type="Texture2D" path="res://freezer/assets/A_lip.png" id="tex_3"]
+[ext_resource type="Texture2D" path="res://freezer/assets/A_label.png" id="tex_4"]
+[ext_resource type="Texture2D" path="res://freezer/assets/B_shell.png" id="tex_5"]
+[ext_resource type="Texture2D" path="res://freezer/assets/B_lip.png" id="tex_6"]
+[ext_resource type="Texture2D" path="res://freezer/assets/B_label.png" id="tex_7"]
+[ext_resource type="Texture2D" path="res://freezer/assets/C_shell.png" id="tex_8"]
+[ext_resource type="Texture2D" path="res://freezer/assets/C_lip.png" id="tex_9"]
+[ext_resource type="Texture2D" path="res://freezer/assets/C_label.png" id="tex_10"]
+[ext_resource type="Texture2D" path="res://freezer/assets/power.png" id="tex_11"]
+[ext_resource type="Texture2D" path="res://freezer/assets/liner.png" id="tex_12"]
+[ext_resource type="Texture2D" path="res://freezer/assets/ice_left1.png" id="tex_13"]
+[ext_resource type="Texture2D" path="res://freezer/assets/ice_left2.png" id="tex_14"]
+[ext_resource type="Texture2D" path="res://freezer/assets/ice_left3.png" id="tex_15"]
+[ext_resource type="Texture2D" path="res://freezer/assets/ice_left4.png" id="tex_16"]
+[ext_resource type="Texture2D" path="res://freezer/assets/ice_left5.png" id="tex_17"]
+[ext_resource type="Texture2D" path="res://freezer/assets/ice_left6.png" id="tex_18"]
+[ext_resource type="Texture2D" path="res://freezer/assets/ice_right1.png" id="tex_19"]
+[ext_resource type="Texture2D" path="res://freezer/assets/ice_right2.png" id="tex_20"]
+[ext_resource type="Texture2D" path="res://freezer/assets/ice_right3.png" id="tex_21"]
+[ext_resource type="Texture2D" path="res://freezer/assets/ice_right4.png" id="tex_22"]
+[ext_resource type="Texture2D" path="res://freezer/assets/ice_right5.png" id="tex_23"]
+[ext_resource type="Texture2D" path="res://freezer/assets/ice_right6.png" id="tex_24"]
+[ext_resource type="Texture2D" path="res://freezer/assets/separator.png" id="tex_25"]
+[ext_resource type="Texture2D" path="res://freezer/assets/track.png" id="tex_26"]
+[ext_resource type="Texture2D" path="res://freezer/assets/pane_left.png" id="tex_27"]
+[ext_resource type="Texture2D" path="res://freezer/assets/shine_left.png" id="tex_28"]
+[ext_resource type="Texture2D" path="res://freezer/assets/pane_right.png" id="tex_29"]
+[ext_resource type="Texture2D" path="res://freezer/assets/shine_right.png" id="tex_30"]
+[ext_resource type="Texture2D" path="res://freezer/assets/reflection.png" id="tex_31"]
+[ext_resource type="Texture2D" path="res://freezer/assets/tint.png" id="tex_32"]
+
+[node name="IceBox" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_script")
+
+[node name="contact" type="Sprite2D" parent="."]
+position = Vector2(-82, -49)
+centered = false
+texture = ExtResource("tex_0")
+metadata/kind = "shadow"
+metadata/skin = "*"
+metadata/side = ""
+
+[node name="feet" type="Sprite2D" parent="."]
+position = Vector2(-59, -49)
+centered = false
+texture = ExtResource("tex_1")
+metadata/kind = "feet"
+metadata/skin = "*"
+metadata/side = ""
+
+[node name="A_shell" type="Sprite2D" parent="."]
+position = Vector2(-60, -68)
+centered = false
+texture = ExtResource("tex_2")
+metadata/kind = "shell"
+metadata/skin = "A"
+metadata/side = ""
+visible = false
+
+[node name="A_lip" type="Sprite2D" parent="."]
+position = Vector2(-60, -88)
+centered = false
+texture = ExtResource("tex_3")
+metadata/kind = "lip"
+metadata/skin = "A"
+metadata/side = ""
+visible = false
+
+[node name="A_label" type="Sprite2D" parent="."]
+position = Vector2(-56, -60)
+centered = false
+texture = ExtResource("tex_4")
+metadata/kind = "label"
+metadata/skin = "A"
+metadata/side = ""
+visible = false
+
+[node name="B_shell" type="Sprite2D" parent="."]
+position = Vector2(-60, -68)
+centered = false
+texture = ExtResource("tex_5")
+metadata/kind = "shell"
+metadata/skin = "B"
+metadata/side = ""
+
+[node name="B_lip" type="Sprite2D" parent="."]
+position = Vector2(-60, -88)
+centered = false
+texture = ExtResource("tex_6")
+metadata/kind = "lip"
+metadata/skin = "B"
+metadata/side = ""
+
+[node name="B_label" type="Sprite2D" parent="."]
+position = Vector2(-58, -64)
+centered = false
+texture = ExtResource("tex_7")
+metadata/kind = "label"
+metadata/skin = "B"
+metadata/side = ""
+
+[node name="C_shell" type="Sprite2D" parent="."]
+position = Vector2(-60, -68)
+centered = false
+texture = ExtResource("tex_8")
+metadata/kind = "shell"
+metadata/skin = "C"
+metadata/side = ""
+visible = false
+
+[node name="C_lip" type="Sprite2D" parent="."]
+position = Vector2(-60, -88)
+centered = false
+texture = ExtResource("tex_9")
+metadata/kind = "lip"
+metadata/skin = "C"
+metadata/side = ""
+visible = false
+
+[node name="C_label" type="Sprite2D" parent="."]
+position = Vector2(-53, -58)
+centered = false
+texture = ExtResource("tex_10")
+metadata/kind = "label"
+metadata/skin = "C"
+metadata/side = ""
+visible = false
+
+[node name="power" type="Sprite2D" parent="."]
+position = Vector2(5, -32)
+centered = false
+texture = ExtResource("tex_11")
+metadata/kind = "control"
+metadata/skin = "*"
+metadata/side = ""
+
+[node name="liner" type="Sprite2D" parent="."]
+position = Vector2(-52, -85)
+centered = false
+texture = ExtResource("tex_12")
+metadata/kind = "liner"
+metadata/skin = "*"
+metadata/side = ""
+
+[node name="ice_left1" type="Sprite2D" parent="."]
+position = Vector2(-33, -83)
+centered = false
+texture = ExtResource("tex_13")
+metadata/kind = "pack"
+metadata/skin = "*"
+metadata/side = "left"
+
+[node name="ice_left2" type="Sprite2D" parent="."]
+position = Vector2(-24, -79)
+centered = false
+texture = ExtResource("tex_14")
+metadata/kind = "pack"
+metadata/skin = "*"
+metadata/side = "left"
+
+[node name="ice_left3" type="Sprite2D" parent="."]
+position = Vector2(-15, -75)
+centered = false
+texture = ExtResource("tex_15")
+metadata/kind = "pack"
+metadata/skin = "*"
+metadata/side = "left"
+
+[node name="ice_left4" type="Sprite2D" parent="."]
+position = Vector2(-46, -77)
+centered = false
+texture = ExtResource("tex_16")
+metadata/kind = "pack"
+metadata/skin = "*"
+metadata/side = "left"
+
+[node name="ice_left5" type="Sprite2D" parent="."]
+position = Vector2(-37, -73)
+centered = false
+texture = ExtResource("tex_17")
+metadata/kind = "pack"
+metadata/skin = "*"
+metadata/side = "left"
+
+[node name="ice_left6" type="Sprite2D" parent="."]
+position = Vector2(-28, -70)
+centered = false
+texture = ExtResource("tex_18")
+metadata/kind = "pack"
+metadata/skin = "*"
+metadata/side = "left"
+
+[node name="ice_right1" type="Sprite2D" parent="."]
+position = Vector2(-5, -71)
+centered = false
+texture = ExtResource("tex_19")
+metadata/kind = "pack"
+metadata/skin = "*"
+metadata/side = "right"
+
+[node name="ice_right2" type="Sprite2D" parent="."]
+position = Vector2(4, -67)
+centered = false
+texture = ExtResource("tex_20")
+metadata/kind = "pack"
+metadata/skin = "*"
+metadata/side = "right"
+
+[node name="ice_right3" type="Sprite2D" parent="."]
+position = Vector2(13, -63)
+centered = false
+texture = ExtResource("tex_21")
+metadata/kind = "pack"
+metadata/skin = "*"
+metadata/side = "right"
+
+[node name="ice_right4" type="Sprite2D" parent="."]
+position = Vector2(-19, -66)
+centered = false
+texture = ExtResource("tex_22")
+metadata/kind = "pack"
+metadata/skin = "*"
+metadata/side = "right"
+
+[node name="ice_right5" type="Sprite2D" parent="."]
+position = Vector2(-10, -62)
+centered = false
+texture = ExtResource("tex_23")
+metadata/kind = "pack"
+metadata/skin = "*"
+metadata/side = "right"
+
+[node name="ice_right6" type="Sprite2D" parent="."]
+position = Vector2(-1, -58)
+centered = false
+texture = ExtResource("tex_24")
+metadata/kind = "pack"
+metadata/skin = "*"
+metadata/side = "right"
+
+[node name="separator" type="Sprite2D" parent="."]
+position = Vector2(-28, -75)
+centered = false
+texture = ExtResource("tex_25")
+metadata/kind = "separator"
+metadata/skin = "*"
+metadata/side = ""
+
+[node name="track" type="Sprite2D" parent="."]
+position = Vector2(-54, -86)
+centered = false
+texture = ExtResource("tex_26")
+metadata/kind = "track"
+metadata/skin = "*"
+metadata/side = ""
+
+[node name="pane_left" type="Sprite2D" parent="."]
+position = Vector2(-56, -87)
+centered = false
+texture = ExtResource("tex_27")
+metadata/kind = "glass"
+metadata/skin = "*"
+metadata/side = "left"
+
+[node name="shine_left" type="Sprite2D" parent="."]
+position = Vector2(-51, -84)
+centered = false
+texture = ExtResource("tex_28")
+metadata/kind = "reflection"
+metadata/skin = "*"
+metadata/side = "left"
+
+[node name="pane_right" type="Sprite2D" parent="."]
+position = Vector2(-28, -76)
+centered = false
+texture = ExtResource("tex_29")
+metadata/kind = "glass"
+metadata/skin = "*"
+metadata/side = "right"
+
+[node name="shine_right" type="Sprite2D" parent="."]
+position = Vector2(-23, -73)
+centered = false
+texture = ExtResource("tex_30")
+metadata/kind = "reflection"
+metadata/skin = "*"
+metadata/side = "right"
+
+[node name="reflection" type="Sprite2D" parent="."]
+position = Vector2(0, -57)
+centered = false
+texture = ExtResource("tex_31")
+metadata/kind = "bounce"
+metadata/skin = "*"
+metadata/side = ""
+
+[node name="tint" type="Sprite2D" parent="."]
+position = Vector2(-60, -66)
+centered = false
+texture = ExtResource("tex_32")
+metadata/kind = "ambient"
+metadata/skin = "*"
+metadata/side = ""

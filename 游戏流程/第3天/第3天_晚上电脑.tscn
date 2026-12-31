@@ -1,17 +1,6 @@
-[gd_scene load_steps=2 format=3]
-
-[ext_resource type="PackedScene" path="res://两个母版/电脑母版.tscn" id="1_base"]
-
-[node name="第3天_晚上电脑" instance=ExtResource("1_base")]
-night_number = 3
-date_label = "8月4日 晚上"
-qq_friend_name = "奥数小孩"
-qq_messages = "今天那道题你答得真快！
-明天欢迎来隔壁奶茶店看店，说好的报酬一分不少。"
-reply_option_1 = "明天准时到"
-reply_option_2 = "给我留杯奶茶"
-night_note = "明天全天在隔壁奶茶店代班（保底 50 元）。"
-enable_restock_shop = true
-next_scene_path = "res://游戏流程/第4天/第4天_白天.tscn"
-standalone_cash_jiao = 280
-standalone_stars = 4
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://summer/main.tscn" id="1"]
+[node name="第3天_晚上电脑" instance=ExtResource("1")]
+date = 3
+part = "night"
+game = ""

@@ -1,0 +1,398 @@
+{
+  "anchor": [
+    21,
+    298
+  ],
+  "boxes": [
+    [
+      9.26,
+      0.91,
+      10.32,
+      1.45
+    ],
+    [
+      9.35,
+      1.52,
+      10.41,
+      2.06
+    ]
+  ],
+  "clerk": [
+    113,
+    282
+  ],
+  "child": [
+    140,
+    320
+  ],
+  "clerk_grip": [
+    -13,
+    -36
+  ],
+  "child_grip": [
+    -10,
+    -31
+  ],
+  "parts": [
+    {
+      "id": "Ground",
+      "group": "Floor",
+      "key": "Ground",
+      "xy": [
+        0,
+        269
+      ],
+      "kind": "shadow",
+      "n": 0,
+      "size": [
+        118,
+        66
+      ]
+    },
+    {
+      "id": "Reserve",
+      "group": "Back",
+      "key": "Reserve",
+      "xy": [
+        21,
+        275
+      ],
+      "kind": "fixed",
+      "n": 0,
+      "size": [
+        67,
+        33
+      ]
+    },
+    {
+      "id": "BackBase",
+      "group": "Back",
+      "key": "BackBase",
+      "xy": [
+        22,
+        264
+      ],
+      "kind": "base",
+      "n": 0,
+      "size": [
+        65,
+        29
+      ]
+    },
+    {
+      "id": "BackWell",
+      "group": "Back",
+      "key": "BackWell",
+      "xy": [
+        22,
+        252
+      ],
+      "kind": "well",
+      "n": 0,
+      "size": [
+        65,
+        29
+      ]
+    },
+    {
+      "id": "Back8",
+      "group": "Back",
+      "key": "soda",
+      "xy": [
+        62,
+        248
+      ],
+      "kind": "stock",
+      "n": 8,
+      "size": [
+        7,
+        22
+      ]
+    },
+    {
+      "id": "Back7",
+      "group": "Back",
+      "key": "soda",
+      "xy": [
+        51,
+        253
+      ],
+      "kind": "stock",
+      "n": 7,
+      "size": [
+        7,
+        22
+      ]
+    },
+    {
+      "id": "Back4",
+      "group": "Back",
+      "key": "soda",
+      "xy": [
+        74,
+        253
+      ],
+      "kind": "stock",
+      "n": 4,
+      "size": [
+        7,
+        22
+      ]
+    },
+    {
+      "id": "Back6",
+      "group": "Back",
+      "key": "soda",
+      "xy": [
+        40,
+        257
+      ],
+      "kind": "stock",
+      "n": 6,
+      "size": [
+        7,
+        22
+      ]
+    },
+    {
+      "id": "Back3",
+      "group": "Back",
+      "key": "soda",
+      "xy": [
+        63,
+        258
+      ],
+      "kind": "stock",
+      "n": 3,
+      "size": [
+        7,
+        22
+      ]
+    },
+    {
+      "id": "Back5",
+      "group": "Back",
+      "key": "soda",
+      "xy": [
+        29,
+        262
+      ],
+      "kind": "stock",
+      "n": 5,
+      "size": [
+        7,
+        22
+      ]
+    },
+    {
+      "id": "Back2",
+      "group": "Back",
+      "key": "soda",
+      "xy": [
+        51,
+        262
+      ],
+      "kind": "stock",
+      "n": 2,
+      "size": [
+        7,
+        22
+      ]
+    },
+    {
+      "id": "Back1",
+      "group": "Back",
+      "key": "soda",
+      "xy": [
+        40,
+        267
+      ],
+      "kind": "stock",
+      "n": 1,
+      "size": [
+        7,
+        22
+      ]
+    },
+    {
+      "id": "BackWall",
+      "group": "Back",
+      "key": "BackWall",
+      "xy": [
+        21,
+        261
+      ],
+      "kind": "front",
+      "n": 0,
+      "size": [
+        67,
+        33
+      ]
+    },
+    {
+      "id": "FrontBase",
+      "group": "Front",
+      "key": "FrontBase",
+      "xy": [
+        43,
+        291
+      ],
+      "kind": "base",
+      "n": 0,
+      "size": [
+        67,
+        28
+      ]
+    },
+    {
+      "id": "FrontWell",
+      "group": "Front",
+      "key": "FrontWell",
+      "xy": [
+        43,
+        279
+      ],
+      "kind": "well",
+      "n": 0,
+      "size": [
+        67,
+        28
+      ]
+    },
+    {
+      "id": "Front1",
+      "group": "Front",
+      "key": "empty",
+      "xy": [
+        84,
+        274
+      ],
+      "kind": "return",
+      "n": 1,
+      "size": [
+        7,
+        22
+      ]
+    },
+    {
+      "id": "Front2",
+      "group": "Front",
+      "key": "empty",
+      "xy": [
+        73,
+        279
+      ],
+      "kind": "return",
+      "n": 2,
+      "size": [
+        7,
+        22
+      ]
+    },
+    {
+      "id": "Front5",
+      "group": "Front",
+      "key": "empty",
+      "xy": [
+        96,
+        279
+      ],
+      "kind": "return",
+      "n": 5,
+      "size": [
+        7,
+        22
+      ]
+    },
+    {
+      "id": "Front3",
+      "group": "Front",
+      "key": "empty",
+      "xy": [
+        62,
+        284
+      ],
+      "kind": "return",
+      "n": 3,
+      "size": [
+        7,
+        22
+      ]
+    },
+    {
+      "id": "Front6",
+      "group": "Front",
+      "key": "empty",
+      "xy": [
+        84,
+        284
+      ],
+      "kind": "return",
+      "n": 6,
+      "size": [
+        7,
+        22
+      ]
+    },
+    {
+      "id": "Front4",
+      "group": "Front",
+      "key": "empty",
+      "xy": [
+        51,
+        289
+      ],
+      "kind": "return",
+      "n": 4,
+      "size": [
+        7,
+        22
+      ]
+    },
+    {
+      "id": "Front7",
+      "group": "Front",
+      "key": "empty",
+      "xy": [
+        73,
+        289
+      ],
+      "kind": "return",
+      "n": 7,
+      "size": [
+        7,
+        22
+      ]
+    },
+    {
+      "id": "Front8",
+      "group": "Front",
+      "key": "empty",
+      "xy": [
+        62,
+        294
+      ],
+      "kind": "return",
+      "n": 8,
+      "size": [
+        7,
+        22
+      ]
+    },
+    {
+      "id": "FrontWall",
+      "group": "Front",
+      "key": "FrontWall",
+      "xy": [
+        43,
+        288
+      ],
+      "kind": "front",
+      "n": 0,
+      "size": [
+        67,
+        32
+      ]
+    }
+  ]
+}

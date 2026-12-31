@@ -1,0 +1,1682 @@
+[
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More11_0.png",
+  "name": "More11_0",
+  "xy": [
+   -1,
+   245
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More11_0_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More11_1.png",
+  "name": "More11_1",
+  "xy": [
+   7,
+   242
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More11_1_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More11_2.png",
+  "name": "More11_2",
+  "xy": [
+   16,
+   236
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More11_2_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More11_3.png",
+  "name": "More11_3",
+  "xy": [
+   24,
+   230
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More11_3_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More11_4.png",
+  "name": "More11_4",
+  "xy": [
+   39,
+   227
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More11_4_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More11_5.png",
+  "name": "More11_5",
+  "xy": [
+   48,
+   224
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More11_5_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More11_6.png",
+  "name": "More11_6",
+  "xy": [
+   57,
+   220
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More11_6_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More12_0.png",
+  "name": "More12_0",
+  "xy": [
+   73,
+   208
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More12_0_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More12_1.png",
+  "name": "More12_1",
+  "xy": [
+   88,
+   202
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More12_1_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More12_2.png",
+  "name": "More12_2",
+  "xy": [
+   94,
+   198
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More12_2_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More12_3.png",
+  "name": "More12_3",
+  "xy": [
+   111,
+   194
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More12_3_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More12_4.png",
+  "name": "More12_4",
+  "xy": [
+   117,
+   191
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More12_4_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More12_5.png",
+  "name": "More12_5",
+  "xy": [
+   127,
+   187
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More12_5_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More12_6.png",
+  "name": "More12_6",
+  "xy": [
+   135,
+   182
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More12_6_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More12_7.png",
+  "name": "More12_7",
+  "xy": [
+   145,
+   181
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More12_7_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More13_0.png",
+  "name": "More13_0",
+  "xy": [
+   158,
+   172
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More13_0_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More13_1.png",
+  "name": "More13_1",
+  "xy": [
+   173,
+   164
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More13_1_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More13_2.png",
+  "name": "More13_2",
+  "xy": [
+   187,
+   156
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More13_2_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More13_3.png",
+  "name": "More13_3",
+  "xy": [
+   201,
+   151
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More13_3_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More13_4.png",
+  "name": "More13_4",
+  "xy": [
+   214,
+   150
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More13_4_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More13_5.png",
+  "name": "More13_5",
+  "xy": [
+   225,
+   146
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More13_5_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More14_0.png",
+  "name": "More14_0",
+  "xy": [
+   244,
+   134
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More14_0_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More14_1.png",
+  "name": "More14_1",
+  "xy": [
+   258,
+   128
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More14_1_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More14_2.png",
+  "name": "More14_2",
+  "xy": [
+   272,
+   122
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More14_2_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More14_3.png",
+  "name": "More14_3",
+  "xy": [
+   286,
+   119
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More14_3_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More14_4.png",
+  "name": "More14_4",
+  "xy": [
+   295,
+   115
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More14_4_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More14_5.png",
+  "name": "More14_5",
+  "xy": [
+   304,
+   109
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More14_5_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More15_0.png",
+  "name": "More15_0",
+  "xy": [
+   330,
+   102
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More15_0_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More15_3.png",
+  "name": "More15_3",
+  "xy": [
+   355,
+   86
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More15_3_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More15_4.png",
+  "name": "More15_4",
+  "xy": [
+   369,
+   85
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More15_4_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More15_5.png",
+  "name": "More15_5",
+  "xy": [
+   377,
+   81
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More15_5_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More15_6.png",
+  "name": "More15_6",
+  "xy": [
+   386,
+   79
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More15_6_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More15_7.png",
+  "name": "More15_7",
+  "xy": [
+   392,
+   73
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More15_7_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack1",
+  "texture": "seven/art/More15_8.png",
+  "name": "More15_8",
+  "xy": [
+   402,
+   71
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More15_8_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More21_0.png",
+  "name": "More21_0",
+  "xy": [
+   -3,
+   216
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More21_0_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More21_1.png",
+  "name": "More21_1",
+  "xy": [
+   11,
+   209
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More21_1_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More21_2.png",
+  "name": "More21_2",
+  "xy": [
+   26,
+   203
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More21_2_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More21_3.png",
+  "name": "More21_3",
+  "xy": [
+   41,
+   196
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More21_3_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More21_4.png",
+  "name": "More21_4",
+  "xy": [
+   51,
+   193
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More21_4_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More22_0.png",
+  "name": "More22_0",
+  "xy": [
+   73,
+   182
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More22_0_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More22_1.png",
+  "name": "More22_1",
+  "xy": [
+   87,
+   178
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More22_1_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More22_2.png",
+  "name": "More22_2",
+  "xy": [
+   97,
+   175
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More22_2_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More22_3.png",
+  "name": "More22_3",
+  "xy": [
+   106,
+   169
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More22_3_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More22_4.png",
+  "name": "More22_4",
+  "xy": [
+   117,
+   166
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More22_4_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More22_5.png",
+  "name": "More22_5",
+  "xy": [
+   125,
+   164
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More22_5_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More22_6.png",
+  "name": "More22_6",
+  "xy": [
+   134,
+   157
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More22_6_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More22_7.png",
+  "name": "More22_7",
+  "xy": [
+   143,
+   156
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More22_7_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More23_0.png",
+  "name": "More23_0",
+  "xy": [
+   158,
+   147
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More23_0_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More23_1.png",
+  "name": "More23_1",
+  "xy": [
+   167,
+   142
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More23_1_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More23_3.png",
+  "name": "More23_3",
+  "xy": [
+   191,
+   132
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More23_3_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More23_4.png",
+  "name": "More23_4",
+  "xy": [
+   202,
+   129
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More23_4_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More23_5.png",
+  "name": "More23_5",
+  "xy": [
+   211,
+   125
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More23_5_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More23_6.png",
+  "name": "More23_6",
+  "xy": [
+   220,
+   120
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More23_6_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More24_0.png",
+  "name": "More24_0",
+  "xy": [
+   245,
+   108
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More24_0_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More24_2.png",
+  "name": "More24_2",
+  "xy": [
+   271,
+   97
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More24_2_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More24_3.png",
+  "name": "More24_3",
+  "xy": [
+   285,
+   91
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More24_3_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More24_4.png",
+  "name": "More24_4",
+  "xy": [
+   300,
+   86
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More24_4_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More24_5.png",
+  "name": "More24_5",
+  "xy": [
+   309,
+   81
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More24_5_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More25_0.png",
+  "name": "More25_0",
+  "xy": [
+   330,
+   77
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More25_0_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More25_1.png",
+  "name": "More25_1",
+  "xy": [
+   337,
+   75
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More25_1_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More25_2.png",
+  "name": "More25_2",
+  "xy": [
+   345,
+   71
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More25_2_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More25_3.png",
+  "name": "More25_3",
+  "xy": [
+   354,
+   63
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More25_3_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More25_4.png",
+  "name": "More25_4",
+  "xy": [
+   365,
+   61
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More25_4_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More25_5.png",
+  "name": "More25_5",
+  "xy": [
+   374,
+   58
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More25_5_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More25_6.png",
+  "name": "More25_6",
+  "xy": [
+   384,
+   53
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More25_6_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack2",
+  "texture": "seven/art/More25_7.png",
+  "name": "More25_7",
+  "xy": [
+   391,
+   47
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More25_7_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More31_0.png",
+  "name": "More31_0",
+  "xy": [
+   -3,
+   193
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More31_0_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More31_1.png",
+  "name": "More31_1",
+  "xy": [
+   7,
+   189
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More31_1_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More31_2.png",
+  "name": "More31_2",
+  "xy": [
+   20,
+   184
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More31_2_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More31_3.png",
+  "name": "More31_3",
+  "xy": [
+   29,
+   178
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More31_3_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More31_4.png",
+  "name": "More31_4",
+  "xy": [
+   43,
+   175
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More31_4_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More31_5.png",
+  "name": "More31_5",
+  "xy": [
+   52,
+   172
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More31_5_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More32_0.png",
+  "name": "More32_0",
+  "xy": [
+   74,
+   164
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More32_0_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More32_1.png",
+  "name": "More32_1",
+  "xy": [
+   82,
+   160
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More32_1_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More32_2.png",
+  "name": "More32_2",
+  "xy": [
+   91,
+   157
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More32_2_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More32_3.png",
+  "name": "More32_3",
+  "xy": [
+   101,
+   148
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More32_3_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More32_4.png",
+  "name": "More32_4",
+  "xy": [
+   111,
+   147
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More32_4_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More32_5.png",
+  "name": "More32_5",
+  "xy": [
+   120,
+   146
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More32_5_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More32_6.png",
+  "name": "More32_6",
+  "xy": [
+   129,
+   141
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More32_6_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More32_7.png",
+  "name": "More32_7",
+  "xy": [
+   136,
+   133
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More32_7_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More33_0.png",
+  "name": "More33_0",
+  "xy": [
+   158,
+   122
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More33_0_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More33_1.png",
+  "name": "More33_1",
+  "xy": [
+   171,
+   118
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More33_1_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More33_2.png",
+  "name": "More33_2",
+  "xy": [
+   180,
+   114
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More33_2_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More33_3.png",
+  "name": "More33_3",
+  "xy": [
+   196,
+   107
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More33_3_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More33_4.png",
+  "name": "More33_4",
+  "xy": [
+   210,
+   100
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More33_4_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More33_5.png",
+  "name": "More33_5",
+  "xy": [
+   225,
+   94
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More33_5_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More34_0.png",
+  "name": "More34_0",
+  "xy": [
+   244,
+   89
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More34_0_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More34_1.png",
+  "name": "More34_1",
+  "xy": [
+   253,
+   83
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More34_1_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More34_2.png",
+  "name": "More34_2",
+  "xy": [
+   269,
+   75
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More34_2_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More34_3.png",
+  "name": "More34_3",
+  "xy": [
+   283,
+   68
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More34_3_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More34_4.png",
+  "name": "More34_4",
+  "xy": [
+   297,
+   65
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More34_4_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More34_5.png",
+  "name": "More34_5",
+  "xy": [
+   311,
+   59
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More34_5_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More35_0.png",
+  "name": "More35_0",
+  "xy": [
+   330,
+   55
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More35_0_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More35_1.png",
+  "name": "More35_1",
+  "xy": [
+   338,
+   50
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More35_1_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More35_2.png",
+  "name": "More35_2",
+  "xy": [
+   346,
+   48
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More35_2_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More35_3.png",
+  "name": "More35_3",
+  "xy": [
+   356,
+   39
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More35_3_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More35_4.png",
+  "name": "More35_4",
+  "xy": [
+   365,
+   41
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More35_4_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More35_5.png",
+  "name": "More35_5",
+  "xy": [
+   373,
+   35
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More35_5_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More35_6.png",
+  "name": "More35_6",
+  "xy": [
+   383,
+   33
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More35_6_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More35_7.png",
+  "name": "More35_7",
+  "xy": [
+   389,
+   27
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More35_7_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "rack3",
+  "texture": "seven/art/More35_8.png",
+  "name": "More35_8",
+  "xy": [
+   399,
+   24
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/More35_8_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "loft",
+  "texture": "seven/art/StockLoft_0.png",
+  "name": "StockLoft_0",
+  "xy": [
+   -2,
+   169
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/StockLoft_0_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "loft",
+  "texture": "seven/art/StockLoft_1.png",
+  "name": "StockLoft_1",
+  "xy": [
+   10,
+   164
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/StockLoft_1_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "loft",
+  "texture": "seven/art/StockLoft_2.png",
+  "name": "StockLoft_2",
+  "xy": [
+   20,
+   159
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/StockLoft_2_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "loft",
+  "texture": "seven/art/StockLoft_3.png",
+  "name": "StockLoft_3",
+  "xy": [
+   36,
+   150
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/StockLoft_3_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "loft",
+  "texture": "seven/art/StockLoft_5.png",
+  "name": "StockLoft_5",
+  "xy": [
+   55,
+   143
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/StockLoft_5_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "loft",
+  "texture": "seven/art/StockLoft_6.png",
+  "name": "StockLoft_6",
+  "xy": [
+   66,
+   137
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/StockLoft_6_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "loft",
+  "texture": "seven/art/StockLoft_7.png",
+  "name": "StockLoft_7",
+  "xy": [
+   80,
+   134
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/StockLoft_7_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "loft",
+  "texture": "seven/art/StockLoft_8.png",
+  "name": "StockLoft_8",
+  "xy": [
+   93,
+   128
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/StockLoft_8_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "loft",
+  "texture": "seven/art/StockLoft_9.png",
+  "name": "StockLoft_9",
+  "xy": [
+   108,
+   122
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/StockLoft_9_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "loft",
+  "texture": "seven/art/StockLoft_10.png",
+  "name": "StockLoft_10",
+  "xy": [
+   118,
+   115
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/StockLoft_10_cast.png",
+  "mode": "all",
+  "z": 0
+ },
+ {
+  "stage": 2,
+  "group": "loft",
+  "texture": "seven/art/StockLoft_11.png",
+  "name": "StockLoft_11",
+  "xy": [
+   131,
+   109
+  ],
+  "kind": "",
+  "take": 0,
+  "shadow": "seven/art/StockLoft_11_cast.png",
+  "mode": "all",
+  "z": 0
+ }
+]

@@ -1,0 +1,363 @@
+[gd_scene load_steps=37 format=3]
+
+[ext_resource type="PackedScene" path="res://tea06/preview.tscn" id="1_base"]
+[ext_resource type="Script" path="res://tea07/seal.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://tea07/art/pressShadow.png" id="tx_pressShadow"]
+[ext_resource type="Texture2D" path="res://tea07/art/pressBody.png" id="tx_pressBody"]
+[ext_resource type="Texture2D" path="res://tea07/art/reels.png" id="tx_reels"]
+[ext_resource type="Texture2D" path="res://tea07/art/filmStrip.png" id="tx_filmStrip"]
+[ext_resource type="Texture2D" path="res://tea07/art/carrier.png" id="tx_carrier"]
+[ext_resource type="Texture2D" path="res://tea07/art/inPress0.png" id="tx_inPress0"]
+[ext_resource type="Texture2D" path="res://tea07/art/inPress1.png" id="tx_inPress1"]
+[ext_resource type="Texture2D" path="res://tea07/art/inPress2.png" id="tx_inPress2"]
+[ext_resource type="Texture2D" path="res://tea07/art/inPress3.png" id="tx_inPress3"]
+[ext_resource type="Texture2D" path="res://tea07/art/inPress4.png" id="tx_inPress4"]
+[ext_resource type="Texture2D" path="res://tea07/art/inPress5.png" id="tx_inPress5"]
+[ext_resource type="Texture2D" path="res://tea07/art/onPressFilm.png" id="tx_onPressFilm"]
+[ext_resource type="Texture2D" path="res://tea07/art/carrierLip.png" id="tx_carrierLip"]
+[ext_resource type="Texture2D" path="res://tea07/art/ram.png" id="tx_ram"]
+[ext_resource type="Texture2D" path="res://tea07/art/leverUp.png" id="tx_leverUp"]
+[ext_resource type="Texture2D" path="res://tea07/art/leverDown.png" id="tx_leverDown"]
+[ext_resource type="Texture2D" path="res://tea07/art/pickupTray.png" id="tx_pickupTray"]
+[ext_resource type="Texture2D" path="res://tea07/art/clips.png" id="tx_clips"]
+[ext_resource type="Texture2D" path="res://tea07/art/takeawayBags.png" id="tx_takeawayBags"]
+[ext_resource type="Texture2D" path="res://tea07/art/strawTin.png" id="tx_strawTin"]
+[ext_resource type="Texture2D" path="res://tea07/art/readyShade.png" id="tx_readyShade"]
+[ext_resource type="Texture2D" path="res://tea07/art/readyCup.png" id="tx_readyCup"]
+[ext_resource type="Texture2D" path="res://tea07/art/readyTea0.png" id="tx_readyTea0"]
+[ext_resource type="Texture2D" path="res://tea07/art/readyTea1.png" id="tx_readyTea1"]
+[ext_resource type="Texture2D" path="res://tea07/art/readyTea2.png" id="tx_readyTea2"]
+[ext_resource type="Texture2D" path="res://tea07/art/readyTea3.png" id="tx_readyTea3"]
+[ext_resource type="Texture2D" path="res://tea07/art/readyTea4.png" id="tx_readyTea4"]
+[ext_resource type="Texture2D" path="res://tea07/art/readyTea5.png" id="tx_readyTea5"]
+[ext_resource type="Texture2D" path="res://tea07/art/readyMix0.png" id="tx_readyMix0"]
+[ext_resource type="Texture2D" path="res://tea07/art/readyMix1.png" id="tx_readyMix1"]
+[ext_resource type="Texture2D" path="res://tea07/art/readyMix2.png" id="tx_readyMix2"]
+[ext_resource type="Texture2D" path="res://tea07/art/readyMix3.png" id="tx_readyMix3"]
+[ext_resource type="Texture2D" path="res://tea07/art/readyShine.png" id="tx_readyShine"]
+[ext_resource type="Texture2D" path="res://tea07/art/readySeal.png" id="tx_readySeal"]
+
+[node name="TeaShop07" type="Node2D"]
+texture_filter = 1
+script = ExtResource("2_script")
+
+[node name="TeaShop06" parent="." instance=ExtResource("1_base")]
+
+[node name="Sealer" type="Node2D" parent="."]
+z_index = 1
+
+[node name="pressShadow" type="Sprite2D" parent="Sealer"]
+position = Vector2(351.0, 159.0)
+centered = false
+texture = ExtResource("tx_pressShadow")
+metadata/role = "fixed"
+metadata/origin = Vector2(351.0, 159.0)
+metadata/anchor_world = Vector2(377, 171)
+
+[node name="pressBody" type="Sprite2D" parent="Sealer"]
+position = Vector2(359.0, 135.0)
+centered = false
+texture = ExtResource("tx_pressBody")
+metadata/role = "fixed"
+metadata/origin = Vector2(359.0, 135.0)
+metadata/anchor_world = Vector2(377, 171)
+
+[node name="reels" type="Sprite2D" parent="Sealer"]
+position = Vector2(364.0, 126.0)
+centered = false
+texture = ExtResource("tx_reels")
+metadata/role = "film"
+metadata/origin = Vector2(364.0, 126.0)
+metadata/anchor_world = Vector2(379, 137)
+
+[node name="filmStrip" type="Sprite2D" parent="Sealer"]
+position = Vector2(370.0, 131.0)
+centered = false
+texture = ExtResource("tx_filmStrip")
+metadata/role = "film"
+metadata/origin = Vector2(370.0, 131.0)
+metadata/anchor_world = Vector2(375, 135)
+
+[node name="Carrier" type="Node2D" parent="."]
+z_index = 1
+
+[node name="carrier" type="Sprite2D" parent="Carrier"]
+position = Vector2(371.0, 162.0)
+centered = false
+texture = ExtResource("tx_carrier")
+metadata/role = "carriage"
+metadata/origin = Vector2(371.0, 162.0)
+metadata/anchor_world = Vector2(385, 168)
+
+[node name="inPress0" type="Sprite2D" parent="Carrier"]
+position = Vector2(376.0, 157.0)
+centered = false
+texture = ExtResource("tx_inPress0")
+visible = false
+metadata/role = "loaded"
+metadata/origin = Vector2(376.0, 157.0)
+metadata/anchor_world = Vector2(385, 168)
+metadata/value = 0
+
+[node name="inPress1" type="Sprite2D" parent="Carrier"]
+position = Vector2(376.0, 157.0)
+centered = false
+texture = ExtResource("tx_inPress1")
+visible = false
+metadata/role = "loaded"
+metadata/origin = Vector2(376.0, 157.0)
+metadata/anchor_world = Vector2(385, 168)
+metadata/value = 1
+
+[node name="inPress2" type="Sprite2D" parent="Carrier"]
+position = Vector2(376.0, 157.0)
+centered = false
+texture = ExtResource("tx_inPress2")
+visible = false
+metadata/role = "loaded"
+metadata/origin = Vector2(376.0, 157.0)
+metadata/anchor_world = Vector2(385, 168)
+metadata/value = 2
+
+[node name="inPress3" type="Sprite2D" parent="Carrier"]
+position = Vector2(376.0, 157.0)
+centered = false
+texture = ExtResource("tx_inPress3")
+visible = false
+metadata/role = "loaded"
+metadata/origin = Vector2(376.0, 157.0)
+metadata/anchor_world = Vector2(385, 168)
+metadata/value = 3
+
+[node name="inPress4" type="Sprite2D" parent="Carrier"]
+position = Vector2(376.0, 157.0)
+centered = false
+texture = ExtResource("tx_inPress4")
+visible = false
+metadata/role = "loaded"
+metadata/origin = Vector2(376.0, 157.0)
+metadata/anchor_world = Vector2(385, 168)
+metadata/value = 4
+
+[node name="inPress5" type="Sprite2D" parent="Carrier"]
+position = Vector2(376.0, 157.0)
+centered = false
+texture = ExtResource("tx_inPress5")
+visible = false
+metadata/role = "loaded"
+metadata/origin = Vector2(376.0, 157.0)
+metadata/anchor_world = Vector2(385, 168)
+metadata/value = 5
+
+[node name="onPressFilm" type="Sprite2D" parent="Carrier"]
+position = Vector2(376.0, 157.0)
+centered = false
+texture = ExtResource("tx_onPressFilm")
+visible = false
+metadata/role = "closed"
+metadata/origin = Vector2(376.0, 157.0)
+metadata/anchor_world = Vector2(385, 168)
+
+[node name="carrierLip" type="Sprite2D" parent="Carrier"]
+position = Vector2(377.0, 170.0)
+centered = false
+texture = ExtResource("tx_carrierLip")
+metadata/role = "carriage"
+metadata/origin = Vector2(377.0, 170.0)
+metadata/anchor_world = Vector2(385, 168)
+
+[node name="Head" type="Node2D" parent="."]
+z_index = 1
+
+[node name="ram" type="Sprite2D" parent="Head"]
+position = Vector2(378.0, 154.0)
+centered = false
+texture = ExtResource("tx_ram")
+metadata/role = "piston"
+metadata/origin = Vector2(378.0, 154.0)
+metadata/anchor_world = Vector2(382, 159)
+
+[node name="leverUp" type="Sprite2D" parent="Head"]
+position = Vector2(389.0, 130.0)
+centered = false
+texture = ExtResource("tx_leverUp")
+metadata/role = "up"
+metadata/origin = Vector2(389.0, 130.0)
+metadata/anchor_world = Vector2(390, 156)
+
+[node name="leverDown" type="Sprite2D" parent="Head"]
+position = Vector2(389.0, 155.0)
+centered = false
+texture = ExtResource("tx_leverDown")
+visible = false
+metadata/role = "down"
+metadata/origin = Vector2(389.0, 155.0)
+metadata/anchor_world = Vector2(390, 156)
+
+[node name="Pack" type="Node2D" parent="."]
+z_index = 1
+
+[node name="pickupTray" type="Sprite2D" parent="Pack"]
+position = Vector2(397.0, 156.0)
+centered = false
+texture = ExtResource("tx_pickupTray")
+metadata/role = "fixed"
+metadata/origin = Vector2(397.0, 156.0)
+metadata/anchor_world = Vector2(415, 162)
+
+[node name="clips" type="Sprite2D" parent="Pack"]
+position = Vector2(390.0, 164.0)
+centered = false
+texture = ExtResource("tx_clips")
+metadata/role = "fixed"
+metadata/origin = Vector2(390.0, 164.0)
+metadata/anchor_world = Vector2(410, 181)
+
+[node name="takeawayBags" type="Sprite2D" parent="Pack"]
+position = Vector2(406.0, 176.0)
+centered = false
+texture = ExtResource("tx_takeawayBags")
+metadata/role = "bags"
+metadata/origin = Vector2(406.0, 176.0)
+metadata/anchor_world = Vector2(419, 179)
+
+[node name="strawTin" type="Sprite2D" parent="Pack"]
+position = Vector2(386.0, 169.0)
+centered = false
+texture = ExtResource("tx_strawTin")
+metadata/role = "straws"
+metadata/origin = Vector2(386.0, 169.0)
+metadata/anchor_world = Vector2(399, 199)
+
+[node name="Pickup" type="Node2D" parent="."]
+z_index = 1
+
+[node name="readyShade" type="Sprite2D" parent="Pickup"]
+position = Vector2(399.0, 135.0)
+centered = false
+texture = ExtResource("tx_readyShade")
+metadata/role = "finished"
+metadata/origin = Vector2(399.0, 135.0)
+metadata/anchor_world = Vector2(415, 162)
+
+[node name="readyCup" type="Sprite2D" parent="Pickup"]
+position = Vector2(405.0, 136.0)
+centered = false
+texture = ExtResource("tx_readyCup")
+metadata/role = "finished"
+metadata/origin = Vector2(405.0, 136.0)
+metadata/anchor_world = Vector2(415, 162)
+
+[node name="readyTea0" type="Sprite2D" parent="Pickup"]
+position = Vector2(406.0, 139.0)
+centered = false
+texture = ExtResource("tx_readyTea0")
+visible = false
+metadata/role = "flavor"
+metadata/origin = Vector2(406.0, 139.0)
+metadata/anchor_world = Vector2(415, 162)
+metadata/value = 0
+
+[node name="readyTea1" type="Sprite2D" parent="Pickup"]
+position = Vector2(406.0, 139.0)
+centered = false
+texture = ExtResource("tx_readyTea1")
+visible = false
+metadata/role = "flavor"
+metadata/origin = Vector2(406.0, 139.0)
+metadata/anchor_world = Vector2(415, 162)
+metadata/value = 1
+
+[node name="readyTea2" type="Sprite2D" parent="Pickup"]
+position = Vector2(406.0, 139.0)
+centered = false
+texture = ExtResource("tx_readyTea2")
+metadata/role = "flavor"
+metadata/origin = Vector2(406.0, 139.0)
+metadata/anchor_world = Vector2(415, 162)
+metadata/value = 2
+
+[node name="readyTea3" type="Sprite2D" parent="Pickup"]
+position = Vector2(406.0, 139.0)
+centered = false
+texture = ExtResource("tx_readyTea3")
+visible = false
+metadata/role = "flavor"
+metadata/origin = Vector2(406.0, 139.0)
+metadata/anchor_world = Vector2(415, 162)
+metadata/value = 3
+
+[node name="readyTea4" type="Sprite2D" parent="Pickup"]
+position = Vector2(406.0, 139.0)
+centered = false
+texture = ExtResource("tx_readyTea4")
+visible = false
+metadata/role = "flavor"
+metadata/origin = Vector2(406.0, 139.0)
+metadata/anchor_world = Vector2(415, 162)
+metadata/value = 4
+
+[node name="readyTea5" type="Sprite2D" parent="Pickup"]
+position = Vector2(406.0, 139.0)
+centered = false
+texture = ExtResource("tx_readyTea5")
+visible = false
+metadata/role = "flavor"
+metadata/origin = Vector2(406.0, 139.0)
+metadata/anchor_world = Vector2(415, 162)
+metadata/value = 5
+
+[node name="readyMix0" type="Sprite2D" parent="Pickup"]
+position = Vector2(408.0, 157.0)
+centered = false
+texture = ExtResource("tx_readyMix0")
+metadata/role = "extra"
+metadata/origin = Vector2(408.0, 157.0)
+metadata/anchor_world = Vector2(415, 162)
+metadata/value = 0
+
+[node name="readyMix1" type="Sprite2D" parent="Pickup"]
+position = Vector2(410.0, 156.0)
+centered = false
+texture = ExtResource("tx_readyMix1")
+visible = false
+metadata/role = "extra"
+metadata/origin = Vector2(410.0, 156.0)
+metadata/anchor_world = Vector2(415, 162)
+metadata/value = 1
+
+[node name="readyMix2" type="Sprite2D" parent="Pickup"]
+position = Vector2(409.0, 157.0)
+centered = false
+texture = ExtResource("tx_readyMix2")
+visible = false
+metadata/role = "extra"
+metadata/origin = Vector2(409.0, 157.0)
+metadata/anchor_world = Vector2(415, 162)
+metadata/value = 2
+
+[node name="readyMix3" type="Sprite2D" parent="Pickup"]
+position = Vector2(409.0, 156.0)
+centered = false
+texture = ExtResource("tx_readyMix3")
+visible = false
+metadata/role = "extra"
+metadata/origin = Vector2(409.0, 156.0)
+metadata/anchor_world = Vector2(415, 162)
+metadata/value = 3
+
+[node name="readyShine" type="Sprite2D" parent="Pickup"]
+position = Vector2(405.0, 136.0)
+centered = false
+texture = ExtResource("tx_readyShine")
+metadata/role = "finished"
+metadata/origin = Vector2(405.0, 136.0)
+metadata/anchor_world = Vector2(415, 162)
+
+[node name="readySeal" type="Sprite2D" parent="Pickup"]
+position = Vector2(405.0, 136.0)
+centered = false
+texture = ExtResource("tx_readySeal")
+metadata/role = "finished"
+metadata/origin = Vector2(405.0, 136.0)
+metadata/anchor_world = Vector2(415, 162)

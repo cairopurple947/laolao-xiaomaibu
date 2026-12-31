@@ -1,0 +1,210 @@
+{
+ "cast": [
+  [
+   "书生",
+   "雨声敲窗，正好温书。"
+  ],
+  [
+   "行商",
+   "赶了三十里路，借个地方歇脚。"
+  ],
+  [
+   "女侠",
+   "剑放这儿，别惊着旁人。"
+  ],
+  [
+   "采药人",
+   "山里刚采的药，可别淋湿了。"
+  ],
+  [
+   "乐师",
+   "听这檐下的雨，倒像一支小曲。"
+  ],
+  [
+   "集卡小孩",
+   "咦？怎么连我也穿上古装了？"
+  ],
+  [
+   "大侠",
+   "江湖路远，在此避一避雨。"
+  ],
+  [
+   "镖师",
+   "这趟镖送到了，终于能坐会儿。"
+  ],
+  [
+   "云游僧",
+   "雨歇之后，还要赶去山寺。"
+  ],
+  [
+   "游侠",
+   "我的马拴在门外，烦请照看。"
+  ]
+ ],
+ "visits": [
+  0,
+  2,
+  8,
+  6,
+  7,
+  5,
+  9,
+  1,
+  4,
+  6,
+  2,
+  3,
+  1,
+  0
+ ],
+ "runners": [
+  3,
+  6,
+  7,
+  9,
+  12
+ ],
+ "escape_seconds": 7.0,
+ "shouts": [
+  "站住 zhan zhu",
+  "别跑 bie pao",
+  "留步 liu bu",
+  "拦住他 lan zhu ta",
+  "休走 xiu zou"
+ ],
+ "sets": [
+  [
+   "葱花 cong hua",
+   "香葱 xiang cong",
+   "小葱 xiao cong",
+   "葱末 cong mo",
+   "青葱 qing cong"
+  ],
+  [
+   "青菜 qing cai",
+   "菜心 cai xin",
+   "绿叶 lv ye",
+   "青蔬 qing shu",
+   "鲜蔬 xian shu",
+   "嫩叶 nen ye"
+  ],
+  [
+   "香菇 xiang gu",
+   "山珍 shan zhen",
+   "菌香 jun xiang",
+   "冬菇 dong gu",
+   "花菇 hua gu",
+   "鲜菇 xian gu"
+  ],
+  [
+   "牛肉 niu rou",
+   "肉片 rou pian",
+   "卤肉 lu rou",
+   "牛腩 niu nan",
+   "酱肉 jiang rou"
+  ],
+  [
+   "女儿红 nv er hong",
+   "花雕 hua diao",
+   "陈酿 chen niang",
+   "红坛 hong tan",
+   "绍酒 shao jiu"
+  ],
+  [
+   "竹叶青 zhu ye qing",
+   "青竹 qing zhu",
+   "翠叶 cui ye",
+   "竹露 zhu lu",
+   "碧玉 bi yu"
+  ],
+  [
+   "杏花酿 xing hua niang",
+   "杏雨 xing yu",
+   "花酿 hua niang",
+   "春酒 chun jiu",
+   "杏林 xing lin"
+  ],
+  [
+   "梨花白 li hua bai",
+   "梨香 li xiang",
+   "白露 bai lu",
+   "飞雪 fei xue",
+   "银壶 yin hu"
+  ],
+  [
+   "桂花糕 gui hua gao",
+   "金桂 jin gui",
+   "软糕 ruan gao",
+   "糕点 gao dian",
+   "蜜糕 mi gao",
+   "桂香 gui xiang",
+   "甜糕 tian gao"
+  ],
+  [
+   "酱牛肉 jiang niu rou",
+   "卤味 lu wei",
+   "牛腱 niu jian",
+   "酱香 jiang xiang",
+   "熟肉 shu rou",
+   "腱子 jian zi",
+   "香卤 xiang lu"
+  ],
+  [
+   "捞面 lao mian",
+   "出锅 chu guo",
+   "起锅 qi guo",
+   "沥水 li shui",
+   "捞起 lao qi",
+   "盛面 cheng mian",
+   "捞出 lao chu",
+   "起面 qi mian",
+   "盛碗 cheng wan"
+  ],
+  [
+   "下面 xia mian",
+   "面底 mian di",
+   "煮面 zhu mian",
+   "入锅 ru guo",
+   "落面 luo mian",
+   "沸水 fei shui",
+   "滚水 gun shui",
+   "面条 mian tiao",
+   "热汤 re tang"
+  ],
+  [
+   "切肉 qie rou",
+   "下刀 xia dao",
+   "切片 qie pian",
+   "改刀 gai dao",
+   "薄切 bao qie",
+   "落刀 luo dao"
+  ],
+  [
+   "装碟 zhuang die",
+   "装盘 zhuang pan",
+   "摆盘 bai pan",
+   "上碟 shang die",
+   "入盘 ru pan",
+   "码齐 ma qi",
+   "放好 fang hao"
+  ],
+  [
+   "上菜 shang cai",
+   "端盘 duan pan",
+   "走菜 zou cai",
+   "送餐 song can",
+   "传菜 chuan cai",
+   "递盘 di pan",
+   "上桌 shang zhuo",
+   "送去 song qu",
+   "请慢用 qing man yong",
+   "来了 lai le",
+   "端好 duan hao",
+   "送到 song dao",
+   "开饭 kai fan",
+   "奉上 feng shang",
+   "端上 duan shang",
+   "送菜 song cai"
+  ]
+ ]
+}

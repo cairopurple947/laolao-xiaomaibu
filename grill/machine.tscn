@@ -1,0 +1,374 @@
+[gd_scene load_steps=39 format=3]
+
+[ext_resource type="Script" path="res://grill/machine.gd" id="1"]
+[ext_resource type="Texture2D" path="res://grill/assets/CounterShadow.png" id="t_CounterShadow"]
+[ext_resource type="Texture2D" path="res://grill/assets/Trivet.png" id="t_Trivet"]
+[ext_resource type="Texture2D" path="res://grill/assets/Feet.png" id="t_Feet"]
+[ext_resource type="Texture2D" path="res://grill/assets/Core.png" id="t_Core"]
+[ext_resource type="Texture2D" path="res://grill/assets/GreaseTray.png" id="t_GreaseTray"]
+[ext_resource type="Texture2D" path="res://grill/assets/AHousing.png" id="t_AHousing"]
+[ext_resource type="Texture2D" path="res://grill/assets/ARear.png" id="t_ARear"]
+[ext_resource type="Texture2D" path="res://grill/assets/BHousing.png" id="t_BHousing"]
+[ext_resource type="Texture2D" path="res://grill/assets/BRear.png" id="t_BRear"]
+[ext_resource type="Texture2D" path="res://grill/assets/Roller1.png" id="t_Roller1"]
+[ext_resource type="Texture2D" path="res://grill/assets/Roller2.png" id="t_Roller2"]
+[ext_resource type="Texture2D" path="res://grill/assets/Roller3.png" id="t_Roller3"]
+[ext_resource type="Texture2D" path="res://grill/assets/Roller4.png" id="t_Roller4"]
+[ext_resource type="Texture2D" path="res://grill/assets/ARail.png" id="t_ARail"]
+[ext_resource type="Texture2D" path="res://grill/assets/BRail.png" id="t_BRail"]
+[ext_resource type="Texture2D" path="res://grill/assets/Slot1Shadow.png" id="t_Slot1Shadow"]
+[ext_resource type="Texture2D" path="res://grill/assets/Slot1Raw.png" id="t_Slot1Raw"]
+[ext_resource type="Texture2D" path="res://grill/assets/Slot1Flip.png" id="t_Slot1Flip"]
+[ext_resource type="Texture2D" path="res://grill/assets/Slot1Heating.png" id="t_Slot1Heating"]
+[ext_resource type="Texture2D" path="res://grill/assets/Slot1Ready.png" id="t_Slot1Ready"]
+[ext_resource type="Texture2D" path="res://grill/assets/Slot1Burnt.png" id="t_Slot1Burnt"]
+[ext_resource type="Texture2D" path="res://grill/assets/Slot2Shadow.png" id="t_Slot2Shadow"]
+[ext_resource type="Texture2D" path="res://grill/assets/Slot2Raw.png" id="t_Slot2Raw"]
+[ext_resource type="Texture2D" path="res://grill/assets/Slot2Flip.png" id="t_Slot2Flip"]
+[ext_resource type="Texture2D" path="res://grill/assets/Slot2Heating.png" id="t_Slot2Heating"]
+[ext_resource type="Texture2D" path="res://grill/assets/Slot2Ready.png" id="t_Slot2Ready"]
+[ext_resource type="Texture2D" path="res://grill/assets/Slot2Burnt.png" id="t_Slot2Burnt"]
+[ext_resource type="Texture2D" path="res://grill/assets/Slot3Shadow.png" id="t_Slot3Shadow"]
+[ext_resource type="Texture2D" path="res://grill/assets/Slot3Raw.png" id="t_Slot3Raw"]
+[ext_resource type="Texture2D" path="res://grill/assets/Slot3Flip.png" id="t_Slot3Flip"]
+[ext_resource type="Texture2D" path="res://grill/assets/Slot3Heating.png" id="t_Slot3Heating"]
+[ext_resource type="Texture2D" path="res://grill/assets/Slot3Ready.png" id="t_Slot3Ready"]
+[ext_resource type="Texture2D" path="res://grill/assets/Slot3Burnt.png" id="t_Slot3Burnt"]
+[ext_resource type="Texture2D" path="res://grill/assets/Aroma.png" id="t_Aroma"]
+[ext_resource type="Texture2D" path="res://grill/assets/Glass.png" id="t_Glass"]
+[ext_resource type="Texture2D" path="res://grill/assets/GlassSupports.png" id="t_GlassSupports"]
+[ext_resource type="Texture2D" path="res://grill/assets/EnamelSign.png" id="t_EnamelSign"]
+
+[node name="RollerGrill" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1")
+
+[node name="CounterShadow" type="Sprite2D" parent="."]
+position = Vector2(-36, -35)
+texture = ExtResource("t_CounterShadow")
+centered = false
+metadata/style = "*"
+metadata/kind = "contact"
+metadata/slot = -1
+
+[node name="Trivet" type="Sprite2D" parent="."]
+position = Vector2(-28, -33)
+texture = ExtResource("t_Trivet")
+centered = false
+metadata/style = "*"
+metadata/kind = "solid"
+metadata/slot = -1
+
+[node name="Feet" type="Sprite2D" parent="."]
+position = Vector2(-24, -34)
+texture = ExtResource("t_Feet")
+centered = false
+metadata/style = "*"
+metadata/kind = "solid"
+metadata/slot = -1
+
+[node name="Core" type="Sprite2D" parent="."]
+position = Vector2(-27, -44)
+texture = ExtResource("t_Core")
+centered = false
+metadata/style = "*"
+metadata/kind = "solid"
+metadata/slot = -1
+
+[node name="GreaseTray" type="Sprite2D" parent="."]
+position = Vector2(-24, -43)
+texture = ExtResource("t_GreaseTray")
+centered = false
+metadata/style = "*"
+metadata/kind = "solid"
+metadata/slot = -1
+
+[node name="AHousing" type="Sprite2D" parent="."]
+position = Vector2(-27, -33)
+texture = ExtResource("t_AHousing")
+centered = false
+metadata/style = "A"
+metadata/kind = "solid"
+metadata/slot = -1
+visible = false
+
+[node name="ARear" type="Sprite2D" parent="."]
+position = Vector2(-27, -47)
+texture = ExtResource("t_ARear")
+centered = false
+metadata/style = "A"
+metadata/kind = "solid"
+metadata/slot = -1
+visible = false
+
+[node name="BHousing" type="Sprite2D" parent="."]
+position = Vector2(-27, -33)
+texture = ExtResource("t_BHousing")
+centered = false
+metadata/style = "B"
+metadata/kind = "solid"
+metadata/slot = -1
+
+[node name="BRear" type="Sprite2D" parent="."]
+position = Vector2(-27, -47)
+texture = ExtResource("t_BRear")
+centered = false
+metadata/style = "B"
+metadata/kind = "solid"
+metadata/slot = -1
+
+[node name="Roller1" type="Sprite2D" parent="."]
+position = Vector2(-22, -45)
+texture = ExtResource("t_Roller1")
+centered = false
+metadata/style = "*"
+metadata/kind = "solid"
+metadata/slot = -1
+
+[node name="Roller2" type="Sprite2D" parent="."]
+position = Vector2(-15, -42)
+texture = ExtResource("t_Roller2")
+centered = false
+metadata/style = "*"
+metadata/kind = "solid"
+metadata/slot = -1
+
+[node name="Roller3" type="Sprite2D" parent="."]
+position = Vector2(-8, -39)
+texture = ExtResource("t_Roller3")
+centered = false
+metadata/style = "*"
+metadata/kind = "solid"
+metadata/slot = -1
+
+[node name="Roller4" type="Sprite2D" parent="."]
+position = Vector2(-2, -36)
+texture = ExtResource("t_Roller4")
+centered = false
+metadata/style = "*"
+metadata/kind = "solid"
+metadata/slot = -1
+
+[node name="ARail" type="Sprite2D" parent="."]
+position = Vector2(-27, -35)
+texture = ExtResource("t_ARail")
+centered = false
+metadata/style = "A"
+metadata/kind = "solid"
+metadata/slot = -1
+visible = false
+
+[node name="BRail" type="Sprite2D" parent="."]
+position = Vector2(-27, -35)
+texture = ExtResource("t_BRail")
+centered = false
+metadata/style = "B"
+metadata/kind = "solid"
+metadata/slot = -1
+
+[node name="Slot1Shadow" type="Sprite2D" parent="."]
+position = Vector2(-9, -41)
+texture = ExtResource("t_Slot1Shadow")
+centered = false
+metadata/style = "*"
+metadata/kind = "food_shadow"
+metadata/slot = 0
+
+[node name="Slot1Raw" type="Sprite2D" parent="."]
+position = Vector2(-8, -42)
+texture = ExtResource("t_Slot1Raw")
+centered = false
+metadata/style = "*"
+metadata/kind = "raw"
+metadata/slot = 0
+
+[node name="Slot1Flip" type="Sprite2D" parent="."]
+position = Vector2(-8, -42)
+texture = ExtResource("t_Slot1Flip")
+centered = false
+metadata/style = "*"
+metadata/kind = "flip"
+metadata/slot = 0
+visible = false
+
+[node name="Slot1Heating" type="Sprite2D" parent="."]
+position = Vector2(-8, -42)
+texture = ExtResource("t_Slot1Heating")
+centered = false
+metadata/style = "*"
+metadata/kind = "heating"
+metadata/slot = 0
+visible = false
+
+[node name="Slot1Ready" type="Sprite2D" parent="."]
+position = Vector2(-8, -42)
+texture = ExtResource("t_Slot1Ready")
+centered = false
+metadata/style = "*"
+metadata/kind = "ready"
+metadata/slot = 0
+visible = false
+
+[node name="Slot1Burnt" type="Sprite2D" parent="."]
+position = Vector2(-8, -42)
+texture = ExtResource("t_Slot1Burnt")
+centered = false
+metadata/style = "*"
+metadata/kind = "burnt"
+metadata/slot = 0
+visible = false
+
+[node name="Slot2Shadow" type="Sprite2D" parent="."]
+position = Vector2(-2, -38)
+texture = ExtResource("t_Slot2Shadow")
+centered = false
+metadata/style = "*"
+metadata/kind = "food_shadow"
+metadata/slot = 1
+
+[node name="Slot2Raw" type="Sprite2D" parent="."]
+position = Vector2(-1, -39)
+texture = ExtResource("t_Slot2Raw")
+centered = false
+metadata/style = "*"
+metadata/kind = "raw"
+metadata/slot = 1
+visible = false
+
+[node name="Slot2Flip" type="Sprite2D" parent="."]
+position = Vector2(-1, -39)
+texture = ExtResource("t_Slot2Flip")
+centered = false
+metadata/style = "*"
+metadata/kind = "flip"
+metadata/slot = 1
+
+[node name="Slot2Heating" type="Sprite2D" parent="."]
+position = Vector2(-1, -39)
+texture = ExtResource("t_Slot2Heating")
+centered = false
+metadata/style = "*"
+metadata/kind = "heating"
+metadata/slot = 1
+visible = false
+
+[node name="Slot2Ready" type="Sprite2D" parent="."]
+position = Vector2(-1, -39)
+texture = ExtResource("t_Slot2Ready")
+centered = false
+metadata/style = "*"
+metadata/kind = "ready"
+metadata/slot = 1
+visible = false
+
+[node name="Slot2Burnt" type="Sprite2D" parent="."]
+position = Vector2(-1, -39)
+texture = ExtResource("t_Slot2Burnt")
+centered = false
+metadata/style = "*"
+metadata/kind = "burnt"
+metadata/slot = 1
+visible = false
+
+[node name="Slot3Shadow" type="Sprite2D" parent="."]
+position = Vector2(4, -35)
+texture = ExtResource("t_Slot3Shadow")
+centered = false
+metadata/style = "*"
+metadata/kind = "food_shadow"
+metadata/slot = 2
+
+[node name="Slot3Raw" type="Sprite2D" parent="."]
+position = Vector2(5, -36)
+texture = ExtResource("t_Slot3Raw")
+centered = false
+metadata/style = "*"
+metadata/kind = "raw"
+metadata/slot = 2
+visible = false
+
+[node name="Slot3Flip" type="Sprite2D" parent="."]
+position = Vector2(5, -36)
+texture = ExtResource("t_Slot3Flip")
+centered = false
+metadata/style = "*"
+metadata/kind = "flip"
+metadata/slot = 2
+visible = false
+
+[node name="Slot3Heating" type="Sprite2D" parent="."]
+position = Vector2(5, -36)
+texture = ExtResource("t_Slot3Heating")
+centered = false
+metadata/style = "*"
+metadata/kind = "heating"
+metadata/slot = 2
+visible = false
+
+[node name="Slot3Ready" type="Sprite2D" parent="."]
+position = Vector2(5, -36)
+texture = ExtResource("t_Slot3Ready")
+centered = false
+metadata/style = "*"
+metadata/kind = "ready"
+metadata/slot = 2
+
+[node name="Slot3Burnt" type="Sprite2D" parent="."]
+position = Vector2(5, -36)
+texture = ExtResource("t_Slot3Burnt")
+centered = false
+metadata/style = "*"
+metadata/kind = "burnt"
+metadata/slot = 2
+visible = false
+
+[node name="Smoke1" type="Sprite2D" parent="."]
+position = Vector2(-4, -50)
+texture = ExtResource("t_Aroma")
+centered = false
+metadata/style = "*"
+metadata/kind = "vapor"
+metadata/slot = 0
+visible = false
+
+[node name="Smoke2" type="Sprite2D" parent="."]
+position = Vector2(3, -47)
+texture = ExtResource("t_Aroma")
+centered = false
+metadata/style = "*"
+metadata/kind = "vapor"
+metadata/slot = 1
+visible = false
+
+[node name="Smoke3" type="Sprite2D" parent="."]
+position = Vector2(9, -44)
+texture = ExtResource("t_Aroma")
+centered = false
+metadata/style = "*"
+metadata/kind = "vapor"
+metadata/slot = 2
+visible = false
+
+[node name="Glass" type="Sprite2D" parent="."]
+position = Vector2(-26, -72)
+texture = ExtResource("t_Glass")
+centered = false
+metadata/style = "B"
+metadata/kind = "panel_glass"
+metadata/slot = -1
+
+[node name="GlassSupports" type="Sprite2D" parent="."]
+position = Vector2(-27, -72)
+texture = ExtResource("t_GlassSupports")
+centered = false
+metadata/style = "B"
+metadata/kind = "panel_glass"
+metadata/slot = -1
+
+[node name="EnamelSign" type="Sprite2D" parent="."]
+position = Vector2(-3, -76)
+texture = ExtResource("t_EnamelSign")
+centered = false
+metadata/style = "B"
+metadata/kind = "badge"
+metadata/slot = -1

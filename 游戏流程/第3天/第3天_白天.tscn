@@ -1,5 +1,6 @@
-[gd_scene load_steps=2 format=3]
-
-[ext_resource type="PackedScene" path="res://游戏流程/第3天/第3天_切片.tscn" id="1_slice"]
-
-[node name="第3天_白天" instance=ExtResource("1_slice")]
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://summer/main.tscn" id="1"]
+[node name="第3天_白天" instance=ExtResource("1")]
+date = 3
+part = "day"
+game = ""
